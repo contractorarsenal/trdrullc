@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Trader U | Memecoin Trading Community &amp; Education</title>
 <meta name="description" content="Trader U is a memecoin trading community and education platform. Learn how experienced traders find narratives, evaluate opportunities, and manage risk, alongside an active community of traders."/>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
@@ -12,17 +12,16 @@
     theme: {
       extend: {
         colors: {
-          void: "#0A0A0B",
-          surface: "#141416",
-          surface2: "#1C1C1F",
-          surface3: "#26262A",
-          ink: "#F6F5F2",
-          ink2: "#9C988F",
-          ink3: "#6B675F",
-          accent: "#FF5A36",
-          accenthover: "#E8462B",
-          signal: "#34D399",
-          white: "#FDFCFA",
+          void: "#FFFFFF",
+          surface: "#F5F7FA",
+          surface2: "#FFFFFF",
+          surface3: "#EAF4FF",
+          ink: "#102A43",
+          ink2: "#486581",
+          ink3: "#5B7083",
+          accent: "#2563EB",
+          accenthover: "#1E50C7",
+          white: "#FFFFFF",
         },
         fontFamily: {
           heading: ["Inter Tight", "sans-serif"],
@@ -35,464 +34,261 @@
 </script>
 <style>
   :root {
-    --void: #0A0A0B;
-    --surface: #141416;
-    --surface-2: #1C1C1F;
-    --surface-3: #26262A;
-    --ink: #F6F5F2;
-    --ink2: #9C988F;
-    --ink3: #6B675F;
-    --accent: #FF5A36;
-    --accent-hover: #E8462B;
-    --accent-soft: rgba(255,90,54,0.14);
-    --accent-glow: rgba(255,90,54,0.4);
-    --signal: #34D399;
-    --signal-soft: rgba(52,211,153,0.14);
-    --white: #FDFCFA;
-    --line: rgba(255,255,255,0.08);
-    --line-strong: rgba(255,255,255,0.16);
+    --bg: #FFFFFF;
+    --bg-soft: #F5F7FA;
+    --bg-blue: #EAF4FF;
+    --navy: #102A43;
+    --void: #FFFFFF;
+    --surface: #F5F7FA;
+    --surface-2: #FFFFFF;
+    --ink: #102A43;
+    --ink2: #486581;
+    --ink3: #5B7083;
+    --accent: #2563EB;
+    --accent-hover: #1E50C7;
+    --accent-soft: #EAF4FF;
+    --line: #E1E8F0;
+    --line-strong: #C9D5E2;
     --font-heading: 'Inter Tight', sans-serif;
     --font-body: 'Inter', sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   }
 
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--void); font-family: var(--font-body); color: var(--ink); position: relative; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
   img { max-width: 100%; }
-
   ::selection { background: var(--accent); color: #fff; }
-
   a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, textarea:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
   }
 
-  /* ─── Grain overlay ─── */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 2;
-    pointer-events: none;
-    opacity: 0.045;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  /* ─── Layout ─── */
+  .hm-wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  @media (min-width: 768px) { .hm-wrap { padding: 0 32px; } }
+  @media (min-width: 1024px) { .hm-wrap { padding: 0 48px; } }
+  .hm-narrow { max-width: 760px; }
+  .hm-center, .hm-center-text { text-align: center; }
+  .hm-section { padding-block: 72px; position: relative; }
+  @media (min-width: 768px) { .hm-section { padding-block: 96px; } }
+  .hm-section.is-soft { background: var(--bg-soft); }
+  .hm-section.is-blue { background: var(--bg-blue); }
+
+  /* ─── Type ─── */
+  .hm-eyebrow {
+    font-family: var(--font-body); font-size: 13px; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent);
+    margin: 0 0 14px;
   }
-
-  /* ─── Global container system ─── */
-  .tu-wrap, .tu-wrap-1200 { margin-inline: auto; padding-inline: 20px; position: relative; }
-  .tu-wrap { max-width: 1180px; }
-  .tu-wrap-1200 { max-width: 1180px; }
-  @media (min-width: 768px) { .tu-wrap, .tu-wrap-1200 { padding-inline: 32px; } }
-  @media (min-width: 1024px) { .tu-wrap, .tu-wrap-1200 { padding-inline: 48px; } }
-
-  .tu-wrap-820, .tu-wrap-760 { margin-inline: auto; padding-inline: 20px; }
-  .tu-wrap-820 { max-width: 820px; }
-  .tu-wrap-760 { max-width: 760px; }
-  @media (min-width: 768px) { .tu-wrap-820, .tu-wrap-760 { padding-inline: 32px; } }
-  @media (min-width: 1024px) { .tu-wrap-820, .tu-wrap-760 { padding-inline: 48px; } }
-
-  /* ─── Section rhythm ─── */
-  .tu-section { padding-block: 64px; position: relative; }
-  @media (min-width: 768px) { .tu-section { padding-block: 88px; } }
-  @media (min-width: 1024px) { .tu-section { padding-block: 112px; } }
-
-  .bg-void { background: var(--void); }
-  .bg-surface { background: var(--surface); }
-  .bg-surface2 { background: var(--surface-2); }
-
-  .tu-divider-top { border-top: 1px solid var(--line); }
-
-  /* ─── Typography scale ─── */
-  .tu-label { font-family: var(--font-mono); text-transform: uppercase; font-size: 12px; font-weight: 500; letter-spacing: 0.1em; color: var(--accent); margin: 0 0 14px; display: flex; align-items: center; gap: 8px; }
-  .tu-label-center { justify-content: center; }
-  .tu-label::before { content: ""; width: 6px; height: 6px; border-radius: 999px; background: var(--accent); flex-shrink: 0; box-shadow: 0 0 0 3px var(--accent-soft); }
-
-  .tu-h1 { font-family: var(--font-heading); font-weight: 800; font-size: clamp(40px,8vw,88px); line-height: 0.98; letter-spacing: -0.03em; margin: 0; }
-  .tu-h2 { font-family: var(--font-heading); font-weight: 800; font-size: clamp(30px,4vw,48px); line-height: 1.08; letter-spacing: -0.02em; margin: 0; color: var(--ink); }
-  .tu-h3 { font-family: var(--font-heading); font-weight: 700; font-size: clamp(22px,3vw,28px); line-height: 1.18; letter-spacing: -0.01em; margin: 0; color: var(--ink); }
-  .tu-h4 { font-family: var(--font-heading); font-weight: 700; font-size: clamp(19px,2.2vw,22px); line-height: 1.25; margin: 0; color: var(--ink); }
-
-  .tu-body { font-size: 16px; line-height: 1.65; color: var(--ink2); font-family: var(--font-body); }
-  @media (min-width: 640px) { .tu-body { font-size: 17px; } }
-  .tu-body-sm { font-size: 15px; line-height: 1.6; color: var(--ink2); font-family: var(--font-body); }
-  @media (min-width: 640px) { .tu-body-sm { font-size: 16px; } }
-  .tu-fine { font-size: 12px; line-height: 1.6; color: var(--ink3); font-family: var(--font-body); }
+  .hm-h1 {
+    font-family: var(--font-heading); font-weight: 800;
+    font-size: clamp(38px, 6vw, 64px); line-height: 1.04; letter-spacing: -0.03em;
+    color: var(--ink); margin: 20px auto 0; max-width: 14ch;
+  }
+  .hm-h2 {
+    font-family: var(--font-heading); font-weight: 800;
+    font-size: clamp(28px, 3.6vw, 42px); line-height: 1.12; letter-spacing: -0.02em;
+    color: var(--ink); margin: 0 auto; max-width: 22ch;
+  }
+  .hm-lede { font-size: 17px; line-height: 1.65; color: var(--ink2); margin: 20px auto 0; max-width: 54ch; }
+  .hm-fine { font-size: 13px; line-height: 1.5; color: var(--ink3); margin: 14px 0 0; }
+  .hm-section-head { margin-bottom: 48px; }
+  .tu-h4 { font-family: var(--font-heading); font-weight: 700; font-size: 20px; line-height: 1.25; margin: 0; color: var(--ink); }
+  .tu-body-sm { font-size: 15px; line-height: 1.6; color: var(--ink2); }
+  .tu-fine { font-size: 12px; line-height: 1.6; color: var(--ink3); }
 
   /* ─── Buttons ─── */
-  .tu-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 56px; padding-inline: 32px; border-radius: 999px; font-family: var(--font-body); font-weight: 700; font-size: 15px; text-transform: uppercase; letter-spacing: 0.03em; white-space: nowrap; text-decoration: none; border: none; cursor: pointer; transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease; position: relative; }
-  .tu-btn-primary { background: var(--accent); color: #fff; box-shadow: 0 0 0 0 rgba(255,90,54,0.5); }
-  .tu-btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 12px 28px -8px rgba(255,90,54,0.55); }
-  .tu-btn-primary:active { transform: translateY(0); }
-  .tu-btn-light { background: var(--ink); color: var(--void); }
-  .tu-btn-light:hover { background: var(--accent); color: #fff; transform: translateY(-2px); }
-  .tu-btn-outline { background: transparent; color: var(--ink); border: 1px solid var(--line-strong); height: 50px; padding-inline: 28px; }
-  .tu-btn-outline:hover { border-color: var(--accent); color: var(--accent); }
-  .tu-btn-sm { height: 46px; padding-inline: 22px; font-size: 13px; }
-
-  /* ─── Cards ─── */
-  .tu-card { background: var(--surface-2); border: 1px solid var(--line); border-radius: 16px; transition: border-color .25s ease, transform .25s ease, background-color .25s ease; }
-  .tu-card:hover { border-color: var(--line-strong); }
-
-  /* ─── Scroll reveal ─── */
-  [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1); transition-delay: calc(var(--i,0) * 90ms); will-change: opacity, transform; }
-  [data-reveal="fade"] { transform: none; }
-  [data-reveal].is-in { opacity: 1; transform: none; }
-
-  /* ─── Hero staggered entrance ─── */
-  .hero-line { display: block; overflow: hidden; }
-  .hero-line span { display: inline-block; transform: translateY(110%); animation: heroLineIn 0.9s cubic-bezier(.16,1,.3,1) forwards; animation-delay: var(--d, 0s); }
-  @keyframes heroLineIn { to { transform: translateY(0); } }
-  .hero-fade { opacity: 0; animation: heroFadeIn .8s ease forwards; animation-delay: var(--d, 0s); }
-  @keyframes heroFadeIn { to { opacity: 1; } }
-
-  /* ─── Hero ambient background ─── */
-  .hero-glow { position: absolute; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; }
-  .hero-glow::before, .hero-glow::after { content: ""; position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.35; }
-  .hero-glow::before { width: 560px; height: 560px; background: var(--accent); top: -220px; left: 50%; transform: translateX(-70%); animation: driftA 18s ease-in-out infinite alternate; }
-  .hero-glow::after { width: 420px; height: 420px; background: var(--signal); top: 40px; left: 60%; opacity: 0.14; animation: driftB 22s ease-in-out infinite alternate; }
-  @keyframes driftA { from { transform: translateX(-70%) translateY(0); } to { transform: translateX(-45%) translateY(40px); } }
-  @keyframes driftB { from { transform: translateX(-30%) translateY(0); } to { transform: translateX(-10%) translateY(-30px); } }
-  .hero-grid { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0.5;
-    background-image: linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
-    background-size: 44px 44px;
-    mask-image: radial-gradient(ellipse 70% 60% at 50% 20%, #000 40%, transparent 90%);
+  .hm-btn, .tu-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 52px; padding: 0 28px; border-radius: 10px; border: none; cursor: pointer;
+    font-family: var(--font-body); font-weight: 700; font-size: 15px; letter-spacing: 0.04em;
+    text-transform: uppercase; text-decoration: none; white-space: nowrap;
+    transition: background-color .2s ease, transform .2s ease;
   }
-
-  /* ─── Terminal card (hero visual) ─── */
-  .term-card { background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: 16px; box-shadow: 0 40px 80px -30px rgba(0,0,0,0.6); }
-  .term-dot { width: 8px; height: 8px; border-radius: 999px; display: inline-block; }
-  .live-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--signal); display: inline-block; position: relative; }
-  .live-dot::after { content: ""; position: absolute; inset: -4px; border-radius: 999px; border: 1px solid var(--signal); animation: pulseRing 1.8s ease-out infinite; }
-  @keyframes pulseRing { 0% { transform: scale(0.6); opacity: 0.9; } 100% { transform: scale(2.1); opacity: 0; } }
-
-  .tilt { transform-style: preserve-3d; transition: transform .25s ease; }
-
-  /* ─── Marquee ─── */
-  @keyframes tuMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-  #tu-marquee-track { animation: tuMarquee 26s linear infinite; }
+  .hm-btn-primary, .tu-btn-primary { background: var(--accent); color: #fff; }
+  .hm-btn-primary:hover, .tu-btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+  .tu-btn-light { background: var(--navy); color: #fff; }
+  .tu-btn-light:hover { background: #243B53; }
+  .hm-btn-lg { min-height: 58px; padding: 0 40px; font-size: 16px; width: 100%; max-width: 340px; }
+  .hm-btn-sm { min-height: 40px; padding: 0 18px; font-size: 13px; }
+  .hm-actions { display: flex; flex-direction: column; align-items: center; margin-top: 32px; }
 
   /* ─── Nav ─── */
   #site-nav {
-    background: rgba(10,10,11,0);
-    border-bottom: 1px solid transparent;
-    backdrop-filter: blur(0px);
-    transition: background-color .3s ease, border-color .3s ease, backdrop-filter .3s ease;
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    background: rgba(255,255,255,0); border-bottom: 1px solid transparent;
+    transition: background-color .3s ease, border-color .3s ease;
   }
   #site-nav.nav-solid {
-    background: rgba(10,10,11,0.82);
-    border-bottom-color: var(--line);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background: rgba(255,255,255,0.95); border-bottom-color: var(--line);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   }
-
-  /* Mobile menu */
-  #mobile-menu-panel {
-    transform: translateY(-100%);
-    transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-  #mobile-menu.open #mobile-menu-panel { transform: translateY(0); }
-  #mobile-menu {
-    transition: visibility 0s linear 0.32s, opacity 0.32s;
-    opacity: 0;
-    visibility: hidden;
-  }
-  #mobile-menu.open { opacity: 1; visibility: visible; transition-delay: 0s; }
-
-  /* FAQ accordion */
-  details.faq-item summary { list-style: none; cursor: pointer; }
-  details.faq-item summary::-webkit-details-marker { display: none; }
-
-  .faq-card { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 12px; }
-  .faq-card summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 22px; }
-  .faq-card .faq-q { font-family: var(--font-heading); font-weight: 700; font-size: 16px; color: var(--ink); }
-  .faq-card .faq-plus { flex-shrink: 0; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 20px; font-weight: 600; transition: transform .2s ease; }
-  .faq-card[open] .faq-plus { transform: rotate(45deg); }
-  .faq-answer-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
-  .faq-card[open] .faq-answer-wrap { grid-template-rows: 1fr; }
-  .faq-answer-inner { overflow: hidden; }
-  .faq-answer-inner p { padding: 0 22px 20px; margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink2); }
-  @media (prefers-reduced-motion: reduce) { .faq-answer-wrap { transition: none; } }
-
-  /* ─── Coin return calculator ─── */
-  .tu-coin-calc { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
-  .tu-coin-calc-label { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink3); margin: 0 0 8px; opacity: 0; transform: translateY(8px); transition: opacity .4s ease, transform .4s ease; }
-  .tu-coin-calc-eq { font-family: var(--font-mono); font-weight: 500; font-size: 16px; color: var(--ink2); margin: 0; opacity: 0; transform: translateY(8px); transition: opacity .4s ease .1s, transform .4s ease .1s; }
-  .tu-coin-calc-final { font-family: var(--font-heading); font-weight: 800; font-size: clamp(28px,3.4vw,34px); line-height: 1.2; color: var(--accent); margin: 10px 0 0; letter-spacing: -0.01em; opacity: 0; transform: scale(.85); transition: opacity .4s ease, transform .5s cubic-bezier(.34,1.56,.64,1); }
-  .tu-coin-calc.is-visible .tu-coin-calc-label,
-  .tu-coin-calc.is-visible .tu-coin-calc-eq { opacity: 1; transform: translateY(0); }
-  .tu-coin-calc-final.is-revealed { opacity: 1; transform: scale(1); }
-  .tu-coin-calc-final.tu-coin-glow { animation: tuCoinGlow 1.4s ease-out forwards; }
-  @keyframes tuCoinGlow {
-    0% { text-shadow: 0 0 0 rgba(255,90,54,0); }
-    35% { text-shadow: 0 0 22px rgba(255,90,54,.75), 0 0 44px rgba(255,90,54,.4); }
-    100% { text-shadow: 0 0 10px rgba(255,90,54,.35); }
-  }
-
-  /* ─── Live Help modal ─── */
-  #help-modal-backdrop { background: rgba(4,4,5,0.7); opacity: 0; transition: opacity .25s ease; }
-  #help-modal.open #help-modal-backdrop { opacity: 1; }
-  #help-modal-panel {
-    opacity: 0;
-    transform: translateY(16px) scale(.98);
-    transition: opacity .25s ease, transform .25s ease;
-  }
-  #help-modal.open #help-modal-panel { opacity: 1; transform: translateY(0) scale(1); }
-  #help-modal { visibility: hidden; }
-  #help-modal.open { visibility: visible; }
-
-  .help-option { transition: border-color .15s ease, background-color .15s ease; }
-  .help-option:hover { border-color: rgba(255,90,54,0.5); }
-  .help-option[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
-
-  @keyframes helpSpin { to { transform: rotate(360deg); } }
-  .help-spinner { animation: helpSpin .7s linear infinite; }
-
-  /* ─── Offer popup ─── */
-  #promo-popup-backdrop {
-    background: rgba(4,4,5,0.72);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    opacity: 0;
-    transition: opacity .35s ease;
-  }
-  #promo-popup.open #promo-popup-backdrop { opacity: 1; }
-  #promo-popup-panel {
-    opacity: 0;
-    transform: translateY(24px) scale(.94);
-    transition: opacity .4s cubic-bezier(.16,1,.3,1), transform .5s cubic-bezier(.16,1,.3,1);
-  }
-  #promo-popup.open #promo-popup-panel { opacity: 1; transform: translateY(0) scale(1); }
-  #promo-popup { visibility: hidden; }
-  #promo-popup.open { visibility: visible; }
-
-  .promo-glow { position: absolute; inset: 0; overflow: hidden; border-radius: 20px; pointer-events: none; }
-  .promo-glow::before { content: ""; position: absolute; width: 320px; height: 320px; background: var(--accent); opacity: 0.28; filter: blur(70px); border-radius: 50%; top: -120px; left: 50%; transform: translateX(-50%); animation: promoDrift 8s ease-in-out infinite alternate; }
-  @keyframes promoDrift { from { transform: translateX(-60%) scale(1); } to { transform: translateX(-40%) scale(1.15); } }
-
-  .promo-mark { font-family: var(--font-heading); font-weight: 800; letter-spacing: -0.03em; }
-  .promo-price-ring { border: 1px solid var(--line-strong); border-radius: 16px; background: linear-gradient(180deg, rgba(255,90,54,0.08), rgba(255,90,54,0)); }
-
-  /* ─── Pricing glow ─── */
-  .pricing-glow { position: absolute; inset: -40px; z-index: 0; pointer-events: none; overflow: visible; }
-  .pricing-glow::before { content: ""; position: absolute; width: 70%; height: 60%; left: 15%; top: -10%; background: var(--accent); opacity: 0.22; filter: blur(80px); border-radius: 50%; }
-
-  #promo-popup-close { transition: color .15s ease, background-color .15s ease; }
-  #promo-popup-close:hover { color: #fff; background: rgba(255,255,255,0.1); }
-
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    #tu-marquee-track { animation: none; }
-    #mobile-menu-panel { transition: none !important; }
-    #help-modal-panel, #help-modal-backdrop { transition: none !important; }
-    .faq-card .faq-plus { transition: none; }
-    .tu-coin-calc-label, .tu-coin-calc-eq, .tu-coin-calc-final { transition: none !important; }
-    .tu-coin-calc-final.tu-coin-glow { animation: none; text-shadow: 0 0 10px rgba(255,90,54,.35); }
-    #promo-popup-backdrop, #promo-popup-panel { transition: none !important; }
-    .hero-line span, .hero-fade { animation: none !important; opacity: 1 !important; transform: none !important; }
-    .hero-glow::before, .hero-glow::after, .promo-glow::before, .live-dot::after { animation: none !important; }
-    [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
-    .tilt { transition: none !important; }
-  }
-
-  .hero-step-cell { padding: 12px 8px; }
-  @media (min-width: 480px) { .hero-step-cell { padding: 18px 16px; } }
-
-  @media (max-width: 767px) {
-    .hero-glow::before, .hero-glow::after { display: none; }
-  }
-</style>
-<style>
-
-  /* ─── Membership homepage: centered, WaaS-style rhythm in Trader U colors ─── */
-  html { scroll-behavior: smooth; }
-  body { background: var(--void); color: var(--ink); -webkit-font-smoothing: antialiased; }
-  .hm-section { padding-block: clamp(80px, 10vw, 128px); position: relative; }
-  .hm-surface { background: var(--surface); }
-  .hm-wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-  .hm-narrow { max-width: 720px; }
-  .hm-center, .hm-center-text { text-align: center; }
-  .hm-eyebrow {
-    font-family: var(--font-mono); font-size: 11px; font-weight: 500;
-    letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent);
-    margin: 0 0 18px;
-  }
-  .hm-pill {
-    display: inline-flex; align-items: center; gap: 10px; margin: 0 auto;
-    padding: 8px 16px; border: 1px solid var(--line-strong); border-radius: 999px;
-    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink2);
-  }
-  .hm-dot { width: 6px; height: 6px; border-radius: 999px; background: var(--accent); display: inline-block; }
-  .hm-h1 {
-    font-family: var(--font-heading); font-weight: 800; text-transform: uppercase;
-    font-size: clamp(30px, 4vw, 52px); line-height: 1.04; letter-spacing: -0.02em;
-    margin: 28px auto 0; max-width: 18em; color: var(--ink);
-  }
-  .hm-accent { color: var(--accent); }
-  .hm-h2 {
-    font-family: var(--font-heading); font-weight: 700;
-    font-size: clamp(30px, 3.4vw, 46px); line-height: 1.1; letter-spacing: -0.02em;
-    margin: 0 auto; max-width: 24ch; color: var(--ink);
-  }
-  .hm-lede { font-size: 17px; line-height: 1.6; color: var(--ink2); margin: 16px auto 0; max-width: 56ch; }
-  .hm-lede-narrow { max-width: 58ch; }
-  .hm-fine { font-size: 12px; line-height: 1.6; color: var(--ink3); margin: 0; max-width: 62ch; }
-  .hm-fine-hero { margin: 18px auto 0; }
-  .hm-btn { min-height: 52px; padding-inline: 32px; font-size: 14px; }
-
-  /* Hero */
-  .hm-hero { padding-top: 96px; padding-bottom: clamp(56px, 7vw, 96px); }
-  .hm-promo-label {
-    display: inline-block; margin: 0 auto; padding: 10px 18px; border-radius: 999px;
-    background: var(--accent); color: #fff; font-family: var(--font-mono); font-size: 13px;
-    font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
-  }
-  .hm-price { margin: 28px auto 0; font-family: var(--font-heading); color: var(--ink); line-height: 1; }
-  .hm-price-old { font-size: 24px; color: var(--ink3); margin-right: 12px; }
-  .hm-price-new { font-size: clamp(56px, 8vw, 84px); font-weight: 800; color: var(--accent); letter-spacing: -0.02em; }
-  .hm-price-final { font-size: 20px; margin: 0 auto; }
-  .hm-price-final .hm-price-new { font-size: 36px; }
-  .hm-save { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.14em; color: var(--ink); margin: 14px 0 0; }
-  .hm-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
-  .hm-actions-hero { justify-content: center; margin-top: 24px; }
-  .hm-actions-center { justify-content: center; margin-top: 32px; }
-
-  /* Nav */
-  .hm-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; }
+  .hm-nav-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; height: 72px; }
+  .hm-brand { font-family: var(--font-heading); font-weight: 800; font-size: 18px; letter-spacing: 0.04em; color: var(--navy); text-decoration: none; }
   .hm-navlinks {
-    display: none; align-items: center; gap: 36px; font-family: var(--font-body);
-    font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink2);
+    display: none; align-items: center; gap: 32px; font-size: 13px; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink2);
   }
   .hm-navlinks a { color: inherit; text-decoration: none; transition: color .2s ease; }
   .hm-navlinks a:hover { color: var(--ink); }
-  .hm-navlinks .hm-navcheckout { color: var(--ink3); border-bottom: 1px solid var(--line-strong); padding-bottom: 2px; }
   @media (min-width: 1024px) { .hm-navlinks { display: flex; } }
+  .hm-nav-actions { display: flex; align-items: center; gap: 12px; }
 
-  /* Panel of rows (What's inside) */
-  .hm-panel {
-    max-width: 920px; margin: 48px auto 0; border: 1px solid var(--line-strong);
-    border-radius: 16px; background: var(--surface); overflow: hidden;
-  }
-  .hm-row { display: flex; gap: 22px; padding: 22px 28px; border-top: 1px solid var(--line); }
-  .hm-row:first-child { border-top: 0; }
-  .hm-row-num { font-family: var(--font-mono); font-size: 12px; color: var(--accent); padding-top: 6px; min-width: 24px; }
-  .hm-row-title { font-family: var(--font-heading); font-weight: 700; font-size: 20px; margin: 0 0 4px; letter-spacing: -0.01em; }
-  .hm-row-body { font-size: 15px; line-height: 1.6; color: var(--ink2); margin: 0; }
+  /* Mobile menu */
+  #mobile-menu-panel { transform: translateY(-100%); transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1); }
+  #mobile-menu.open #mobile-menu-panel { transform: translateY(0); }
+  #mobile-menu { transition: visibility 0s linear 0.32s, opacity 0.32s; opacity: 0; visibility: hidden; }
+  #mobile-menu.open { opacity: 1; visibility: visible; transition-delay: 0s; }
 
-  /* Cards */
-  .hm-cards { display: grid; gap: 16px; max-width: 1040px; margin: 48px auto 0; }
-  .hm-card, .hm-box, .hm-final-box {
-    border: 1px solid var(--line-strong); border-radius: 14px; padding: 26px;
-    background: var(--void); text-align: left;
+  /* ─── Hero ─── */
+  .hm-hero { padding: 120px 0 80px; text-align: center; }
+  @media (min-width: 768px) { .hm-hero { padding: 152px 0 104px; } }
+
+  /* Pricing block: stacked, original above sale price */
+  .hm-price-card {
+    max-width: 440px; margin: 40px auto 0; padding: 28px 24px;
+    background: var(--bg-blue); border: 1px solid #BFDBFE; border-radius: 16px; text-align: center;
   }
-  .hm-surface .hm-card, .hm-surface .hm-box { background: var(--surface); }
+  @media (min-width: 640px) { .hm-price-card { padding: 32px 40px; } }
+  .is-blue .hm-price-card { background: #FFFFFF; }
+  .hm-price-label {
+    display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--ink3);
+  }
+  .hm-price-was { margin: 0; }
+  .hm-price-was s {
+    display: inline-block; font-family: var(--font-heading); font-weight: 600; font-size: 24px; line-height: 1.2;
+    color: var(--ink2); text-decoration: line-through; text-decoration-thickness: 3px; text-decoration-color: var(--ink2);
+    white-space: nowrap;
+  }
+  .hm-price-now { margin: 18px 0 0; }
+  .hm-price-now-amount {
+    display: block; font-family: var(--font-heading); font-weight: 800;
+    font-size: clamp(60px, 15vw, 84px); line-height: 1; letter-spacing: -0.03em; color: var(--navy);
+    margin-top: 6px; white-space: nowrap;
+  }
+  .hm-price-tag {
+    display: inline-block; margin: 22px 0 0; padding: 10px 18px; border-radius: 8px;
+    background: var(--accent); color: #fff; font-size: 14px; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap;
+  }
+
+  /* ─── Cards and grids ─── */
+  .hm-grid { display: grid; gap: 16px; margin-top: 48px; }
+  @media (min-width: 640px) { .hm-grid-2, .hm-grid-3 { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) { .hm-grid-3 { grid-template-columns: repeat(3, 1fr); } .hm-grid-4 { grid-template-columns: repeat(4, 1fr); } }
+  @media (min-width: 640px) and (max-width: 1023px) { .hm-grid-4 { grid-template-columns: 1fr 1fr; } }
+  .hm-card {
+    background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 28px; text-align: left;
+  }
+  .is-soft .hm-card { background: #FFFFFF; }
+  .hm-card-num {
+    display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px;
+    border-radius: 10px; background: var(--accent-soft); color: var(--accent);
+    font-family: var(--font-mono); font-size: 13px; font-weight: 700; margin-bottom: 18px;
+  }
   .hm-card-tag {
-    display: block; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em;
-    text-transform: uppercase; color: var(--accent); margin-bottom: 14px;
+    display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 12px;
   }
-  .hm-card-title { font-family: var(--font-heading); font-weight: 700; font-size: 20px; margin: 0 0 8px; letter-spacing: -0.01em; }
+  .hm-card-title { font-family: var(--font-heading); font-weight: 700; font-size: 20px; line-height: 1.25; margin: 0 0 8px; color: var(--ink); }
   .hm-card-body { font-size: 15px; line-height: 1.6; color: var(--ink2); margin: 0; }
-  .hm-step-num {
-    display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px;
-    border-radius: 999px; border: 1px solid var(--accent); color: var(--accent);
-    font-family: var(--font-mono); font-size: 13px; margin-bottom: 18px;
-  }
-  @media (min-width: 768px) { .hm-cards-2 { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 640px) { .hm-cards-4 { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 1024px) { .hm-cards-4 { grid-template-columns: repeat(4, 1fr); } }
 
-  /* Fit boxes and checklists */
-  .hm-box-title {
-    font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
-    text-transform: uppercase; color: var(--ink3); margin: 0 0 12px;
-  }
+  /* Fit boxes */
+  .hm-box { background: #FFFFFF; border: 1px solid var(--line); border-radius: 14px; padding: 32px; text-align: left; }
+  .hm-box-title { font-family: var(--font-heading); font-weight: 700; font-size: 20px; margin: 0 0 12px; color: var(--ink); }
   .hm-check { list-style: none; padding: 0; margin: 0; }
   .hm-check li {
-    display: flex; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line);
+    display: flex; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line);
     font-size: 16px; line-height: 1.5; color: var(--ink);
   }
   .hm-check li:first-child { border-top: 0; }
-  .hm-mark { flex: 0 0 18px; color: var(--accent); font-family: var(--font-mono); }
+  .hm-mark { flex: 0 0 18px; color: var(--accent); font-weight: 700; }
   .hm-box.is-not .hm-mark { color: var(--ink3); }
   .hm-box.is-not .hm-check li { color: var(--ink2); }
-  .hm-check-final { max-width: 520px; margin: 28px auto 0; text-align: left; }
+  .hm-check-final { max-width: 440px; margin: 32px auto 0; text-align: left; }
 
-  /* FAQ accordion */
-  .hm-faq { margin-top: 48px; border-top: 1px solid var(--line-strong); }
+  /* FAQ */
+  .hm-faq { margin-top: 40px; border-top: 1px solid var(--line-strong); }
   .hm-faq details { border-bottom: 1px solid var(--line); }
   .hm-faq summary {
     list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
     gap: 24px; padding: 22px 0; font-family: var(--font-heading); font-weight: 600; font-size: 17px; color: var(--ink);
   }
   .hm-faq summary::-webkit-details-marker { display: none; }
-  .hm-faq summary::after { content: "+"; font-family: var(--font-mono); font-size: 20px; color: var(--ink3); }
-  .hm-faq details[open] summary::after { content: "–"; color: var(--accent); }
-  .hm-faq details p { margin: 0 0 24px; font-size: 15px; line-height: 1.7; color: var(--ink2); max-width: 66ch; }
+  .hm-faq summary::after { content: "+"; font-size: 22px; color: var(--accent); line-height: 1; }
+  .hm-faq details[open] summary::after { content: "–"; }
+  .hm-faq details p { margin: 0 0 22px; font-size: 15px; line-height: 1.7; color: var(--ink2); max-width: 66ch; }
 
-  /* Final box */
-  .hm-final-box { padding: 48px 32px; text-align: center; }
+  /* Closing section */
+  .hm-final { max-width: 560px; margin: 0 auto; text-align: center; }
 
-  /* Mobile */
-  @media (max-width: 640px) {
-    .hm-wrap { padding: 0 20px; }
-    .hm-hero { padding-top: 100px; }
-    .hm-h1 { font-size: 34px; margin-top: 22px; }
-    .hm-actions-hero, .hm-actions-center { flex-direction: column; align-items: stretch; }
-    .hm-btn { width: 100%; justify-content: center; }
-    .hm-row { padding: 18px 20px; }
-    .hm-final-box { padding: 36px 22px; }
+  /* ─── Footer ─── */
+  .hm-footer { padding: 56px 0; background: var(--bg); border-top: 1px solid var(--line); }
+  .hm-footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+  .hm-footer-links a { color: var(--ink3); text-decoration: none; }
+  .hm-footer-links a:hover { color: var(--ink); }
+
+  /* ─── Live Help ─── */
+  .hm-live-help {
+    position: fixed; right: 20px; bottom: 100px; z-index: 40;
+    display: flex; align-items: center; gap: 8px; padding: 14px 18px; border: none; border-radius: 999px;
+    background: var(--accent); color: #fff; cursor: pointer;
+    font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
   }
+  .hm-live-help:hover { background: var(--accent-hover); }
+  @media (min-width: 1024px) { .hm-live-help { bottom: 24px; } }
+  #help-modal-backdrop { background: rgba(16,42,67,0.5); opacity: 0; transition: opacity .25s ease; }
+  #help-modal.open #help-modal-backdrop { opacity: 1; }
+  #help-modal-panel { opacity: 0; transform: translateY(16px) scale(.98); transition: opacity .25s ease, transform .25s ease; }
+  #help-modal.open #help-modal-panel { opacity: 1; transform: translateY(0) scale(1); }
+  #help-modal { visibility: hidden; }
+  #help-modal.open { visibility: visible; }
+  .help-option { transition: border-color .15s ease, background-color .15s ease; }
+  .help-option:hover { border-color: var(--accent); }
+  .help-option[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+  @keyframes helpSpin { to { transform: rotate(360deg); } }
+  .help-spinner { animation: helpSpin .7s linear infinite; }
+
+  /* ─── Scroll reveal ─── */
+  [data-reveal] { opacity: 0; transform: translateY(20px); transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); }
+  [data-reveal].is-in { opacity: 1; transform: none; }
+
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
+    #mobile-menu-panel, #mobile-menu, #help-modal-panel, #help-modal-backdrop { transition: none !important; }
+    .help-spinner { animation: none; }
+    [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
   }
-
-
-  /* Restrained orange accents */
-  .hm-pill { border-color: rgba(255,90,54,0.5); background: var(--accent-soft); color: var(--ink); }
-  .hm-eyebrow::before {
-    content: ""; display: inline-block; width: 18px; height: 2px; background: var(--accent);
-    margin-right: 10px; vertical-align: middle;
-  }
-  .hm-eyebrow.hm-center-text::before { margin-right: 0; }
-  .hm-eyebrow.hm-center-text::after {
-    content: ""; display: inline-block; width: 18px; height: 2px; background: var(--accent);
-    margin-left: 10px; vertical-align: middle;
-  }
-  .hm-panel { border-top: 2px solid var(--accent); }
-  .hm-row-num {
-    display: inline-flex; align-items: center; justify-content: center; min-width: 36px; height: 24px;
-    padding-top: 0; border-radius: 6px; background: var(--accent-soft); color: var(--accent);
-  }
-  .hm-row:hover { background: rgba(255,90,54,0.04); }
-  .hm-step-num { background: var(--accent-soft); }
-  .hm-final-box { border-top: 2px solid var(--accent); }
 </style>
 </head>
 <body class="font-body antialiased overflow-x-hidden relative">
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-accent focus:text-white focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold">Skip to main content</a>
 
 <!-- ─── NAV ─── -->
-<nav id="site-nav" class="hm-nav">
-  <div class="hm-wrap flex justify-between items-center" style="gap:16px;padding-block:18px;">
-    <a href="#hero" class="font-heading font-extrabold text-lg text-ink" style="letter-spacing:0.02em;text-decoration:none;">TRADER U</a>
+<nav id="site-nav">
+  <div class="hm-wrap hm-nav-inner">
+    <a href="#hero" class="hm-brand">TRADER U</a>
     <div class="hm-navlinks">
       <a href="#membership">Membership</a>
       <a href="#community">Community</a>
       <a href="#faq">FAQ</a>
-      <a href="/checkout" target="_blank" rel="noopener noreferrer" class="hm-navcheckout">Checkout</a>
     </div>
-    <button id="hamburger-btn" class="lg:hidden flex flex-col justify-center items-center bg-transparent border-none cursor-pointer" style="width:44px;height:44px;gap:5px;" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-      <span class="block bg-ink" style="width:22px;height:2px;"></span>
-      <span class="block bg-ink" style="width:22px;height:2px;"></span>
-      <span class="block bg-ink" style="width:22px;height:2px;"></span>
-    </button>
+    <div class="hm-nav-actions">
+      <a href="/checkout" target="_blank" rel="noopener noreferrer" class="hm-btn hm-btn-primary hm-btn-sm">Join Now</a>
+      <button id="hamburger-btn" class="lg:hidden flex flex-col justify-center items-center bg-transparent border-none cursor-pointer" style="width:44px;height:44px;gap:5px;" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="block bg-ink" style="width:22px;height:2px;"></span>
+        <span class="block bg-ink" style="width:22px;height:2px;"></span>
+        <span class="block bg-ink" style="width:22px;height:2px;"></span>
+      </button>
+    </div>
   </div>
 </nav>
 
 <!-- ─── MOBILE MENU ─── -->
 <div id="mobile-menu" aria-hidden="true" class="fixed inset-0 z-[60]">
-  <div id="mobile-menu-backdrop" class="absolute inset-0" style="background:rgba(4,4,5,0.65);"></div>
-  <div id="mobile-menu-panel" class="absolute top-0 left-0 right-0 bg-void" style="border-bottom:1px solid var(--line);">
+  <div id="mobile-menu-backdrop" class="absolute inset-0" style="background:rgba(16,42,67,0.45);"></div>
+  <div id="mobile-menu-panel" class="absolute top-0 left-0 right-0 bg-void" style="border-bottom:1px solid var(--line);box-shadow:0 12px 32px rgba(16,42,67,0.12);">
     <div class="flex justify-between items-center" style="padding:20px;border-bottom:1px solid var(--line);">
       <span class="font-heading font-extrabold text-lg text-ink">TRADER U</span>
       <button id="mobile-menu-close" class="flex items-center justify-center text-ink2 bg-transparent border-none cursor-pointer" style="width:40px;height:40px;font-size:18px;" aria-label="Close menu">&#10005;</button>
@@ -501,53 +297,66 @@
       <a href="#membership" class="mobile-link block text-ink" style="padding:16px 0;border-bottom:1px solid var(--line);">Membership</a>
       <a href="#community" class="mobile-link block text-ink" style="padding:16px 0;border-bottom:1px solid var(--line);">Community</a>
       <a href="#faq" class="mobile-link block text-ink" style="padding:16px 0;border-bottom:1px solid var(--line);">FAQ</a>
-      <a href="/checkout" target="_blank" rel="noopener noreferrer" class="mobile-link block text-ink" style="padding:16px 0;">Checkout</a>
+      <a href="/checkout" target="_blank" rel="noopener noreferrer" class="mobile-link block text-ink" style="padding:16px 0;font-weight:700;color:var(--accent);">Join Now</a>
     </div>
   </div>
 </div>
 
 <main id="main">
 
-<!-- ─── HERO: BLACK FRIDAY OFFER ─── -->
+<!-- ─── HERO ─── -->
 <section id="hero" class="hm-hero">
-  <div class="hm-wrap hm-center">
-    <p class="hm-promo-label">Black Friday | 50% OFF</p>
-    <h1 class="hm-h1">BLACK FRIDAY IS LIVE.<br><span class="hm-accent">JOIN TRADER U FOR 50% OFF.</span></h1>
-    <p class="hm-lede">Learn alongside a community of traders. Get access to educational resources, workshops, trading tools, and a community focused on improving trading skills.</p>
-    <p class="hm-price" aria-label="Original price $797.00, now $398.50"><s class="hm-price-old">$797.00</s><strong class="hm-price-new">$398.50</strong></p>
-    <p class="hm-save">SAVE 50% THIS BLACK FRIDAY</p>
-    <div class="hm-actions hm-actions-hero">
-      <a href="/checkout" target="_blank" rel="noopener noreferrer" class="tu-btn tu-btn-primary hm-btn">JOIN TRADER U NOW</a>
+  <div class="hm-wrap">
+    <p class="hm-eyebrow">Black Friday | 50% OFF</p>
+    <h1 class="hm-h1">Learn to Trade With Confidence.</h1>
+    <p class="hm-lede">Join Trader U and get access to trading education, live workshops, tools, and a community of traders working to improve their skills.</p>
+
+    <div class="hm-price-card" role="group" aria-label="Black Friday pricing: original price $797.00, Black Friday price $398.50">
+      <p class="hm-price-was">
+        <span class="hm-price-label">Original price</span>
+        <s>$797.00</s>
+      </p>
+      <p class="hm-price-now">
+        <span class="hm-price-label">Black Friday price</span>
+        <strong class="hm-price-now-amount">$398.50</strong>
+      </p>
+      <p class="hm-price-tag">SAVE $398.50 | 50% OFF</p>
     </div>
-    <p class="hm-fine hm-fine-hero">50% OFF. Discount already applied at checkout.</p>
+
+    <div class="hm-actions">
+      <a href="/checkout" target="_blank" rel="noopener noreferrer" class="hm-btn hm-btn-primary hm-btn-lg">JOIN TRADER U</a>
+      <p class="hm-fine">50% OFF. Discount already applied at checkout.</p>
+    </div>
   </div>
 </section>
 
 <!-- ─── WHAT'S INSIDE ─── -->
 <section id="membership" class="hm-section">
   <div class="hm-wrap">
-    <p class="hm-eyebrow hm-center-text" data-reveal>What's inside</p>
-    <h2 class="hm-h2 hm-center-text" data-reveal>Six skills. One repeatable process.</h2>
-
-    <div class="hm-panel" data-reveal>
-      <div class="hm-row"><span class="hm-row-num">01</span><div class="hm-row-main"><h3 class="hm-row-title">Find opportunities</h3><p class="hm-row-body">Narratives, market context, and wallet tracking.</p></div></div>
-      <div class="hm-row"><span class="hm-row-num">02</span><div class="hm-row-main"><h3 class="hm-row-title">Read the market</h3><p class="hm-row-body">Market cap, liquidity, volume, and price action.</p></div></div>
-      <div class="hm-row"><span class="hm-row-num">03</span><div class="hm-row-main"><h3 class="hm-row-title">Enter with a plan</h3><p class="hm-row-body">Entries, timing, confirmation, and avoiding FOMO.</p></div></div>
-      <div class="hm-row"><span class="hm-row-num">04</span><div class="hm-row-main"><h3 class="hm-row-title">Manage risk</h3><p class="hm-row-body">Position sizing, exits, and protecting capital.</p></div></div>
-      <div class="hm-row"><span class="hm-row-num">05</span><div class="hm-row-main"><h3 class="hm-row-title">Use the right tools</h3><p class="hm-row-body">Wallets, terminals, Dexscreener, and tracking.</p></div></div>
-      <div class="hm-row"><span class="hm-row-num">06</span><div class="hm-row-main"><h3 class="hm-row-title">Build your process</h3><p class="hm-row-body">Journaling, reviewing trades, and building better habits.</p></div></div>
+    <div class="hm-section-head hm-center-text">
+      <p class="hm-eyebrow" data-reveal>What's inside</p>
+      <h2 class="hm-h2" data-reveal>Six skills. One repeatable process.</h2>
+    </div>
+    <div class="hm-grid hm-grid-3" data-reveal>
+      <div class="hm-card"><span class="hm-card-num">01</span><h3 class="hm-card-title">Find opportunities</h3><p class="hm-card-body">Narratives, market context, and wallet tracking.</p></div>
+      <div class="hm-card"><span class="hm-card-num">02</span><h3 class="hm-card-title">Read the market</h3><p class="hm-card-body">Market cap, liquidity, volume, and price action.</p></div>
+      <div class="hm-card"><span class="hm-card-num">03</span><h3 class="hm-card-title">Enter with a plan</h3><p class="hm-card-body">Entries, timing, confirmation, and avoiding FOMO.</p></div>
+      <div class="hm-card"><span class="hm-card-num">04</span><h3 class="hm-card-title">Manage risk</h3><p class="hm-card-body">Position sizing, exits, and protecting capital.</p></div>
+      <div class="hm-card"><span class="hm-card-num">05</span><h3 class="hm-card-title">Use the right tools</h3><p class="hm-card-body">Wallets, terminals, Dexscreener, and tracking.</p></div>
+      <div class="hm-card"><span class="hm-card-num">06</span><h3 class="hm-card-title">Build your process</h3><p class="hm-card-body">Journaling, reviewing trades, and building better habits.</p></div>
     </div>
   </div>
 </section>
 
 <!-- ─── COMMUNITY ─── -->
-<section id="community" class="hm-section hm-surface">
+<section id="community" class="hm-section is-soft">
   <div class="hm-wrap">
-    <p class="hm-eyebrow hm-center-text" data-reveal>What you get as a member</p>
-    <h2 class="hm-h2 hm-center-text" data-reveal>You're not doing this alone.</h2>
-    <p class="hm-lede hm-center-text hm-lede-narrow" data-reveal>Members work through the same markets, in the same channels, every day. It is not a signals feed, and it is not a place to outsource your decisions.</p>
-
-    <div class="hm-cards hm-cards-2" data-reveal>
+    <div class="hm-section-head hm-center-text">
+      <p class="hm-eyebrow" data-reveal>What you get as a member</p>
+      <h2 class="hm-h2" data-reveal>You're not doing this alone.</h2>
+      <p class="hm-lede hm-center-text" data-reveal>Members work through the same markets, in the same channels, every day. It is not a signals feed, and it is not a place to outsource your decisions.</p>
+    </div>
+    <div class="hm-grid hm-grid-2" data-reveal>
       <div class="hm-card"><span class="hm-card-tag">Channel</span><h3 class="hm-card-title">Lessons</h3><p class="hm-card-body">The core curriculum, taught in order.</p></div>
       <div class="hm-card"><span class="hm-card-tag">Channel</span><h3 class="hm-card-title">Student Chat</h3><p class="hm-card-body">Talk through ideas and questions with other students.</p></div>
       <div class="hm-card"><span class="hm-card-tag">Channel</span><h3 class="hm-card-title">Student Help</h3><p class="hm-card-body">Ask for help when you get stuck on a lesson or a setup.</p></div>
@@ -559,23 +368,27 @@
 <!-- ─── PROCESS ─── -->
 <section id="process" class="hm-section">
   <div class="hm-wrap">
-    <p class="hm-eyebrow hm-center-text" data-reveal>How it works</p>
-    <h2 class="hm-h2 hm-center-text" data-reveal>Research. Plan. Execute. Review.</h2>
-    <div class="hm-cards hm-cards-4" data-reveal>
-      <div class="hm-card hm-card-step"><span class="hm-step-num">1</span><h3 class="hm-card-title">Research</h3><p class="hm-card-body">Understand what is behind a narrative before you touch it.</p></div>
-      <div class="hm-card hm-card-step"><span class="hm-step-num">2</span><h3 class="hm-card-title">Plan</h3><p class="hm-card-body">Decide the entry, the exit, and the size before you act.</p></div>
-      <div class="hm-card hm-card-step"><span class="hm-step-num">3</span><h3 class="hm-card-title">Execute</h3><p class="hm-card-body">Make your own decision and follow the plan you wrote.</p></div>
-      <div class="hm-card hm-card-step"><span class="hm-step-num">4</span><h3 class="hm-card-title">Review</h3><p class="hm-card-body">Look back at what worked, what did not, and what you missed.</p></div>
+    <div class="hm-section-head hm-center-text">
+      <p class="hm-eyebrow" data-reveal>How it works</p>
+      <h2 class="hm-h2" data-reveal>Research. Plan. Execute. Review.</h2>
+    </div>
+    <div class="hm-grid hm-grid-4" data-reveal>
+      <div class="hm-card"><span class="hm-card-num">1</span><h3 class="hm-card-title">Research</h3><p class="hm-card-body">Understand what is behind a narrative before you touch it.</p></div>
+      <div class="hm-card"><span class="hm-card-num">2</span><h3 class="hm-card-title">Plan</h3><p class="hm-card-body">Decide the entry, the exit, and the size before you act.</p></div>
+      <div class="hm-card"><span class="hm-card-num">3</span><h3 class="hm-card-title">Execute</h3><p class="hm-card-body">Make your own decision and follow the plan you wrote.</p></div>
+      <div class="hm-card"><span class="hm-card-num">4</span><h3 class="hm-card-title">Review</h3><p class="hm-card-body">Look back at what worked, what did not, and what you missed.</p></div>
     </div>
   </div>
 </section>
 
 <!-- ─── FIT ─── -->
-<section id="fit" class="hm-section hm-surface">
+<section id="fit" class="hm-section is-soft">
   <div class="hm-wrap">
-    <p class="hm-eyebrow hm-center-text" data-reveal>Who it is for</p>
-    <h2 class="hm-h2 hm-center-text" data-reveal>Built for traders tired of making the same mistakes.</h2>
-    <div class="hm-cards hm-cards-2" data-reveal>
+    <div class="hm-section-head hm-center-text">
+      <p class="hm-eyebrow" data-reveal>Who it is for</p>
+      <h2 class="hm-h2" data-reveal>Built for traders tired of making the same mistakes.</h2>
+    </div>
+    <div class="hm-grid hm-grid-2" data-reveal style="margin-top:0;">
       <div class="hm-box">
         <h3 class="hm-box-title">This is for you</h3>
         <ul class="hm-check">
@@ -600,35 +413,37 @@
 <!-- ─── FAQ ─── -->
 <section id="faq" class="hm-section">
   <div class="hm-wrap hm-narrow">
-    <p class="hm-eyebrow hm-center-text" data-reveal>FAQ</p>
-    <h2 class="hm-h2 hm-center-text" data-reveal>Questions, answered.</h2>
+    <div class="hm-section-head hm-center-text" style="margin-bottom:0;">
+      <p class="hm-eyebrow" data-reveal>FAQ</p>
+      <h2 class="hm-h2" data-reveal>Questions, answered.</h2>
+    </div>
 
     <div class="hm-faq" data-reveal>
-      <details>
+      <details class="faq-item">
         <summary>What is Trader U?</summary>
         <p>Trader U is a memecoin trading community and education platform. You learn how to find opportunities, read the market, plan entries and exits, manage risk, and build your own process, alongside a community of active traders.</p>
       </details>
-      <details>
+      <details class="faq-item">
         <summary>Is this beginner friendly?</summary>
         <p>Yes. Trader U starts with wallet setup and market basics before moving into narratives, entries, exits, and risk management.</p>
       </details>
-      <details>
+      <details class="faq-item">
         <summary>Is this a signals group?</summary>
         <p>No. Trader U is not a blind signals or copy-trading group. You learn how to research opportunities, understand setups, manage risk, and make your own trading decisions.</p>
       </details>
-      <details>
+      <details class="faq-item">
         <summary>Are workshops included?</summary>
         <p>No. Workshops are separate products and are not included in the Trader U membership.</p>
       </details>
-      <details>
+      <details class="faq-item">
         <summary>Is this a monthly subscription?</summary>
         <p>No. Trader U is a one-time payment, plus applicable taxes at checkout, with lifetime access to the core education.</p>
       </details>
-      <details>
+      <details class="faq-item">
         <summary>What happens after I purchase?</summary>
         <p>You get immediate access to the Trader U curriculum and community right after checkout.</p>
       </details>
-      <details>
+      <details class="faq-item">
         <summary>What is the refund policy?</summary>
         <p>All purchases are final and non-refundable because members receive immediate access to the curriculum, tools, community, and digital resources. Trading results are never guaranteed.</p>
       </details>
@@ -636,20 +451,34 @@
   </div>
 </section>
 
-<!-- ─── FINAL CHECKOUT: the only purchase button in the closing section ─── -->
-<section id="join" class="hm-section hm-surface">
-  <div class="hm-wrap hm-narrow">
-    <div class="hm-final-box" data-reveal>
-      <p class="hm-eyebrow hm-center-text">Ready to join Trader U?</p>
-      <h2 class="hm-h2 hm-center-text">Black Friday: 50% off, applied at checkout.</h2>
-      <p class="hm-price hm-price-final hm-center-text"><s class="hm-price-old">$797.00</s><strong class="hm-price-new">$398.50</strong></p>
+<!-- ─── CLOSING OFFER ─── -->
+<section id="join" class="hm-section is-blue">
+  <div class="hm-wrap">
+    <div class="hm-final" data-reveal>
+      <p class="hm-eyebrow">Ready to join Trader U?</p>
+      <h2 class="hm-h2" style="max-width:none;">Join Trader U for 50% OFF.</h2>
+
+      <div class="hm-price-card" role="group" aria-label="Black Friday pricing: original price $797.00, Black Friday price $398.50">
+        <p class="hm-price-was">
+          <span class="hm-price-label">Original price</span>
+          <s>$797.00</s>
+        </p>
+        <p class="hm-price-now">
+          <span class="hm-price-label">Black Friday price</span>
+          <strong class="hm-price-now-amount">$398.50</strong>
+        </p>
+        <p class="hm-price-tag">SAVE $398.50 | 50% OFF</p>
+      </div>
+
       <ul class="hm-check hm-check-final">
         <li><span class="hm-mark">✓</span>Lessons, student chat, student help, and market discussion.</li>
         <li><span class="hm-mark">✓</span>Core education with lifetime access.</li>
         <li><span class="hm-mark">✓</span>One-time payment, plus applicable fees and taxes at checkout.</li>
       </ul>
-      <div class="hm-actions hm-actions-center">
-        <a href="/checkout" target="_blank" rel="noopener noreferrer" class="tu-btn tu-btn-primary hm-btn">JOIN TRADER U NOW</a>
+
+      <div class="hm-actions">
+        <a href="/checkout" target="_blank" rel="noopener noreferrer" class="hm-btn hm-btn-primary hm-btn-lg">JOIN TRADER U</a>
+        <p class="hm-fine">50% OFF. Discount already applied at checkout.</p>
       </div>
     </div>
   </div>
@@ -658,24 +487,22 @@
 </main>
 
 <!-- ─── LIVE HELP FLOATING BUTTON ─── -->
-<button id="live-help-btn" type="button" aria-haspopup="dialog" aria-controls="help-modal"
-  class="fixed right-6 z-40 flex items-center gap-2 rounded-full bg-accent text-white border-none cursor-pointer bottom-[100px] lg:bottom-6"
-  style="box-shadow:0 12px 24px rgba(255,90,54,0.35);padding:14px 18px;">
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-[18px] h-[18px] shrink-0"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-  <span class="font-bold uppercase tracking-[0.04em]" style="font-size:13px;">Live Help</span>
+<button id="live-help-btn" type="button" aria-haspopup="dialog" aria-controls="help-modal" class="hm-live-help">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+  <span>Live Help</span>
 </button>
 
 <!-- ─── FOOTER ─── -->
-<footer class="w-full bg-void" style="padding-block:56px;border-top:1px solid var(--line);">
-  <div class="tu-wrap flex flex-col items-center text-center" style="gap:24px;">
-    <span class="font-heading font-extrabold text-lg text-ink">TRADER U</span>
-    <div class="flex flex-wrap justify-center font-body uppercase tracking-[0.08em] text-xs" style="gap:32px;">
-      <a href="terms.html" style="color:var(--ink3);">Terms of Service</a>
-      <a href="privacy.html" style="color:var(--ink3);">Privacy Policy</a>
-      <a href="refund.html" style="color:var(--ink3);">Refund Policy</a>
-      <a href="eula.html" style="color:var(--ink3);">EULA</a>
+<footer class="hm-footer">
+  <div class="hm-wrap" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px;">
+    <span class="font-heading font-extrabold text-lg text-ink" style="letter-spacing:0.04em;">TRADER U</span>
+    <div class="hm-footer-links">
+      <a href="terms.html">Terms of Service</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="refund.html">Refund Policy</a>
+      <a href="eula.html">EULA</a>
     </div>
-    <p style="font-size:11px;letter-spacing:0.03em;line-height:1.7;color:var(--ink3);max-width:720px;margin:8px 0 0;">© 2026 Trader U. Memecoin trading involves significant risk. Most memecoins lose value, and you may lose all capital used in a trade. Past performance is not indicative of future results. Trader U provides educational content and does not provide financial, investment, legal, or tax advice. Never trade more than you can afford to lose.</p>
+    <p style="font-size:12px;letter-spacing:0.02em;line-height:1.7;color:var(--ink3);max-width:720px;margin:8px 0 0;">© 2026 Trader U. Memecoin trading involves significant risk. Most memecoins lose value, and you may lose all capital used in a trade. Past performance is not indicative of future results. Trader U provides educational content and does not provide financial, investment, legal, or tax advice. Never trade more than you can afford to lose.</p>
   </div>
 </footer>
 
@@ -992,117 +819,24 @@
 </script>
 
 <script>
-  // ─── COIN RETURN CALCULATOR ANIMATION ───
-  (function () {
-    const calcs = document.querySelectorAll('.tu-coin-calc');
-    if (!calcs.length) return;
-
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    function formatNumber(n) {
-      return Math.round(n).toLocaleString('en-US');
-    }
-
-    function showFinal(calc) {
-      const mult = parseFloat(calc.dataset.multiplier);
-      const final = parseFloat(calc.dataset.final);
-      const finalEl = calc.querySelector('.tu-coin-calc-final');
-      calc.querySelector('.tu-coin-calc-mult').textContent = formatNumber(mult);
-      calc.querySelector('.tu-coin-calc-final-num').textContent = formatNumber(final);
-      calc.classList.add('is-visible');
-      finalEl.classList.add('is-revealed', 'tu-coin-glow');
-    }
-
-    function animateCalc(calc) {
-      const mult = parseFloat(calc.dataset.multiplier);
-      const final = parseFloat(calc.dataset.final);
-      const multEl = calc.querySelector('.tu-coin-calc-mult');
-      const finalEl = calc.querySelector('.tu-coin-calc-final');
-      const finalNumEl = calc.querySelector('.tu-coin-calc-final-num');
-      const duration = 1100;
-      let start = null;
-
-      calc.classList.add('is-visible');
-
-      function tick(now) {
-        if (start === null) start = now;
-        const progress = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        multEl.textContent = formatNumber(mult * eased);
-
-        if (progress < 1) {
-          requestAnimationFrame(tick);
-        } else {
-          multEl.textContent = formatNumber(mult);
-          finalNumEl.textContent = formatNumber(final);
-          finalEl.classList.add('is-revealed', 'tu-coin-glow');
-        }
-      }
-      requestAnimationFrame(tick);
-    }
-
-    if (reduceMotion || !('IntersectionObserver' in window)) {
-      calcs.forEach(showFinal);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            animateCalc(entry.target);
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.3 }
-    );
-
-    calcs.forEach((calc) => observer.observe(calc));
-  })();
-</script>
-
-<script>
   // ─── SCROLL REVEAL ───
   (function () {
-    const els = document.querySelectorAll('[data-reveal]');
+    var els = document.querySelectorAll('[data-reveal]');
     if (!els.length) return;
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduceMotion || !('IntersectionObserver' in window)) {
-      els.forEach(el => el.classList.add('is-in'));
+      els.forEach(function (el) { el.classList.add('is-in'); });
       return;
     }
-
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-in');
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
-
-    els.forEach(el => io.observe(el));
-  })();
-
-  // ─── CURSOR TILT (desktop only) ───
-  (function () {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const fine = window.matchMedia('(pointer: fine)').matches;
-    if (reduceMotion || !fine) return;
-
-    document.querySelectorAll('.tilt').forEach(card => {
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        card.style.transform = `perspective(900px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg) translateZ(0)`;
-      });
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
-      });
-    });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function (el) { io.observe(el); });
   })();
 </script>
 
