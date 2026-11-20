@@ -4,7 +4,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Trader U | Memecoin Trading Community &amp; Education</title>
-<meta name="description" content="Trader U is a memecoin trading community and education platform. Learn how experienced traders find narratives, evaluate opportunities, and manage risk, alongside an active community of traders."/>
+<meta name="description" content="Trader U teaches memecoin trading. Learn how to research coins, manage risk, and build a trading plan with a community of active traders."/>
+<script>document.documentElement.classList.add('js');window.__rv=setTimeout(function(){document.documentElement.classList.add('reveal-failsafe')},4000);</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet"/>
@@ -114,7 +115,8 @@
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     height: 52px; padding: 0 28px; border: 0; border-radius: 6px; cursor: pointer;
     font-family: var(--font); font-size: 15px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
-    text-decoration: none; white-space: nowrap; transition: background-color .15s ease;
+    text-decoration: none; white-space: nowrap;
+    transition: background-color .2s ease, transform .2s cubic-bezier(.22,.61,.36,1), box-shadow .2s ease;
   }
   .btn-primary, .tu-btn-primary { background: var(--blue); color: #fff; }
   .btn-primary:hover, .tu-btn-primary:hover { background: var(--blue-hover); }
@@ -276,10 +278,57 @@
   @keyframes helpSpin { to { transform: rotate(360deg); } }
   .help-spinner { animation: helpSpin .7s linear infinite; }
 
+  /* ═════════ Motion ═════════
+     Transform and opacity only, so nothing here can shift the layout. */
+
+  /* Buttons */
+  .btn:hover, .tu-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 14px -6px rgba(10,27,51,0.4); }
+  .btn:active, .tu-btn:active { transform: translateY(0) scale(0.98); box-shadow: none; transition-duration: .08s; }
+  .btn:disabled, .tu-btn:disabled { cursor: default; }
+  .btn:disabled:hover, .tu-btn:disabled:hover { transform: none; box-shadow: none; }
+  .section-dark :focus-visible, .offer:not(.is-light) :focus-visible { outline-color: #fff; }
+  .offer.is-light :focus-visible { outline-color: var(--blue); }
+  .faq summary { transition: color .15s ease; }
+  .faq summary:hover { color: var(--blue); }
+
+  /* Hero entrance: CSS only, so it never depends on JavaScript */
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  .hero .eyebrow, .hero h1, .hero .lead, .hero .offer-scene { animation: rise .6s cubic-bezier(.22,.61,.36,1) backwards; }
+  .hero h1 { animation-delay: 70ms; }
+  .hero .lead { animation-delay: 140ms; }
+  .hero .offer-scene { animation-delay: 220ms; }
+
+  /* Scroll reveal: content is only hidden while JavaScript is running, and a failsafe shows it if the script never starts */
+  .js [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity .55s cubic-bezier(.22,.61,.36,1), transform .55s cubic-bezier(.22,.61,.36,1); transition-delay: var(--d, 0ms); }
+  .js [data-reveal].is-in, .js.reveal-failsafe [data-reveal] { opacity: 1; transform: none; }
+  h2[data-reveal] { --d: 60ms; }
+  .lead[data-reveal], .head-copy[data-reveal], .statement[data-reveal] { --d: 120ms; }
+  [data-stagger] > [data-reveal]:nth-child(2) { --d: 70ms; }
+  [data-stagger] > [data-reveal]:nth-child(3) { --d: 140ms; }
+  [data-stagger] > [data-reveal]:nth-child(4) { --d: 210ms; }
+  [data-stagger] > [data-reveal]:nth-child(n+5) { --d: 280ms; }
+
+  /* 3D tilt on the offer card (pointer devices only; the angles are set in JavaScript) */
+  .offer-scene { perspective: 1100px; }
+  .offer { transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); box-shadow: var(--sx, 0px) var(--sy, 18px) 44px -22px rgba(4,12,26,0.5); transition: transform .6s cubic-bezier(.22,.61,.36,1), box-shadow .6s ease; }
+  .offer-scene.is-tilting .offer { transition: transform .12s linear, box-shadow .2s ease; will-change: transform; }
+  .offer-pct, .offer-now { transition: transform .5s cubic-bezier(.22,.61,.36,1); }
+  .offer-scene.is-tilting .offer-pct { transform: translateZ(14px); }
+  .offer-scene.is-tilting .offer-now { transform: translateZ(28px); }
+  @media (hover: none) {
+    .offer { transition: transform .2s ease, box-shadow .2s ease; }
+    .offer:active:not(:has(.btn:active)) { transform: scale(0.992); }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     #mobile-menu, #mobile-menu-panel, #help-modal-panel, #help-modal-backdrop { transition: none !important; }
     .help-spinner { animation: none; }
+    .hero .eyebrow, .hero h1, .hero .lead, .hero .offer-scene { animation: none !important; }
+    .js [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .offer, .offer-pct, .offer-now { transform: none !important; transition: none !important; }
+    .btn, .tu-btn { transition: background-color .15s ease !important; }
+    .btn:hover, .btn:active, .tu-btn:hover, .tu-btn:active { transform: none !important; box-shadow: none !important; }
   }
 </style>
 </head>
@@ -330,10 +379,11 @@
     <div>
       <p class="label eyebrow">Trader U</p>
       <h1 class="h1"><span class="line">Trade With a Plan.</span> <span class="line">Not a Guess.</span></h1>
-      <p class="lead">Learn to research opportunities, manage risk, and build your trading process alongside the Trader U community.</p>
+      <p class="lead">Learn how to research coins and handle risk. Build a trading plan you can follow, with the Trader U community.</p>
     </div>
 
-    <div class="offer" role="group" aria-label="Black Friday offer: 60% off. Original price $797, Black Friday price $299. Save $498.">
+    <div class="offer-scene" data-tilt>
+      <div class="offer" role="group" aria-label="Black Friday offer: 60% off. Original price $797, Black Friday price $299. Save $498.">
       <div class="offer-top label"><span>Black Friday</span><span>Membership</span></div>
       <p class="offer-pct">60% OFF</p>
       <p class="offer-was"><s>$797</s></p>
@@ -341,6 +391,7 @@
       <p class="offer-save">Save $498 this Black Friday</p>
       <div class="offer-cta"><a href="/checkout" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">JOIN TRADER U</a></div>
       <p class="offer-fine">Discount already applied at checkout</p>
+      </div>
     </div>
   </div>
 </section>
@@ -348,13 +399,13 @@
 <!-- ═════════ ABOUT ═════════ -->
 <section id="about" class="section section-white">
   <div class="wrap">
-    <p class="label eyebrow">What Trader U is</p>
-    <p class="statement">Trader U is a memecoin trading community and education platform. You learn how to find opportunities, read the market, plan entries and exits, manage risk, and build your own process, alongside a community of active traders.</p>
+    <p class="label eyebrow" data-reveal>What Trader U is</p>
+    <p class="statement" data-reveal>Trader U is a place to learn memecoin trading. You learn how to find ideas, read the market, and plan when to buy and sell. You also learn to manage risk and build your own plan, with a community of active traders.</p>
 
-    <div class="facts">
-      <div class="fact"><h3 class="h3">Curriculum</h3><p class="body">Starts with wallet setup and market basics, then moves into narratives, entries, exits, and risk management.</p></div>
-      <div class="fact"><h3 class="h3">Community</h3><p class="body">Student chat, student help, and market discussion.</p></div>
-      <div class="fact"><h3 class="h3">Access</h3><p class="body">Lifetime access to the core education, with immediate access right after checkout.</p></div>
+    <div class="facts" data-stagger>
+      <div class="fact" data-reveal><h3 class="h3">Curriculum</h3><p class="body">Start with how to set up a wallet and how the market works. Then learn about trends, when to buy and sell, and how to manage risk.</p></div>
+      <div class="fact" data-reveal><h3 class="h3">Community</h3><p class="body">Chat with other students, get help, and talk about the market.</p></div>
+      <div class="fact" data-reveal><h3 class="h3">Access</h3><p class="body">You keep the core lessons for life. You get in right after checkout.</p></div>
     </div>
   </div>
 </section>
@@ -363,16 +414,16 @@
 <section id="education" class="section">
   <div class="wrap split">
     <div class="split-head split-sticky">
-      <p class="label eyebrow">Core education</p>
-      <h2 class="h2">Six skills. One repeatable process.</h2>
+      <p class="label eyebrow" data-reveal>What you learn</p>
+      <h2 class="h2" data-reveal>Six skills. One plan.</h2>
     </div>
-    <div class="split-body rows">
-      <div class="row"><span class="row-num">01</span><div><h3 class="h3">Find opportunities</h3><p class="body">Narratives, market context, and wallet tracking.</p></div></div>
-      <div class="row"><span class="row-num">02</span><div><h3 class="h3">Read the market</h3><p class="body">Market cap, liquidity, volume, and price action.</p></div></div>
-      <div class="row"><span class="row-num">03</span><div><h3 class="h3">Enter with a plan</h3><p class="body">Entries, timing, confirmation, and avoiding FOMO.</p></div></div>
-      <div class="row"><span class="row-num">04</span><div><h3 class="h3">Manage risk</h3><p class="body">Position sizing, exits, and protecting capital.</p></div></div>
-      <div class="row"><span class="row-num">05</span><div><h3 class="h3">Use the right tools</h3><p class="body">Wallets, terminals, Dexscreener, and tracking.</p></div></div>
-      <div class="row"><span class="row-num">06</span><div><h3 class="h3">Build your process</h3><p class="body">Journaling, reviewing trades, and building better habits.</p></div></div>
+    <div class="split-body rows" data-stagger>
+      <div class="row" data-reveal><span class="row-num">01</span><div><h3 class="h3">Spot ideas</h3><p class="body">Learn what is trending, what is going on in the market, and how to track wallets.</p></div></div>
+      <div class="row" data-reveal><span class="row-num">02</span><div><h3 class="h3">Read the market</h3><p class="body">Learn what market cap, liquidity, volume, and price moves can tell you.</p></div></div>
+      <div class="row" data-reveal><span class="row-num">03</span><div><h3 class="h3">Buy with a plan</h3><p class="body">Learn when to buy, how to time it, and how to avoid FOMO, the fear of missing out.</p></div></div>
+      <div class="row" data-reveal><span class="row-num">04</span><div><h3 class="h3">Manage risk</h3><p class="body">Learn how much to put in, when to get out, and how to protect your money.</p></div></div>
+      <div class="row" data-reveal><span class="row-num">05</span><div><h3 class="h3">Use the right tools</h3><p class="body">Learn to use wallets, trading terminals, Dexscreener, and tracking tools.</p></div></div>
+      <div class="row" data-reveal><span class="row-num">06</span><div><h3 class="h3">Build your plan</h3><p class="body">Keep a trading journal, review your trades, and build better habits.</p></div></div>
     </div>
   </div>
 </section>
@@ -380,13 +431,13 @@
 <!-- ═════════ PROCESS ═════════ -->
 <section id="process" class="section section-dark">
   <div class="wrap">
-    <p class="label eyebrow">How it works</p>
-    <h2 class="h2">Research. Plan. Execute. Review.</h2>
-    <div class="steps">
-      <div class="step"><span class="step-num">01</span><h3 class="h3">Research</h3><p>Understand what is behind a narrative before you touch it.</p></div>
-      <div class="step"><span class="step-num">02</span><h3 class="h3">Plan</h3><p>Decide the entry, the exit, and the size before you act.</p></div>
-      <div class="step"><span class="step-num">03</span><h3 class="h3">Execute</h3><p>Make your own decision and follow the plan you wrote.</p></div>
-      <div class="step"><span class="step-num">04</span><h3 class="h3">Review</h3><p>Look back at what worked, what did not, and what you missed.</p></div>
+    <p class="label eyebrow" data-reveal>How it works</p>
+    <h2 class="h2" data-reveal>Research. Plan. Trade. Review.</h2>
+    <div class="steps" data-stagger>
+      <div class="step" data-reveal><span class="step-num">01</span><h3 class="h3">Research</h3><p>Find out what is behind a trend before you trade it.</p></div>
+      <div class="step" data-reveal><span class="step-num">02</span><h3 class="h3">Plan</h3><p>Decide when to buy, when to sell, and how much to use before you act.</p></div>
+      <div class="step" data-reveal><span class="step-num">03</span><h3 class="h3">Trade</h3><p>Make your own choice. Then follow the plan you wrote.</p></div>
+      <div class="step" data-reveal><span class="step-num">04</span><h3 class="h3">Review</h3><p>Look back. See what worked, what did not, and what you missed.</p></div>
     </div>
   </div>
 </section>
@@ -394,14 +445,14 @@
 <!-- ═════════ COMMUNITY ═════════ -->
 <section id="community" class="section">
   <div class="wrap">
-    <p class="label eyebrow">Community and support</p>
-    <h2 class="h2">You're not doing this alone.</h2>
-    <p class="lead head-copy">Members work through the same markets, in the same channels, every day. It is not a signals feed, and it is not a place to outsource your decisions.</p>
-    <div class="channels">
-      <div class="channel"><h3 class="h3">Lessons</h3><p class="body">The core curriculum, taught in order.</p></div>
-      <div class="channel"><h3 class="h3">Student Chat</h3><p class="body">Talk through ideas and questions with other students.</p></div>
-      <div class="channel"><h3 class="h3">Student Help</h3><p class="body">Ask for help when you get stuck on a lesson or a setup.</p></div>
-      <div class="channel"><h3 class="h3">Market Discussion</h3><p class="body">Share what you are noticing in the market and why it matters.</p></div>
+    <p class="label eyebrow" data-reveal>Community and support</p>
+    <h2 class="h2" data-reveal>You're not doing this alone.</h2>
+    <p class="lead head-copy" data-reveal>Members share the same channels every day. This is not a signals feed. You make your own choices.</p>
+    <div class="channels" data-stagger>
+      <div class="channel" data-reveal><h3 class="h3">Lessons</h3><p class="body">The main lessons, taught in order.</p></div>
+      <div class="channel" data-reveal><h3 class="h3">Student Chat</h3><p class="body">Talk with other students about ideas and questions.</p></div>
+      <div class="channel" data-reveal><h3 class="h3">Student Help</h3><p class="body">Ask for help when you get stuck on a lesson or a setup.</p></div>
+      <div class="channel" data-reveal><h3 class="h3">Market Discussion</h3><p class="body">Share what you see in the market and why it matters.</p></div>
     </div>
   </div>
 </section>
@@ -409,24 +460,24 @@
 <!-- ═════════ WHO IT IS FOR ═════════ -->
 <section id="fit" class="section section-white">
   <div class="wrap">
-    <p class="label eyebrow">Who it is for</p>
-    <h2 class="h2" style="max-width:18em;">Built for traders tired of making the same mistakes.</h2>
-    <div class="fit">
-      <div class="fit-col is-for">
+    <p class="label eyebrow" data-reveal>Who it is for</p>
+    <h2 class="h2" data-reveal style="max-width:18em;">Built for traders who are tired of making the same mistakes.</h2>
+    <div class="fit" data-stagger>
+      <div class="fit-col is-for" data-reveal>
         <h3 class="h3">This is for you</h3>
         <ul>
           <li>You want to understand memecoins before you trade them.</li>
-          <li>You want to learn how traders find and judge narratives.</li>
-          <li>You want people around you who are watching the market.</li>
-          <li>You want to improve your entries, exits, and risk management.</li>
+          <li>You want to learn how traders find and judge trends.</li>
+          <li>You want people around you who watch the market.</li>
+          <li>You want to get better at buying, selling, and managing risk.</li>
         </ul>
       </div>
-      <div class="fit-col is-not">
+      <div class="fit-col is-not" data-reveal>
         <h3 class="h3">This is not for you</h3>
         <ul>
           <li>You expect every call to work out.</li>
-          <li>You want someone else to make every decision.</li>
-          <li>You are not willing to study.</li>
+          <li>You want someone else to make every choice.</li>
+          <li>You do not want to study.</li>
         </ul>
       </div>
     </div>
@@ -437,34 +488,34 @@
 <section id="faq" class="section">
   <div class="wrap split">
     <div class="split-head split-sticky">
-      <p class="label eyebrow">FAQ</p>
-      <h2 class="h2">Questions, answered.</h2>
-      <p class="body head-copy">Have another question? Open Live Help in the corner of the page.</p>
+      <p class="label eyebrow" data-reveal>FAQ</p>
+      <h2 class="h2" data-reveal>Questions, answered.</h2>
+      <p class="body head-copy" data-reveal>Have another question? Tap Live Help in the corner.</p>
     </div>
-    <div class="split-body faq">
+    <div class="split-body faq" data-reveal>
       <details class="faq-item">
         <summary>What is Trader U?</summary>
-        <p>Trader U is a memecoin trading community and education platform. You learn how to find opportunities, read the market, plan entries and exits, manage risk, and build your own process, alongside a community of active traders.</p>
+        <p>Trader U is a place to learn memecoin trading. You learn how to find ideas, read the market, plan when to buy and sell, manage risk, and build your own plan. You learn alongside a community of active traders.</p>
       </details>
       <details class="faq-item">
         <summary>Is this beginner friendly?</summary>
-        <p>Yes. Trader U starts with wallet setup and market basics before moving into narratives, entries, exits, and risk management.</p>
+        <p>Yes. You start with how to set up a wallet and how the market works. Then you learn about trends, when to buy and sell, and how to manage risk.</p>
       </details>
       <details class="faq-item">
         <summary>Is this a signals group?</summary>
-        <p>No. Trader U is not a blind signals or copy-trading group. You learn how to research opportunities, understand setups, manage risk, and make your own trading decisions.</p>
+        <p>No. Trader U is not a signals group, and it is not copy trading. You learn how to research ideas, understand setups, manage risk, and make your own trading choices.</p>
       </details>
       <details class="faq-item">
         <summary>Are workshops included?</summary>
-        <p>No. Workshops are separate products and are not included in the Trader U membership.</p>
+        <p>No. Workshops are separate products. They are not part of the Trader U membership.</p>
       </details>
       <details class="faq-item">
         <summary>Is this a monthly subscription?</summary>
-        <p>No. Trader U is a one-time payment, plus applicable taxes at checkout, with lifetime access to the core education.</p>
+        <p>No. You pay one time, plus any taxes that apply at checkout. You keep lifetime access to the core lessons.</p>
       </details>
       <details class="faq-item">
         <summary>What happens after I purchase?</summary>
-        <p>You get immediate access to the Trader U curriculum and community right after checkout.</p>
+        <p>You get access to the Trader U lessons and community right after checkout.</p>
       </details>
       <details class="faq-item">
         <summary>What is the refund policy?</summary>
@@ -478,17 +529,18 @@
 <section id="pricing" class="section section-dark">
   <div class="wrap close-grid">
     <div>
-      <p class="label eyebrow">Black Friday membership</p>
-      <h2 class="h2">Join Trader U at 60% off.</h2>
-      <ul class="included">
-        <li><strong>Lessons, student chat, student help, and market discussion.</strong></li>
-        <li><strong>Core education with lifetime access.</strong></li>
-        <li><strong>One-time payment,</strong> plus applicable fees and taxes at checkout.</li>
-        <li>Workshops are separate products and are not included in the membership.</li>
+      <p class="label eyebrow" data-reveal>Black Friday membership</p>
+      <h2 class="h2" data-reveal>Join Trader U at 60% off.</h2>
+      <ul class="included" data-reveal>
+        <li><strong>Lessons, student chat, student help, and market talk.</strong></li>
+        <li><strong>Lifetime access to the core lessons.</strong></li>
+        <li><strong>You pay one time.</strong> Fees and taxes that apply are added at checkout.</li>
+        <li>Workshops are separate. They are not included in the membership.</li>
       </ul>
     </div>
 
-    <div class="offer is-light" role="group" aria-label="Black Friday offer: 60% off. Original price $797, Black Friday price $299. Save $498.">
+    <div class="offer-scene" data-tilt data-reveal>
+      <div class="offer is-light" role="group" aria-label="Black Friday offer: 60% off. Original price $797, Black Friday price $299. Save $498.">
       <div class="offer-top label"><span>Black Friday</span><span>Membership</span></div>
       <p class="offer-pct">60% OFF</p>
       <p class="offer-was"><s>$797</s></p>
@@ -496,6 +548,7 @@
       <p class="offer-save">Save $498 this Black Friday</p>
       <div class="offer-cta"><a href="/checkout" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">JOIN TRADER U</a></div>
       <p class="offer-fine">Discount already applied at checkout</p>
+      </div>
     </div>
   </div>
 </section>
@@ -833,6 +886,79 @@
       }
     });
   }
+</script>
+
+<script>
+  // ─── SCROLL REVEAL ───
+  // Content is visible by default. This only adds a short fade-and-rise as sections scroll into view.
+  (function () {
+    if (window.__rv) clearTimeout(window.__rv);
+    var els = document.querySelectorAll('[data-reveal]');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) {
+      els.forEach(function (el) { el.classList.add('is-in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+
+  // ─── 3D TILT ON THE OFFER CARD ───
+  // Mouse and trackpad only. Touch and reduced-motion users get a flat card.
+  (function () {
+    var scenes = document.querySelectorAll('[data-tilt]');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+    if (!scenes.length || reduce.matches || !fine.matches) return;
+    var MAX = 4.5; // degrees
+
+    scenes.forEach(function (scene) {
+      var card = scene.querySelector('.offer');
+      if (!card) return;
+      var rx = 0, ry = 0, frame = 0;
+
+      function paint() {
+        frame = 0;
+        card.style.setProperty('--rx', rx.toFixed(2) + 'deg');
+        card.style.setProperty('--ry', ry.toFixed(2) + 'deg');
+        card.style.setProperty('--sx', (-ry * 3).toFixed(1) + 'px');
+        card.style.setProperty('--sy', (22 + rx * 3).toFixed(1) + 'px');
+      }
+      function queue() { if (!frame) frame = requestAnimationFrame(paint); }
+
+      scene.addEventListener('pointerenter', function (e) {
+        if (e.pointerType === 'mouse' && !reduce.matches) scene.classList.add('is-tilting');
+      });
+      scene.addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'mouse' || reduce.matches) return;
+        if (e.target.closest && e.target.closest('.offer-cta')) {
+          // Keep the checkout button perfectly still and flat under the pointer.
+          rx = 0; ry = 0;
+        } else {
+          // Measure the stable outer scene, not the rotated card, so the tilt cannot feed back on itself.
+          var r = scene.getBoundingClientRect();
+          var px = (e.clientX - r.left) / r.width - 0.5;
+          var py = (e.clientY - r.top) / r.height - 0.5;
+          ry = Math.max(-MAX, Math.min(MAX, px * MAX * 2));
+          rx = Math.max(-MAX, Math.min(MAX, -py * MAX * 2));
+        }
+        queue();
+      });
+      scene.addEventListener('pointerleave', function () {
+        rx = 0; ry = 0;
+        scene.classList.remove('is-tilting');
+        if (frame) { cancelAnimationFrame(frame); frame = 0; }
+        paint();
+      });
+    });
+  })();
 </script>
 
 </body>
