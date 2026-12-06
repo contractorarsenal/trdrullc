@@ -240,6 +240,15 @@
   .channel .h3 { margin-bottom: 6px; }
   .channel p { font-size: 16px; color: var(--ink-2); line-height: 1.55; }
 
+  /* ═════════ Member stories ═════════ */
+  .story-grid { display: grid; gap: 28px; justify-content: center; grid-template-columns: minmax(0, 320px); }
+  @media (min-width: 720px) { .story-grid { grid-template-columns: repeat(2, minmax(0, 320px)); gap: 40px; } }
+  .story { margin: 0; }
+  .story-video { aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden; background: #000; border: 1px solid var(--line-strong); box-shadow: 0 30px 80px -34px rgba(255,90,54,0.35); }
+  .story-video video { width: 100%; height: 100%; object-fit: cover; display: block; background: #000; }
+  .story figcaption { margin-top: 14px; text-align: center; color: var(--accent); }
+  .story-note { max-width: 560px; margin: 32px auto 0; text-align: center; }
+
   /* ═════════ Founder ═════════ */
   .founder-grid { display: grid; gap: 36px; align-items: center; }
   @media (min-width: 900px) { .founder-grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 72px; } }
@@ -534,6 +543,27 @@
       <div class="channel" data-reveal><h3 class="h3">Student Help</h3><p>Ask for help when you get stuck on a lesson or a setup.</p></div>
       <div class="channel" data-reveal><h3 class="h3">Market Discussion</h3><p>Share what you see in the market and why it matters.</p></div>
     </div>
+  </div>
+</section>
+
+<!-- ═════════ MEMBER STORIES ═════════ -->
+<section id="stories" class="section">
+  <div class="wrap">
+    <div class="section-head" style="margin:0 auto 40px;text-align:center;">
+      <p class="label eyebrow" data-reveal style="justify-content:center;">Member stories</p>
+      <h2 class="h2" data-reveal>Hear it from members.</h2>
+    </div>
+    <div class="story-grid" data-stagger>
+      <figure class="story" data-reveal>
+        <div class="story-video"><video controls playsinline preload="metadata" src="https://pub-239ebd90813e4abea8164fd831744d05.r2.dev/IMG_1494.MOV#t=0.1" aria-label="Trader U member video"></video></div>
+        <figcaption><span class="label">Community member</span></figcaption>
+      </figure>
+      <figure class="story" data-reveal>
+        <div class="story-video"><video controls playsinline preload="metadata" src="https://pub-239ebd90813e4abea8164fd831744d05.r2.dev/1110458d98a24ca1920661b9ecd6ed0e.mov#t=0.1" aria-label="Trader U member video"></video></div>
+        <figcaption><span class="label">Community member</span></figcaption>
+      </figure>
+    </div>
+    <p class="tu-fine story-note" data-reveal>Individual member experiences. Results vary and are not guaranteed. Trading involves risk of loss.</p>
   </div>
 </section>
 
