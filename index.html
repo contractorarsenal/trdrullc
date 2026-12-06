@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Trader U | Memecoin Trading Community &amp; Education</title>
-<meta name="description" content="Trader U teaches memecoin trading. Learn how to research coins, manage risk, and build a trading plan with a community of active traders."/>
+<title>Trader U | Learn Memecoin Trading, Step by Step</title>
+<meta name="description" content="Join Trader U. Learn memecoin trading step by step with easy lessons, a friendly community, and a free hands-on class. Join in 3 easy steps."/>
 <script>document.documentElement.classList.add('js');window.__rv=setTimeout(function(){document.documentElement.classList.add('reveal-failsafe')},4000);</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -15,14 +15,14 @@
     theme: {
       extend: {
         colors: {
-          void: "#FFFFFF",
-          surface: "#F3F1EB",
-          surface2: "#FFFFFF",
-          ink: "#0A1B33",
-          ink2: "#4B5B72",
-          ink3: "#6B7A90",
-          accent: "#2547F4",
-          accenthover: "#1B38D1",
+          void: "#0F0F11",
+          surface: "#131315",
+          surface2: "#1A1A1D",
+          ink: "#F7F5F0",
+          ink2: "#B9B6AE",
+          ink3: "#8E8B84",
+          accent: "#FF5A36",
+          accenthover: "#FF7455",
           white: "#FFFFFF",
         },
         fontFamily: {
@@ -35,73 +35,66 @@
   }
 </script>
 <style>
-  /* ═════════ Design tokens ═════════ */
+  /* ═════════ Design tokens: black and orange ═════════ */
   :root {
-    --paper: #FAF9F5;
-    --white: #FFFFFF;
-    --navy: #0A1B33;
-    --ink: #0A1B33;
-    --ink-2: #4B5B72;
-    --on-dark: #FFFFFF;
-    --on-dark-2: #A9B6CC;
-    --blue: #2547F4;
-    --blue-hover: #1B38D1;
-    --blue-light: #7B97FF;
-    --blue-soft: #E8EDFF;
-    --rule: #E3E0D7;
-    --rule-dark: rgba(255,255,255,0.14);
+    --bg: #0A0A0B;
+    --surface: #131315;
+    --surface-2: #1A1A1D;
+    --ink: #F7F5F0;
+    --ink-2: #B9B6AE;
+    --ink3: #8E8B84;
+    --accent: #FF5A36;
+    --accent-hover: #FF7455;
+    --accent-soft: rgba(255,90,54,0.14);
+    --accent-text: #0A0A0B;
+    --rule: rgba(255,255,255,0.1);
+    --line: rgba(255,255,255,0.12);
+    --line-strong: rgba(255,255,255,0.22);
+    --void: #0F0F11;
+    --surface2: #1A1A1D;
     --font: 'Geist', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-
-    /* aliases used by the Live Help dialog markup */
-    --void: #FFFFFF;
-    --surface: #F3F1EB;
-    --surface-2: #FFFFFF;
-    --ink3: #6B7A90;
-    --accent: #2547F4;
-    --accent-hover: #1B38D1;
-    --accent-soft: #E8EDFF;
-    --line: #E3E0D7;
-    --line-strong: #CFCBC0;
     --font-heading: var(--font);
     --font-body: var(--font);
     --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
   }
 
   *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; font-feature-settings: "tnum" 0; overflow-x: hidden; }
-  h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; background: var(--bg); color-scheme: dark; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  h1, h2, h3, p, ul, dl, dd, figure { margin: 0; padding: 0; }
   ul { list-style: none; }
   a { color: inherit; }
-  ::selection { background: var(--blue); color: #fff; }
-  a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, textarea:focus-visible {
-    outline: 2px solid var(--blue); outline-offset: 3px;
+  img, video { max-width: 100%; }
+  ::selection { background: var(--accent); color: #0A0A0B; }
+  a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, textarea:focus-visible, video:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 3px;
   }
-  .skip-link { position: absolute; left: -9999px; top: 8px; z-index: 100; background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 6px; font-size: 14px; }
+  .skip-link { position: absolute; left: -9999px; top: 8px; z-index: 100; background: var(--accent); color: #0A0A0B; padding: 10px 16px; border-radius: 6px; font-size: 14px; font-weight: 600; }
   .skip-link:focus { left: 8px; }
 
-  /* ═════════ Type scale (one scale, reused everywhere) ═════════
-     label 12 · small 14 · body 16 · lead 17–19 · h3 20 · h2 28–44 · h1 34–76 · price 88–120
-     weights: 400 / 500 / 600 only                                                       */
-  .label { font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; }
-  .eyebrow { color: var(--blue); margin-bottom: 20px; }
-  .h1 { font-size: clamp(34px, 8.4vw, 64px); line-height: 1.02; letter-spacing: -0.045em; font-weight: 600; }
-  .h2 { font-size: clamp(28px, 4.4vw, 44px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 600; text-wrap: balance; }
-  .h3 { font-size: 20px; line-height: 1.3; letter-spacing: -0.01em; font-weight: 600; }
-  .lead { font-size: clamp(17px, 1.6vw, 19px); line-height: 1.6; color: var(--ink-2); max-width: 50ch; }
-  .body { font-size: 16px; line-height: 1.6; color: var(--ink-2); }
-  .small { font-size: 14px; line-height: 1.55; color: var(--ink-2); }
+  /* ═════════ Type ═════════ */
+  .label { font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+  .eyebrow { color: var(--accent); margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+  .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 99px; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); flex: 0 0 auto; }
+  .h1 { font-size: clamp(40px, 9.6vw, 64px); line-height: 1; letter-spacing: -0.045em; font-weight: 600; text-wrap: balance; }
+  .h2 { font-size: clamp(30px, 5vw, 50px); line-height: 1.06; letter-spacing: -0.035em; font-weight: 600; text-wrap: balance; }
+  .h3 { font-size: 21px; line-height: 1.25; letter-spacing: -0.015em; font-weight: 600; }
+  .lead { font-size: clamp(18px, 1.8vw, 21px); line-height: 1.55; color: var(--ink-2); max-width: 46ch; }
+  .body { font-size: 17px; line-height: 1.6; color: var(--ink-2); }
+  .small { font-size: 15px; line-height: 1.55; color: var(--ink-2); }
   .tu-h4 { font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
   .tu-body-sm { font-size: 15px; line-height: 1.6; color: var(--ink-2); }
   .tu-fine { font-size: 12px; line-height: 1.6; color: var(--ink3); }
+  .hot { color: var(--accent); }
 
   /* ═════════ Layout ═════════ */
   .wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
   @media (min-width: 768px) { .wrap { padding: 0 32px; } }
   @media (min-width: 1024px) { .wrap { padding: 0 48px; } }
-  .section { padding: clamp(72px, 9vw, 128px) 0; position: relative; }
-  .section-white { background: var(--white); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-  .section-dark { background: var(--navy); color: var(--on-dark); }
+  .section { padding: clamp(64px, 8vw, 112px) 0; position: relative; }
+  .section-alt { background: var(--surface); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .section-head { max-width: 760px; }
+  .section-head .lead { margin-top: 18px; }
   .split { display: grid; gap: 40px; }
   @media (min-width: 900px) {
     .split { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
@@ -109,152 +102,188 @@
     .split-body { grid-column: 7 / span 6; }
     .split-sticky { position: sticky; top: 112px; align-self: start; }
   }
+  .head-copy { max-width: 56ch; margin-top: 18px; }
 
   /* ═════════ Buttons ═════════ */
   .btn, .tu-btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    height: 52px; padding: 0 28px; border: 0; border-radius: 6px; cursor: pointer;
-    font-family: var(--font); font-size: 15px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+    height: 56px; padding: 0 30px; border: 0; border-radius: 8px; cursor: pointer;
+    font-family: var(--font); font-size: 16px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
     text-decoration: none; white-space: nowrap;
     transition: background-color .2s ease, transform .2s cubic-bezier(.22,.61,.36,1), box-shadow .2s ease;
   }
-  .btn-primary, .tu-btn-primary { background: var(--blue); color: #fff; }
-  .btn-primary:hover, .tu-btn-primary:hover { background: var(--blue-hover); }
-  .tu-btn-light { background: var(--navy); color: #fff; }
-  .tu-btn-light:hover { background: #173250; }
+  .btn-primary, .tu-btn-primary { background: var(--accent); color: var(--accent-text); box-shadow: 0 10px 30px -12px rgba(255,90,54,0.7); }
+  .btn-primary:hover, .tu-btn-primary:hover { background: var(--accent-hover); }
+  .tu-btn-light { background: var(--ink); color: #0A0A0B; }
+  .tu-btn-light:hover { background: #fff; }
+  .btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--line-strong); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
   .btn-block { width: 100%; }
-  .btn-sm { height: 38px; padding: 0 16px; font-size: 13px; }
+  .btn-sm { height: 40px; padding: 0 18px; font-size: 13px; }
+  .btn-lg { height: 62px; font-size: 17px; padding: 0 38px; }
+  .btn:hover, .tu-btn:hover { transform: translateY(-2px); }
+  .btn-primary:hover, .tu-btn-primary:hover { box-shadow: 0 16px 36px -12px rgba(255,90,54,0.85); }
+  .btn:active, .tu-btn:active { transform: translateY(0) scale(0.98); transition-duration: .08s; }
+  .btn:disabled, .tu-btn:disabled { cursor: default; }
+  .btn:disabled:hover, .tu-btn:disabled:hover { transform: none; }
 
   /* ═════════ Header ═════════ */
   #site-nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 50;
-    background: rgba(250,249,245,0.92); border-bottom: 1px solid transparent;
-    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    background: rgba(10,10,11,0.85); border-bottom: 1px solid transparent;
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
     transition: border-color .2s ease;
   }
   #site-nav.nav-solid { border-bottom-color: var(--rule); }
-  .nav-inner { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-  .brand { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
-  .nav-links { display: none; gap: 32px; font-size: 14px; color: var(--ink-2); }
+  .nav-inner { height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .brand { font-size: 19px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }
+  .brand b { color: var(--accent); font-weight: 600; }
+  .nav-links { display: none; gap: 32px; font-size: 15px; color: var(--ink-2); }
   .nav-links a { text-decoration: none; transition: color .15s ease; }
   .nav-links a:hover { color: var(--ink); }
   @media (min-width: 960px) { .nav-links { display: flex; } }
   .nav-right { display: flex; align-items: center; gap: 4px; }
   .burger { width: 44px; height: 44px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; background: transparent; border: 0; cursor: pointer; }
-  .burger span { display: block; width: 20px; height: 1.5px; background: var(--ink); }
+  .burger span { display: block; width: 22px; height: 2px; background: var(--ink); }
   @media (min-width: 960px) { .burger { display: none; } }
 
   #mobile-menu { position: fixed; inset: 0; z-index: 60; opacity: 0; visibility: hidden; transition: visibility 0s linear .28s, opacity .28s ease; }
   #mobile-menu.open { opacity: 1; visibility: visible; transition-delay: 0s; }
-  #mobile-menu-backdrop { position: absolute; inset: 0; background: rgba(10,27,51,0.4); }
-  #mobile-menu-panel { position: absolute; top: 0; left: 0; right: 0; background: var(--paper); border-bottom: 1px solid var(--rule); transform: translateY(-100%); transition: transform .28s ease; }
+  #mobile-menu-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,0.6); }
+  #mobile-menu-panel { position: absolute; top: 0; left: 0; right: 0; background: var(--surface); border-bottom: 1px solid var(--rule); transform: translateY(-100%); transition: transform .28s ease; }
   #mobile-menu.open #mobile-menu-panel { transform: translateY(0); }
-  .mm-head { height: 64px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--rule); }
+  .mm-head { height: 68px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--rule); }
   .mm-close { width: 44px; height: 44px; margin-right: -12px; display: flex; align-items: center; justify-content: center; background: transparent; border: 0; font-size: 18px; color: var(--ink-2); cursor: pointer; }
   .mm-links { padding: 4px 20px 24px; }
-  .mobile-link { display: block; padding: 16px 0; border-bottom: 1px solid var(--rule); font-size: 18px; font-weight: 500; color: var(--ink); text-decoration: none; }
-  .mobile-link:last-child { border-bottom: 0; color: var(--blue); }
+  .mobile-link { display: block; padding: 16px 0; border-bottom: 1px solid var(--rule); font-size: 19px; font-weight: 500; color: var(--ink); text-decoration: none; }
+  .mobile-link:last-child { border-bottom: 0; color: var(--accent); font-weight: 600; }
 
   /* ═════════ Hero ═════════ */
-  .hero { padding: 84px 0 64px; }
-  @media (min-width: 768px) { .hero { padding: 136px 0 96px; } }
-  @media (min-width: 1024px) { .hero { padding: 152px 0 120px; } }
-  .hero-grid { display: grid; gap: 24px; align-items: center; }
-  @media (min-width: 768px) { .hero-grid { gap: 44px; } }
-  @media (min-width: 1024px) { .hero-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 72px; } }
-  .hero .eyebrow { margin-bottom: 16px; }
+  .hero { padding: 100px 0 56px; position: relative; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; width: 720px; height: 720px; left: 50%; top: -360px; transform: translateX(-75%); background: radial-gradient(circle, rgba(255,90,54,0.32), rgba(255,90,54,0) 65%); pointer-events: none; }
+  @media (min-width: 768px) { .hero { padding: 148px 0 88px; } }
+  .hero-grid { display: grid; gap: 32px; align-items: center; position: relative; }
+  @media (min-width: 1024px) { .hero-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 72px; } }
   .hero h1 .line { display: block; }
-  .hero h1 .line + .line { color: var(--ink-2); }
-  .hero .lead { margin-top: 18px; }
-  @media (min-width: 768px) { .hero .lead { margin-top: 28px; } }
+  .hero h1 .line + .line { color: var(--accent); }
+  .hero .lead { margin-top: 22px; }
+  .hero-points { margin-top: 24px; display: grid; gap: 10px; }
+  .hero-points li { display: flex; gap: 12px; align-items: flex-start; font-size: 17px; line-height: 1.4; color: var(--ink); }
+  .hero-points li::before { content: ""; flex: 0 0 auto; width: 6px; height: 11px; margin: 4px 6px 0 4px; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
 
-  /* Offer panel: dark by default, .is-light on the closing section */
-  .offer { background: var(--navy); color: var(--on-dark); border-radius: 8px; padding: 20px; }
-  @media (min-width: 640px) { .offer { padding: 32px 36px; } }
-  .offer-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1px solid var(--rule-dark); color: var(--on-dark-2); }
-  .offer-pct { margin-top: 16px; font-size: clamp(44px, 12.5vw, 60px); line-height: 1; letter-spacing: -0.045em; font-weight: 600; color: var(--blue-light); }
-  @media (min-width: 640px) { .offer-pct { margin-top: 24px; } }
-  .offer-was { margin-top: 12px; font-size: 26px; line-height: 1.2; color: var(--on-dark-2); }
-  @media (min-width: 640px) { .offer-was { margin-top: 20px; } }
-  .offer-was s { text-decoration: line-through; text-decoration-thickness: 3px; text-decoration-color: currentColor; }
-  .offer-now { margin-top: 2px; font-size: clamp(84px, 24vw, 120px); line-height: 1; letter-spacing: -0.055em; font-weight: 600; color: var(--on-dark); }
-  .offer-save { margin-top: 8px; font-size: 17px; line-height: 1.4; color: var(--on-dark); }
-  .offer-bonus { list-style: none; margin: 18px 0 0; padding: 16px 0 0; border-top: 1px solid var(--rule-dark); display: grid; gap: 8px; font-size: 14px; line-height: 1.4; color: var(--on-dark-2); }
-  .offer-bonus strong { font-weight: 600; color: var(--on-dark); }
-  .offer.is-light .offer-bonus { border-top-color: var(--rule); color: var(--ink-2); }
-  .offer.is-light .offer-bonus strong { color: var(--ink); }
-  .offer-top + .offer-now { margin-top: 20px; }
-  @media (min-width: 640px) { .offer-top + .offer-now { margin-top: 28px; } }
-  .offer-code { margin-top: 14px; padding: 10px 12px; border: 1px dashed var(--rule-dark); border-radius: 6px; font-size: 15px; line-height: 1.35; color: var(--on-dark); }
-  .offer-code strong { font-weight: 600; letter-spacing: 0.04em; color: var(--blue-light); }
-  .offer.is-light .offer-code { border-color: var(--rule); color: var(--ink); }
-  .offer.is-light .offer-code strong { color: var(--blue); }
+  .hero-cta { margin-top: 26px; }
+  .hero-cta .btn { width: 100%; }
+  @media (min-width: 640px) { .hero-cta .btn { width: auto; } }
+  @media (min-width: 1024px) { .hero-cta { display: none; } }
+  @media (max-width: 639px) { .hero-points { display: none; } .hero .lead { margin-top: 16px; } .hero { padding-top: 92px; } }
+
+  /* Offer card */
+  .offer { background: var(--surface-2); border: 1px solid var(--line-strong); border-top: 3px solid var(--accent); color: var(--ink); border-radius: 12px; padding: 24px; }
+  @media (min-width: 640px) { .offer { padding: 34px 38px; } }
+  .offer-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1px solid var(--rule); color: var(--ink-2); }
+  .offer-now { margin-top: 20px; font-size: clamp(84px, 22vw, 120px); line-height: 1; letter-spacing: -0.055em; font-weight: 600; color: var(--ink); }
+  @media (min-width: 640px) { .offer-now { margin-top: 28px; } }
+  .offer-save { margin-top: 8px; font-size: 18px; line-height: 1.4; color: var(--ink-2); }
+  .offer-code { margin-top: 16px; padding: 12px 14px; border: 1px dashed var(--accent); background: var(--accent-soft); border-radius: 8px; font-size: 16px; line-height: 1.35; color: var(--ink); }
+  .offer-code strong { font-weight: 600; letter-spacing: 0.06em; color: var(--accent); font-size: 18px; }
   .offer-cta { margin-top: 20px; }
-  @media (min-width: 640px) { .offer-cta { margin-top: 28px; } }
-  .offer-fine { margin-top: 14px; font-size: 13px; line-height: 1.4; color: var(--on-dark-2); text-align: center; }
-  .offer.is-light { background: var(--white); color: var(--ink); }
-  .offer.is-light .offer-top { color: var(--ink-2); border-bottom-color: var(--rule); }
-  .offer.is-light .offer-pct { color: var(--blue); }
-  .offer.is-light .offer-was { color: var(--ink-2); }
-  .offer.is-light .offer-now { color: var(--ink); }
-  .offer.is-light .offer-save { color: var(--ink); }
-  .offer.is-light .offer-fine { color: var(--ink-2); }
+  .offer-fine { margin-top: 12px; font-size: 14px; line-height: 1.4; color: var(--ink-2); text-align: center; }
+  .offer-bonus { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--rule); display: grid; gap: 8px; font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+  .offer-bonus strong { font-weight: 600; color: var(--ink); }
 
-  /* ═════════ About ═════════ */
-  .statement { font-size: clamp(24px, 3.3vw, 38px); line-height: 1.22; letter-spacing: -0.03em; font-weight: 500; max-width: 26em; text-wrap: pretty; }
-  .facts { display: grid; gap: 0; margin-top: 64px; }
-  @media (min-width: 768px) { .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; margin-top: 88px; } }
-  .fact { border-top: 1px solid var(--ink); padding: 20px 0 32px; }
-  .fact .h3 { margin-bottom: 8px; }
+  /* ═════════ Video ═════════ */
+  .video-wrap { max-width: 980px; margin: 0 auto; }
+  .video-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #000; border: 1px solid var(--line-strong); box-shadow: 0 30px 80px -30px rgba(255,90,54,0.35); }
+  .video-frame video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #000; }
+  .video-cta { margin-top: 28px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+  .video-cta .btn { width: 100%; max-width: 420px; }
 
-  /* ═════════ Skills ═════════ */
-  .rows { border-bottom: 1px solid var(--rule); }
-  .row { display: grid; grid-template-columns: 48px minmax(0, 1fr); padding: 28px 0; border-top: 1px solid var(--rule); }
-  .row-num { padding-top: 3px; font-size: 14px; font-weight: 500; color: var(--blue); font-variant-numeric: tabular-nums; }
-  .row .h3 { margin-bottom: 6px; }
+  /* ═════════ Easy signup steps ═════════ */
+  .signup-steps { margin-top: 48px; display: grid; gap: 16px; counter-reset: s; }
+  @media (min-width: 900px) { .signup-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 56px; } }
+  .signup-step { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 28px 26px 30px; }
+  .section-alt .signup-step { background: var(--bg); }
+  .signup-num { width: 48px; height: 48px; border-radius: 99px; background: var(--accent); color: var(--accent-text); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 600; margin-bottom: 20px; }
+  .signup-step .h3 { margin-bottom: 8px; font-size: 24px; }
+  .signup-step p { font-size: 17px; line-height: 1.55; color: var(--ink-2); }
+  .signup-step p b { color: var(--accent); font-weight: 600; }
+  .signup-cta { margin-top: 36px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+  .signup-cta .btn { width: 100%; max-width: 420px; }
 
-  /* ═════════ Process (dark) ═════════ */
-  .steps { display: grid; gap: 0; margin-top: 56px; }
-  @media (min-width: 900px) { .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 32px; margin-top: 80px; } }
-  .step { border-top: 1px solid var(--rule-dark); padding: 20px 0 36px; }
-  .step-num { font-size: 14px; font-weight: 500; color: var(--blue-light); font-variant-numeric: tabular-nums; }
-  .step .h3 { margin-top: 28px; font-size: 22px; color: var(--on-dark); }
-  .step p { margin-top: 8px; font-size: 15px; line-height: 1.6; color: var(--on-dark-2); max-width: 30ch; }
-  .section-dark .eyebrow { color: var(--blue-light); }
+  /* ═════════ What you learn ═════════ */
+  .skill-grid { margin-top: 48px; display: grid; gap: 16px; }
+  @media (min-width: 640px) { .skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1000px) { .skill-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
+  .skill { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 26px 24px 28px; transition: border-color .2s ease, transform .25s cubic-bezier(.22,.61,.36,1); }
+  .skill:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .skill-num { font-size: 14px; font-weight: 600; color: var(--accent); letter-spacing: 0.08em; }
+  .skill .h3 { margin: 14px 0 8px; }
+  .skill p { font-size: 16px; line-height: 1.55; color: var(--ink-2); }
+  .bonus-bar { margin-top: 28px; display: grid; gap: 14px; background: var(--accent-soft); border: 1px solid rgba(255,90,54,0.45); border-radius: 14px; padding: 24px; }
+  @media (min-width: 768px) { .bonus-bar { grid-template-columns: auto 1fr; align-items: center; gap: 24px; padding: 28px 32px; } }
+  .bonus-tag { display: inline-block; justify-self: start; background: var(--accent); color: var(--accent-text); font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 8px 14px; border-radius: 99px; }
+  .bonus-bar p { font-size: 18px; line-height: 1.45; color: var(--ink); }
+  .bonus-bar p span { color: var(--ink-2); }
+
+  /* ═════════ How it works ═════════ */
+  .steps { display: grid; gap: 0; margin-top: 48px; }
+  @media (min-width: 900px) { .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 32px; margin-top: 64px; } }
+  .step { border-top: 2px solid var(--accent); padding: 20px 0 32px; }
+  .step-num { font-size: 14px; font-weight: 600; color: var(--accent); letter-spacing: 0.08em; }
+  .step .h3 { margin-top: 18px; font-size: 26px; }
+  .step p { margin-top: 8px; font-size: 16px; line-height: 1.6; color: var(--ink-2); max-width: 30ch; }
 
   /* ═════════ Community ═════════ */
-  .channels { display: grid; gap: 0; margin-top: 56px; }
-  @media (min-width: 768px) { .channels { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; margin-top: 72px; } }
-  .channel { border-top: 1px solid var(--ink); padding: 24px 0 40px; }
+  .channels { display: grid; gap: 14px; margin-top: 44px; }
+  @media (min-width: 768px) { .channels { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
+  .channel { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
   .channel .h3 { margin-bottom: 6px; }
-  .head-copy { max-width: 56ch; margin-top: 20px; }
+  .channel p { font-size: 16px; color: var(--ink-2); line-height: 1.55; }
+
+  /* ═════════ Founder ═════════ */
+  .founder-grid { display: grid; gap: 36px; align-items: center; }
+  @media (min-width: 900px) { .founder-grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 72px; } }
+  .founder-photo { width: 100%; max-width: 440px; aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden; border: 1px solid var(--line-strong); background: var(--surface-2); box-shadow: 0 30px 80px -30px rgba(255,90,54,0.35); }
+  .founder-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; display: block; }
+  .founder-name { margin-top: 16px; font-size: 15px; color: var(--ink-2); }
+  .founder-name b { color: var(--ink); font-weight: 600; }
+  .founder-copy { display: grid; gap: 16px; margin-top: 24px; max-width: 56ch; }
+  .founder-copy p { font-size: 18px; line-height: 1.6; color: var(--ink-2); }
+  .founder-copy p:last-child { color: var(--ink); }
 
   /* ═════════ Who it is for ═════════ */
-  .fit { display: grid; gap: 48px; margin-top: 48px; }
-  @media (min-width: 768px) { .fit { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 64px; margin-top: 64px; } }
-  .fit-col { border-top: 1px solid var(--ink); padding-top: 20px; }
-  .fit-col .h3 { margin-bottom: 8px; }
-  .fit-col li { position: relative; padding: 14px 0 14px 32px; border-top: 1px solid var(--rule); font-size: 16px; line-height: 1.5; color: var(--ink); }
+  .fit { display: grid; gap: 20px; margin-top: 44px; }
+  @media (min-width: 768px) { .fit { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } }
+  .fit-col { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 26px 24px; }
+  .fit-col.is-for { border-color: rgba(255,90,54,0.5); }
+  .fit-col .h3 { margin-bottom: 10px; }
+  .fit-col li { position: relative; padding: 12px 0 12px 32px; border-top: 1px solid var(--rule); font-size: 17px; line-height: 1.45; color: var(--ink); }
   .fit-col li:first-child { border-top: 0; }
-  .fit-col.is-for li::before { content: ""; position: absolute; left: 4px; top: 19px; width: 6px; height: 11px; border: solid var(--blue); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .fit-col.is-for li::before { content: ""; position: absolute; left: 6px; top: 16px; width: 7px; height: 13px; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
   .fit-col.is-not li { color: var(--ink-2); }
-  .fit-col.is-not li::before { content: ""; position: absolute; left: 2px; top: 25px; width: 12px; height: 2px; background: var(--ink-2); opacity: .6; }
+  .fit-col.is-not li::before { content: ""; position: absolute; left: 3px; top: 25px; width: 14px; height: 2px; background: var(--ink3); }
 
   /* ═════════ FAQ ═════════ */
   .faq { border-bottom: 1px solid var(--rule); }
   .faq details { border-top: 1px solid var(--rule); }
-  .faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 0; font-size: 18px; line-height: 1.35; font-weight: 500; letter-spacing: -0.01em; color: var(--ink); }
+  .faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 0; font-size: 19px; line-height: 1.35; font-weight: 500; color: var(--ink); }
   .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after { content: "+"; flex: 0 0 auto; font-size: 22px; line-height: 1; font-weight: 400; color: var(--ink-2); }
-  .faq details[open] summary::after { content: "\2212"; color: var(--blue); }
-  .faq details p { padding: 0 40px 24px 0; font-size: 16px; line-height: 1.65; color: var(--ink-2); max-width: 62ch; }
+  .faq summary::after { content: "+"; flex: 0 0 auto; font-size: 26px; line-height: 1; font-weight: 400; color: var(--ink-2); }
+  .faq details[open] summary::after { content: "\2212"; color: var(--accent); }
+  .faq details p { padding: 0 40px 24px 0; font-size: 17px; line-height: 1.65; color: var(--ink-2); max-width: 62ch; }
+  .faq summary:hover { color: var(--accent); }
 
-  /* ═════════ Closing offer (dark) ═════════ */
-  .close-grid { display: grid; gap: 48px; align-items: start; }
-  @media (min-width: 960px) { .close-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 460px); gap: 96px; } }
-  .included { margin-top: 40px; border-bottom: 1px solid var(--rule-dark); }
-  .included li { padding: 16px 0; border-top: 1px solid var(--rule-dark); font-size: 16px; line-height: 1.5; color: var(--on-dark-2); }
-  .included li strong { font-weight: 500; color: var(--on-dark); }
+  /* ═════════ Final call ═════════ */
+  .final { background: var(--accent); color: var(--accent-text); border-radius: 22px; padding: 40px 24px; position: relative; overflow: hidden; }
+  @media (min-width: 768px) { .final { padding: 64px 56px; } }
+  .final-grid { display: grid; gap: 36px; align-items: center; }
+  @media (min-width: 960px) { .final-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 64px; } }
+  .final .h2 { color: #0A0A0B; }
+  .final .lead { color: rgba(10,10,11,0.82); margin-top: 16px; }
+  .final-list { margin-top: 22px; display: grid; gap: 10px; }
+  .final-list li { display: flex; gap: 12px; font-size: 18px; line-height: 1.4; font-weight: 500; color: #0A0A0B; }
+  .final-list li::before { content: ""; flex: 0 0 auto; width: 6px; height: 12px; margin: 3px 6px 0 4px; border: solid #0A0A0B; border-width: 0 3px 3px 0; transform: rotate(45deg); }
+  .final .offer { background: #0A0A0B; border-color: #0A0A0B; border-top-color: var(--accent); }
 
   /* ═════════ Footer ═════════ */
   .footer { padding: 56px 0 48px; border-top: 1px solid var(--rule); }
@@ -263,67 +292,51 @@
   .footer-links { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; font-size: 14px; max-width: 320px; }
   @media (min-width: 768px) { .footer-links { display: flex; flex-wrap: wrap; gap: 8px 28px; max-width: none; } }
   .footer-links a { color: var(--ink-2); text-decoration: none; }
-  .footer-links a:hover { color: var(--ink); }
-  .footer-legal { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--rule); font-size: 12px; line-height: 1.75; color: var(--ink-2); max-width: 78ch; }
+  .footer-links a:hover { color: var(--accent); }
+  .footer-legal { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--rule); font-size: 12px; line-height: 1.75; color: var(--ink3); max-width: 78ch; }
 
   /* ═════════ Live Help ═════════ */
   .live-help {
-    position: fixed; right: 16px; bottom: 16px; z-index: 40; height: 44px; width: 44px; padding: 0;
-    display: flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--line-strong); border-radius: 8px;
-    background: #fff; color: var(--ink); cursor: pointer; font-family: var(--font); font-size: 14px; font-weight: 500;
-    box-shadow: 0 1px 2px rgba(10,27,51,0.1);
+    position: fixed; right: 16px; bottom: 16px; z-index: 40; height: 48px; width: 48px; padding: 0;
+    display: flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--line-strong); border-radius: 99px;
+    background: var(--surface-2); color: var(--ink); cursor: pointer; font-family: var(--font); font-size: 14px; font-weight: 500;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
   }
   .live-help span { display: none; }
-  @media (min-width: 640px) { .live-help { width: auto; padding: 0 16px; } .live-help span { display: inline; } }
-  .live-help:hover { border-color: var(--ink-2); }
-  #help-modal-backdrop { background: rgba(10,27,51,0.5); opacity: 0; transition: opacity .25s ease; }
+  @media (min-width: 640px) { .live-help { width: auto; padding: 0 20px; } .live-help span { display: inline; } }
+  .live-help:hover { border-color: var(--accent); color: var(--accent); }
+  #help-modal-backdrop { background: rgba(0,0,0,0.7); opacity: 0; transition: opacity .25s ease; }
   #help-modal.open #help-modal-backdrop { opacity: 1; }
   #help-modal-panel { opacity: 0; transform: translateY(12px); transition: opacity .25s ease, transform .25s ease; }
   #help-modal.open #help-modal-panel { opacity: 1; transform: none; }
   #help-modal { visibility: hidden; }
   #help-modal.open { visibility: visible; }
   .help-option { transition: border-color .15s ease, background-color .15s ease; }
-  .help-option:hover { border-color: var(--blue); }
-  .help-option[aria-pressed="true"] { border-color: var(--blue); background: var(--blue-soft); }
+  .help-option:hover { border-color: var(--accent); }
+  .help-option[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
   @keyframes helpSpin { to { transform: rotate(360deg); } }
   .help-spinner { animation: helpSpin .7s linear infinite; }
 
-  /* ═════════ Motion ═════════
-     Transform and opacity only, so nothing here can shift the layout. */
-
-  /* Buttons */
-  .btn:hover, .tu-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 14px -6px rgba(10,27,51,0.4); }
-  .btn:active, .tu-btn:active { transform: translateY(0) scale(0.98); box-shadow: none; transition-duration: .08s; }
-  .btn:disabled, .tu-btn:disabled { cursor: default; }
-  .btn:disabled:hover, .tu-btn:disabled:hover { transform: none; box-shadow: none; }
-  .section-dark :focus-visible, .offer:not(.is-light) :focus-visible { outline-color: #fff; }
-  .offer.is-light :focus-visible { outline-color: var(--blue); }
-  .faq summary { transition: color .15s ease; }
-  .faq summary:hover { color: var(--blue); }
-
-  /* Hero entrance: CSS only, so it never depends on JavaScript */
+  /* ═════════ Motion (transform and opacity only) ═════════ */
   @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-  .hero .eyebrow, .hero h1, .hero .lead, .hero .offer-scene { animation: rise .6s cubic-bezier(.22,.61,.36,1) backwards; }
+  .hero .eyebrow, .hero h1, .hero .lead, .hero .hero-points, .hero .offer-scene { animation: rise .6s cubic-bezier(.22,.61,.36,1) backwards; }
   .hero h1 { animation-delay: 70ms; }
   .hero .lead { animation-delay: 140ms; }
-  .hero .offer-scene { animation-delay: 220ms; }
-
-  /* Scroll reveal: content is only hidden while JavaScript is running, and a failsafe shows it if the script never starts */
+  .hero .hero-points { animation-delay: 190ms; }
+  .hero .offer-scene { animation-delay: 240ms; }
   .js [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity .55s cubic-bezier(.22,.61,.36,1), transform .55s cubic-bezier(.22,.61,.36,1); transition-delay: var(--d, 0ms); }
   .js [data-reveal].is-in, .js.reveal-failsafe [data-reveal] { opacity: 1; transform: none; }
   h2[data-reveal] { --d: 60ms; }
-  .lead[data-reveal], .head-copy[data-reveal], .statement[data-reveal] { --d: 120ms; }
+  .lead[data-reveal], .head-copy[data-reveal] { --d: 120ms; }
   [data-stagger] > [data-reveal]:nth-child(2) { --d: 70ms; }
   [data-stagger] > [data-reveal]:nth-child(3) { --d: 140ms; }
   [data-stagger] > [data-reveal]:nth-child(4) { --d: 210ms; }
   [data-stagger] > [data-reveal]:nth-child(n+5) { --d: 280ms; }
 
-  /* 3D tilt on the offer card (pointer devices only; the angles are set in JavaScript) */
   .offer-scene { perspective: 1100px; }
-  .offer { transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); box-shadow: var(--sx, 0px) var(--sy, 18px) 44px -22px rgba(4,12,26,0.5); transition: transform .6s cubic-bezier(.22,.61,.36,1), box-shadow .6s ease; }
+  .offer { transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); box-shadow: var(--sx, 0px) var(--sy, 18px) 44px -22px rgba(0,0,0,0.7); transition: transform .6s cubic-bezier(.22,.61,.36,1), box-shadow .6s ease; }
   .offer-scene.is-tilting .offer { transition: transform .12s linear, box-shadow .2s ease; will-change: transform; }
-  .offer-pct, .offer-now { transition: transform .5s cubic-bezier(.22,.61,.36,1); }
-  .offer-scene.is-tilting .offer-pct { transform: translateZ(14px); }
+  .offer-now { transition: transform .5s cubic-bezier(.22,.61,.36,1); }
   .offer-scene.is-tilting .offer-now { transform: translateZ(28px); }
   @media (hover: none) {
     .offer { transition: transform .2s ease, box-shadow .2s ease; }
@@ -334,11 +347,11 @@
     html { scroll-behavior: auto; }
     #mobile-menu, #mobile-menu-panel, #help-modal-panel, #help-modal-backdrop { transition: none !important; }
     .help-spinner { animation: none; }
-    .hero .eyebrow, .hero h1, .hero .lead, .hero .offer-scene { animation: none !important; }
+    .hero .eyebrow, .hero h1, .hero .lead, .hero .hero-points, .hero .offer-scene { animation: none !important; }
     .js [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
-    .offer, .offer-pct, .offer-now { transform: none !important; transition: none !important; }
+    .offer, .offer-now, .skill { transform: none !important; transition: none !important; }
     .btn, .tu-btn { transition: background-color .15s ease !important; }
-    .btn:hover, .btn:active, .tu-btn:hover, .tu-btn:active { transform: none !important; box-shadow: none !important; }
+    .btn:hover, .btn:active, .tu-btn:hover, .tu-btn:active { transform: none !important; }
   }
 </style>
 </head>
@@ -348,13 +361,13 @@
 <!-- ═════════ HEADER ═════════ -->
 <nav id="site-nav">
   <div class="wrap nav-inner">
-    <a href="#hero" class="brand">Trader U</a>
+    <a href="#hero" class="brand">Trader<b> U</b></a>
     <div class="nav-links">
-      <a href="#about">About</a>
-      <a href="#education">Education</a>
+      <a href="#watch">Watch</a>
+      <a href="#how">How to Join</a>
+      <a href="#learn">What You Learn</a>
       <a href="#community">Community</a>
       <a href="#faq">FAQ</a>
-      <a href="#pricing">Pricing</a>
     </div>
     <div class="nav-right">
       <a href="/checkout" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Join Now</a>
@@ -367,15 +380,15 @@
   <div id="mobile-menu-backdrop"></div>
   <div id="mobile-menu-panel">
     <div class="mm-head">
-      <span class="brand">Trader U</span>
+      <span class="brand">Trader<b> U</b></span>
       <button id="mobile-menu-close" class="mm-close" aria-label="Close menu">&#10005;</button>
     </div>
     <div class="mm-links">
-      <a href="#about" class="mobile-link">About</a>
-      <a href="#education" class="mobile-link">Education</a>
+      <a href="#watch" class="mobile-link">Watch</a>
+      <a href="#how" class="mobile-link">How to Join</a>
+      <a href="#learn" class="mobile-link">What You Learn</a>
       <a href="#community" class="mobile-link">Community</a>
       <a href="#faq" class="mobile-link">FAQ</a>
-      <a href="#pricing" class="mobile-link">Pricing</a>
       <a href="/checkout" target="_blank" rel="noopener noreferrer" class="mobile-link">Join Now</a>
     </div>
   </div>
@@ -387,92 +400,171 @@
 <section id="hero" class="hero">
   <div class="wrap hero-grid">
     <div>
-      <p class="label eyebrow">Trader U</p>
+      <p class="label eyebrow">Memecoin trading school</p>
       <h1 class="h1"><span class="line">Trade With a Plan.</span> <span class="line">Not a Guess.</span></h1>
-      <p class="lead">Learn how to research coins and handle risk. Build a trading plan you can follow, with the Trader U community.</p>
-    </div>
-
-    <div class="offer-scene" data-tilt>
-      <div class="offer" role="group" aria-label="Trader U membership: $499, one-time payment.">
-      <div class="offer-top label"><span>Trader U</span><span>Membership</span></div>
-      <p class="offer-now">$499</p>
-      <p class="offer-save">One-time payment</p>
-      <p class="offer-code">Use code <strong>100X</strong> at checkout for 15% off</p>
-      <div class="offer-cta"><a href="/checkout" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">JOIN TRADER U</a></div>
-      <ul class="offer-bonus">
-        <li><strong>Free hands-on class.</strong> Learn how to trade, free after you join.</li>
+      <p class="lead">Learn memecoin trading step by step. Get easy lessons, a friendly community, and help when you get stuck. Join today and start learning.</p>
+      <ul class="hero-points">
+        <li>Made for beginners. Start from zero.</li>
+        <li>Talk with active traders every day.</li>
+        <li>Pay one time. Keep the core lessons for life.</li>
       </ul>
+      <div class="hero-cta"><a href="/checkout" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">JOIN TRADER U</a></div>
+    </div>
+    <div class="offer-scene" data-tilt>
+        <div class="offer" role="group" aria-label="Trader U membership: $499, one-time payment. Use code 100X for 15% off.">
+          <div class="offer-top label"><span>Trader U</span><span>Membership</span></div>
+          <p class="offer-now">$499</p>
+          <p class="offer-save">One-time payment</p>
+          <p class="offer-code">Use code <strong>100X</strong> at checkout for 15% off</p>
+          <div class="offer-cta"><a href="/checkout" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">JOIN TRADER U</a></div>
+          <p class="offer-fine">Trading is risky. Results are never guaranteed.</p>
+          <ul class="offer-bonus">
+            <li><strong>Free hands-on class.</strong> Learn how to trade, free after you join.</li>
+          </ul>
+        </div>
+      </div>
+  </div>
+</section>
+
+<!-- ═════════ VIDEO ═════════ -->
+<section id="watch" class="section section-alt">
+  <div class="wrap">
+    <div class="section-head" style="margin:0 auto 40px;text-align:center;">
+      <p class="label eyebrow" data-reveal style="justify-content:center;">Watch this first</p>
+      <h2 class="h2" data-reveal>See what Trader U is about.</h2>
+    </div>
+    <div class="video-wrap" data-reveal>
+      <div class="video-frame">
+        <video id="intro-video" controls playsinline preload="metadata" poster="/assets/traderu-homepage-cut-poster.jpg" aria-label="Trader U introduction video">
+          <source src="/assets/traderu-homepage-cut.mp4" type="video/mp4">
+          <track kind="captions" src="/assets/traderu-homepage-cut.en.vtt" srclang="en" label="English" default>
+          Your browser cannot play this video.
+        </video>
+      </div>
+      <div class="video-cta">
+        <a href="/checkout" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">JOIN TRADER U</a>
+        <p class="small">Ready? It only takes 3 easy steps.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ═════════ ABOUT ═════════ -->
-<section id="about" class="section section-white">
+<!-- ═════════ HOW TO JOIN ═════════ -->
+<section id="how" class="section">
   <div class="wrap">
-    <p class="label eyebrow" data-reveal>What Trader U is</p>
-    <p class="statement" data-reveal>Trader U is a place to learn memecoin trading. You learn how to find ideas, read the market, and plan when to buy and sell. You also learn to manage risk and build your own plan, with a community of active traders.</p>
-
-    <div class="facts" data-stagger>
-      <div class="fact" data-reveal><h3 class="h3">Curriculum</h3><p class="body">Start with how to set up a wallet and how the market works. Then learn about trends, when to buy and sell, and how to manage risk.</p></div>
-      <div class="fact" data-reveal><h3 class="h3">Community</h3><p class="body">Chat with other students, get help, and talk about the market.</p></div>
-      <div class="fact" data-reveal><h3 class="h3">Access</h3><p class="body">You keep the core lessons for life. You get in right after checkout.</p></div>
+    <div class="section-head">
+      <p class="label eyebrow" data-reveal>Easy to join</p>
+      <h2 class="h2" data-reveal>Join in 3 easy steps.</h2>
+      <p class="lead" data-reveal>Here is exactly what to do.</p>
+    </div>
+    <div class="signup-steps" data-stagger>
+      <div class="signup-step" data-reveal>
+        <div class="signup-num">1</div>
+        <h3 class="h3">Tap Join Trader U</h3>
+        <p>Press any orange <b>Join</b> button on this page. It opens our secure checkout page.</p>
+      </div>
+      <div class="signup-step" data-reveal>
+        <div class="signup-num">2</div>
+        <h3 class="h3">Check out</h3>
+        <p>Fill in your details and pay one time. Have a promo code? Type <b>100X</b> to get 15% off.</p>
+      </div>
+      <div class="signup-step" data-reveal>
+        <div class="signup-num">3</div>
+        <h3 class="h3">Start learning</h3>
+        <p>You get into the lessons and the community right after checkout. Then begin with the first lesson.</p>
+      </div>
+    </div>
+    <div class="signup-cta" data-reveal>
+      <a href="/checkout" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">JOIN TRADER U</a>
+      <p class="small">Need help joining? Tap Live Help in the corner. Our team will reply by email.</p>
     </div>
   </div>
 </section>
 
-<!-- ═════════ EDUCATION ═════════ -->
-<section id="education" class="section">
-  <div class="wrap split">
-    <div class="split-head split-sticky">
+<!-- ═════════ WHAT YOU LEARN ═════════ -->
+<section id="learn" class="section section-alt">
+  <div class="wrap">
+    <div class="section-head">
       <p class="label eyebrow" data-reveal>What you learn</p>
       <h2 class="h2" data-reveal>Six skills. One plan.</h2>
+      <p class="lead" data-reveal>Taught step by step, in plain words. You do not need to know anything first.</p>
     </div>
-    <div class="split-body rows" data-stagger>
-      <div class="row" data-reveal><span class="row-num">01</span><div><h3 class="h3">Spot ideas</h3><p class="body">Learn what is trending, what is going on in the market, and how to track wallets.</p></div></div>
-      <div class="row" data-reveal><span class="row-num">02</span><div><h3 class="h3">Read the market</h3><p class="body">Learn what market cap, liquidity, volume, and price moves can tell you.</p></div></div>
-      <div class="row" data-reveal><span class="row-num">03</span><div><h3 class="h3">Buy with a plan</h3><p class="body">Learn when to buy, how to time it, and how to avoid FOMO, the fear of missing out.</p></div></div>
-      <div class="row" data-reveal><span class="row-num">04</span><div><h3 class="h3">Manage risk</h3><p class="body">Learn how much to put in, when to get out, and how to protect your money.</p></div></div>
-      <div class="row" data-reveal><span class="row-num">05</span><div><h3 class="h3">Use the right tools</h3><p class="body">Learn to use wallets, trading terminals, Dexscreener, and tracking tools.</p></div></div>
-      <div class="row" data-reveal><span class="row-num">06</span><div><h3 class="h3">Build your plan</h3><p class="body">Keep a trading journal, review your trades, and build better habits.</p></div></div>
+    <div class="skill-grid" data-stagger>
+      <div class="skill" data-reveal><p class="skill-num">01</p><h3 class="h3">Spot ideas</h3><p>Learn what is trending, what is going on in the market, and how to track wallets.</p></div>
+      <div class="skill" data-reveal><p class="skill-num">02</p><h3 class="h3">Read the market</h3><p>Learn what market cap, liquidity, volume, and price moves can tell you.</p></div>
+      <div class="skill" data-reveal><p class="skill-num">03</p><h3 class="h3">Buy with a plan</h3><p>Learn when to buy, how to time it, and how to avoid FOMO, the fear of missing out.</p></div>
+      <div class="skill" data-reveal><p class="skill-num">04</p><h3 class="h3">Manage risk</h3><p>Learn how much to put in, when to get out, and how to protect your money.</p></div>
+      <div class="skill" data-reveal><p class="skill-num">05</p><h3 class="h3">Use the right tools</h3><p>Learn to use wallets, trading terminals, Dexscreener, and tracking tools.</p></div>
+      <div class="skill" data-reveal><p class="skill-num">06</p><h3 class="h3">Build your plan</h3><p>Keep a trading journal, review your trades, and build better habits.</p></div>
+    </div>
+    <div class="bonus-bar" data-reveal>
+      <span class="bonus-tag">Free bonus</span>
+      <p><strong>Free hands-on class.</strong> <span>Learn how to trade, free after you join.</span></p>
     </div>
   </div>
 </section>
 
-<!-- ═════════ PROCESS ═════════ -->
-<section id="process" class="section section-dark">
+<!-- ═════════ HOW IT WORKS ═════════ -->
+<section id="process" class="section">
   <div class="wrap">
-    <p class="label eyebrow" data-reveal>How it works</p>
-    <h2 class="h2" data-reveal>Research. Plan. Trade. Review.</h2>
+    <div class="section-head">
+      <p class="label eyebrow" data-reveal>How it works</p>
+      <h2 class="h2" data-reveal>Research. Plan. Trade. Review.</h2>
+    </div>
     <div class="steps" data-stagger>
-      <div class="step" data-reveal><span class="step-num">01</span><h3 class="h3">Research</h3><p>Find out what is behind a trend before you trade it.</p></div>
-      <div class="step" data-reveal><span class="step-num">02</span><h3 class="h3">Plan</h3><p>Decide when to buy, when to sell, and how much to use before you act.</p></div>
-      <div class="step" data-reveal><span class="step-num">03</span><h3 class="h3">Trade</h3><p>Make your own choice. Then follow the plan you wrote.</p></div>
-      <div class="step" data-reveal><span class="step-num">04</span><h3 class="h3">Review</h3><p>Look back. See what worked, what did not, and what you missed.</p></div>
+      <div class="step" data-reveal><p class="step-num">01</p><h3 class="h3">Research</h3><p>Find out what is behind a trend before you trade it.</p></div>
+      <div class="step" data-reveal><p class="step-num">02</p><h3 class="h3">Plan</h3><p>Decide when to buy, when to sell, and how much to use before you act.</p></div>
+      <div class="step" data-reveal><p class="step-num">03</p><h3 class="h3">Trade</h3><p>Make your own choice. Then follow the plan you wrote.</p></div>
+      <div class="step" data-reveal><p class="step-num">04</p><h3 class="h3">Review</h3><p>Look back. See what worked, what did not, and what you missed.</p></div>
     </div>
   </div>
 </section>
 
 <!-- ═════════ COMMUNITY ═════════ -->
-<section id="community" class="section">
+<section id="community" class="section section-alt">
   <div class="wrap">
-    <p class="label eyebrow" data-reveal>Community and support</p>
-    <h2 class="h2" data-reveal>You're not doing this alone.</h2>
-    <p class="lead head-copy" data-reveal>Members share the same channels every day. This is not a signals feed. You make your own choices.</p>
+    <div class="section-head">
+      <p class="label eyebrow" data-reveal>Community and support</p>
+      <h2 class="h2" data-reveal>You are not doing this alone.</h2>
+      <p class="lead" data-reveal>Members share the same channels every day. This is not a signals feed. You make your own choices.</p>
+    </div>
     <div class="channels" data-stagger>
-      <div class="channel" data-reveal><h3 class="h3">Lessons</h3><p class="body">The main lessons, taught in order.</p></div>
-      <div class="channel" data-reveal><h3 class="h3">Student Chat</h3><p class="body">Talk with other students about ideas and questions.</p></div>
-      <div class="channel" data-reveal><h3 class="h3">Student Help</h3><p class="body">Ask for help when you get stuck on a lesson or a setup.</p></div>
-      <div class="channel" data-reveal><h3 class="h3">Market Discussion</h3><p class="body">Share what you see in the market and why it matters.</p></div>
+      <div class="channel" data-reveal><h3 class="h3">Lessons</h3><p>The main lessons, taught in order.</p></div>
+      <div class="channel" data-reveal><h3 class="h3">Student Chat</h3><p>Talk with other students about ideas and questions.</p></div>
+      <div class="channel" data-reveal><h3 class="h3">Student Help</h3><p>Ask for help when you get stuck on a lesson or a setup.</p></div>
+      <div class="channel" data-reveal><h3 class="h3">Market Discussion</h3><p>Share what you see in the market and why it matters.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ FOUNDER ═════════ -->
+<section id="about" class="section">
+  <div class="wrap founder-grid">
+    <div data-reveal>
+      <div class="founder-photo">
+        <img decoding="async" src="https://github.com/user-attachments/assets/fb935206-fd64-4089-9add-2adbd1d7a0f1" alt="Chepeex, founder of Trader U" width="440" height="550"/>
+      </div>
+      <p class="founder-name"><b>Chepeex</b>, Founder of Trader U</p>
+    </div>
+    <div>
+      <p class="label eyebrow" data-reveal>Meet the founder</p>
+      <h2 class="h2" data-reveal>Built for traders who are tired of making the same mistakes.</h2>
+      <div class="founder-copy" data-reveal>
+        <p>I kept seeing the same thing. People bought memecoins they did not understand. They followed calls and jumped in late.</p>
+        <p>They had no place to ask questions or watch how experienced traders think. Trader U is that place.</p>
+        <p>The goal is not to make you need another caller. The goal is to help you understand the market, so you can make your own choices.</p>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- ═════════ WHO IT IS FOR ═════════ -->
-<section id="fit" class="section section-white">
+<section id="fit" class="section section-alt">
   <div class="wrap">
-    <p class="label eyebrow" data-reveal>Who it is for</p>
-    <h2 class="h2" data-reveal style="max-width:18em;">Built for traders who are tired of making the same mistakes.</h2>
+    <div class="section-head">
+      <p class="label eyebrow" data-reveal>Who it is for</p>
+      <h2 class="h2" data-reveal>Is Trader U right for you?</h2>
+    </div>
     <div class="fit" data-stagger>
       <div class="fit-col is-for" data-reveal>
         <h3 class="h3">This is for you</h3>
@@ -536,30 +628,36 @@
   </div>
 </section>
 
-<!-- ═════════ MEMBERSHIP PRICING + FINAL CTA ═════════ -->
-<section id="pricing" class="section section-dark">
-  <div class="wrap close-grid">
-    <div>
-      <p class="label eyebrow" data-reveal>Membership</p>
-      <h2 class="h2" data-reveal>Join Trader U.</h2>
-      <ul class="included" data-reveal>
-        <li><strong>Lessons, student chat, student help, and market talk.</strong></li>
-        <li><strong>Lifetime access to the core lessons.</strong></li>
-        <li><strong>You pay one time.</strong> Fees and taxes that apply are added at checkout.</li>
-        <li>Workshops are separate. They are not included in the membership.</li>
-      </ul>
-    </div>
-
-    <div class="offer-scene" data-tilt data-reveal>
-      <div class="offer is-light" role="group" aria-label="Trader U membership: $499, one-time payment.">
-      <div class="offer-top label"><span>Trader U</span><span>Membership</span></div>
-      <p class="offer-now">$499</p>
-      <p class="offer-save">One-time payment</p>
-      <p class="offer-code">Use code <strong>100X</strong> at checkout for 15% off</p>
-      <div class="offer-cta"><a href="/checkout" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">JOIN TRADER U</a></div>
-      <ul class="offer-bonus">
-        <li><strong>Free hands-on class.</strong> Learn how to trade, free after you join.</li>
-      </ul>
+<!-- ═════════ FINAL CALL ═════════ -->
+<section id="pricing" class="section" style="padding-top:0;">
+  <div class="wrap">
+    <div class="final">
+      <div class="final-grid">
+        <div>
+          <p class="label" style="color:#0A0A0B;margin-bottom:18px;" data-reveal>Your turn</p>
+          <h2 class="h2" data-reveal>Ready to start? Join Trader U today.</h2>
+          <p class="lead" data-reveal>Lessons, a community, and a plan you can follow. It only takes 3 easy steps.</p>
+          <ul class="final-list" data-reveal>
+            <li>Lessons, student chat, student help, and market talk</li>
+            <li>Lifetime access to the core lessons</li>
+            <li>You pay one time. Fees and taxes that apply are added at checkout.</li>
+            <li>Free hands-on class after you join</li>
+          </ul>
+          <p class="small" style="margin-top:18px;color:rgba(10,10,11,0.75);" data-reveal>Workshops are separate. They are not included in the membership.</p>
+        </div>
+        <div class="offer-scene" data-tilt>
+        <div class="offer" role="group" aria-label="Trader U membership: $499, one-time payment. Use code 100X for 15% off.">
+          <div class="offer-top label"><span>Trader U</span><span>Membership</span></div>
+          <p class="offer-now">$499</p>
+          <p class="offer-save">One-time payment</p>
+          <p class="offer-code">Use code <strong>100X</strong> at checkout for 15% off</p>
+          <div class="offer-cta"><a href="/checkout" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">JOIN TRADER U</a></div>
+          <p class="offer-fine">Trading is risky. Results are never guaranteed.</p>
+          <ul class="offer-bonus">
+            <li><strong>Free hands-on class.</strong> Learn how to trade, free after you join.</li>
+          </ul>
+        </div>
+      </div>
       </div>
     </div>
   </div>
