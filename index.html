@@ -249,6 +249,30 @@
   .story figcaption { margin-top: 14px; text-align: center; color: var(--accent); }
   .story-note { max-width: 560px; margin: 32px auto 0; text-align: center; }
 
+  /* ═════════ Real moves ═════════ */
+  .coin-grid { margin-top: 44px; display: grid; gap: 20px; }
+  @media (min-width: 640px) { .coin-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .coin-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .coin { margin: 0; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 16px 22px; transition: border-color .2s ease, transform .25s cubic-bezier(.22,.61,.36,1); }
+  .coin:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .coin-img { aspect-ratio: 1 / 1; border-radius: 10px; overflow: hidden; background: #000; border: 1px solid var(--line); }
+  .coin-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .coin figcaption { padding: 16px 6px 0; }
+  .coin-x { display: inline-block; background: var(--accent); color: var(--accent-text); font-size: 14px; font-weight: 600; letter-spacing: 0.04em; padding: 4px 10px; border-radius: 99px; margin-bottom: 10px; }
+  .coin figcaption .h3 { font-size: 19px; margin-bottom: 6px; }
+  .coin figcaption p { font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+  .trade-grid { margin-top: 44px; display: grid; gap: 20px; }
+  @media (min-width: 900px) { .trade-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } }
+  .trade { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 18px 18px 24px; }
+  .trade-img { border-radius: 10px; overflow: hidden; background: #000; border: 1px solid var(--line); }
+  .trade-img img { width: 100%; height: auto; display: block; }
+  .trade-head { margin-top: 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .trade-head .coin-x { margin: 0; font-size: 16px; }
+  .trade-info { margin-top: 14px; display: grid; gap: 0; }
+  .trade-info li { display: grid; gap: 2px; padding: 12px 0; border-top: 1px solid var(--rule); font-size: 16px; line-height: 1.45; color: var(--ink); }
+  .trade-info .label { color: var(--accent); font-size: 12px; }
+  @media (min-width: 560px) { .trade-info li { grid-template-columns: 150px 1fr; gap: 16px; } }
+
   /* ═════════ Founder ═════════ */
   .founder-grid { display: grid; gap: 36px; align-items: center; }
   @media (min-width: 900px) { .founder-grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 72px; } }
@@ -358,7 +382,7 @@
     .help-spinner { animation: none; }
     .hero .eyebrow, .hero h1, .hero .lead, .hero .hero-points, .hero .offer-scene { animation: none !important; }
     .js [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
-    .offer, .offer-now, .skill { transform: none !important; transition: none !important; }
+    .offer, .offer-now, .skill, .coin { transform: none !important; transition: none !important; }
     .btn, .tu-btn { transition: background-color .15s ease !important; }
     .btn:hover, .btn:active, .tu-btn:hover, .tu-btn:active { transform: none !important; }
   }
@@ -426,7 +450,6 @@
           <p class="offer-save">One-time payment</p>
           <p class="offer-code">Use code <strong>100X</strong> at checkout for 15% off</p>
           <div class="offer-cta"><a href="/checkout" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">JOIN TRADER U</a></div>
-          <p class="offer-fine">Trading is risky. Results are never guaranteed.</p>
           <ul class="offer-bonus">
             <li><strong>Free hands-on class.</strong> Learn how to trade, free after you join.</li>
           </ul>
@@ -563,7 +586,52 @@
         <figcaption><span class="label">Community member</span></figcaption>
       </figure>
     </div>
-    <p class="tu-fine story-note" data-reveal>Individual member experiences. Results vary and are not guaranteed. Trading involves risk of loss.</p>
+  </div>
+</section>
+
+<!-- ═════════ REAL MOVES ═════════ -->
+<section id="moves" class="section section-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="label eyebrow" data-reveal>Real trends</p>
+      <h2 class="h2" data-reveal>Real viral moments become real memecoins.</h2>
+      <p class="lead" data-reveal>A funny animal. A strange headline. A moment everyone is talking about. That is where many memecoins start.</p>
+    </div>
+    <div class="coin-grid" data-stagger>
+      <figure class="coin" data-reveal>
+        <div class="coin-img"><img loading="lazy" decoding="async" width="600" height="600" src="https://github.com/user-attachments/assets/10a06463-1793-4bb6-82de-08e650cd021d" alt="CATE COIN graphic showing a 1609X move"/></div>
+        <figcaption><span class="coin-x">1609X</span><h3 class="h3">CATE COIN</h3><p>The owners of Doge found and rescued a cat named Cate. That real story became the inspiration behind Cate Coin.</p></figcaption>
+      </figure>
+      <figure class="coin" data-reveal>
+        <div class="coin-img"><img loading="lazy" decoding="async" width="600" height="600" src="https://github.com/user-attachments/assets/80c179d3-ce4f-46a6-ad42-0dd0c7cceb04" alt="JIMOTHY COIN graphic showing a 573X move"/></div>
+        <figcaption><span class="coin-x">573X</span><h3 class="h3">JIMOTHY COIN</h3><p>Based on Jimothy, the viral raccoon sensation from the Seattle area.</p></figcaption>
+      </figure>
+      <figure class="coin" data-reveal>
+        <div class="coin-img"><img loading="lazy" decoding="async" width="600" height="600" src="https://github.com/user-attachments/assets/98d1956c-e63b-4cd7-a90d-effa96e6cbb1" alt="BOP COIN graphic showing a 116X move"/></div>
+        <figcaption><span class="coin-x">116X</span><h3 class="h3">BOP COIN (Bear On Pole)</h3><p>Inspired by the viral story of a bear that became stuck on a utility pole in Arizona.</p></figcaption>
+      </figure>
+      <figure class="coin" data-reveal>
+        <div class="coin-img"><img loading="lazy" decoding="async" width="600" height="600" src="https://github.com/user-attachments/assets/26d66f75-ec67-47b4-998d-e72194af1033" alt="SHARK DOG COIN graphic showing a 95X move"/></div>
+        <figcaption><span class="coin-x">95X</span><h3 class="h3">SHARK DOG COIN</h3><p>Inspired by the super-viral dog wearing a shark costume while peacefully chilling on the water.</p></figcaption>
+      </figure>
+    </div>
+    <div class="section-head" style="margin-top:80px;">
+      <p class="label eyebrow" data-reveal>Trade studies</p>
+      <h2 class="h2" data-reveal>The setup matters more than the result.</h2>
+      <p class="lead" data-reveal>See how the trend, the entry, the signs, and the risk were spotted before the move.</p>
+    </div>
+    <div class="trade-grid" data-stagger>
+      <article class="trade" data-reveal>
+        <div class="trade-img"><img loading="lazy" decoding="async" src="https://github.com/user-attachments/assets/c6e8c3de-fb49-4b40-bf35-a7b91975be1f" alt="$SCAM trade screenshot"/></div>
+        <div class="trade-head"><h3 class="h3">$SCAM</h3><span class="coin-x">383x</span></div>
+        <ul class="trade-info"><li><span class="label">Entry</span><span>Called near a $42,000 market cap.</span></li><li><span class="label">Why it moved</span><span>The ironic scam trend started getting attention.</span></li><li><span class="label">What confirmed it</span><span>Volume went up and tracked wallets began buying.</span></li><li><span class="label">Risk</span><span>The amount used was sized for a small, risky coin.</span></li></ul>
+      </article>
+      <article class="trade" data-reveal>
+        <div class="trade-img"><img loading="lazy" decoding="async" src="https://github.com/user-attachments/assets/270e360f-4f38-4baa-9d5f-24f20ad9faca" alt="$BURNIE trade screenshot"/></div>
+        <div class="trade-head"><h3 class="h3">$BURNIE</h3><span class="coin-x">60x</span></div>
+        <ul class="trade-info"><li><span class="label">Entry</span><span>Entered early and planned for a longer hold.</span></li><li><span class="label">Why it moved</span><span>The token-burn trend started getting attention.</span></li><li><span class="label">What confirmed it</span><span>Liquidity grew without an instant pump and dump.</span></li><li><span class="label">Risk</span><span>The amount used was sized to handle normal dips.</span></li></ul>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -682,7 +750,6 @@
           <p class="offer-save">One-time payment</p>
           <p class="offer-code">Use code <strong>100X</strong> at checkout for 15% off</p>
           <div class="offer-cta"><a href="/checkout" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">JOIN TRADER U</a></div>
-          <p class="offer-fine">Trading is risky. Results are never guaranteed.</p>
           <ul class="offer-bonus">
             <li><strong>Free hands-on class.</strong> Learn how to trade, free after you join.</li>
           </ul>
