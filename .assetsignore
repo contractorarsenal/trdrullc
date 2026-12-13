@@ -9,3 +9,9 @@
 schema.sql
 src
 functions
+# Old duplicate copies of the site with outdated prices: kept in the repo, not published.
+Traderu
+trdrullc
+
+# Local review screenshots, never published
+review
