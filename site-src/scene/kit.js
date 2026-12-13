@@ -1,8 +1,7 @@
 // Shared building blocks for the Trader U 3.0 scene: textures, glyph shapes, coin and studio reflections.
 import {
-  BoxGeometry, BufferGeometry, CanvasTexture, Color, DoubleSide, ExtrudeGeometry, Float32BufferAttribute,
-  Group, LatheGeometry, Mesh, MeshBasicMaterial, MeshStandardMaterial, PlaneGeometry, PMREMGenerator,
-  RepeatWrapping, RingGeometry, Scene, ShapePath, SRGBColorSpace, TorusGeometry, Vector2, DirectionalLight,
+  CanvasTexture, Color, DoubleSide, ExtrudeGeometry, Group, Mesh, MeshBasicMaterial, MeshStandardMaterial,
+  PlaneGeometry, PMREMGenerator, RepeatWrapping, Scene, Shape, ShapePath, SRGBColorSpace,
 } from 'three';
 import GLYPHS from './glyphs.json';
 
@@ -97,111 +96,57 @@ export function extrudeGlyph(ch, height, depth, bevel, curve = 8) {
   return { geo, advance: advance * height };
 }
 
-// A turned profile with crisp machining edges: one lathe per segment so normals are never averaged across corners.
-function turned(points, mat, segments) {
-  const g = new Group();
-  for (let i = 0; i < points.length - 1; i++) {
-    const geo = new LatheGeometry([new Vector2(...points[i]), new Vector2(...points[i + 1])], segments);
-    geo.rotateX(Math.PI / 2);
-    g.add(new Mesh(geo, mat));
-  }
-  return g;
-}
+// The membership card, used live in the hero and baked for pricing and the popup.
+export const CARD = { w: 3.3, h: 4.8 };
+export function buildCard(kind, { tex = 1 } = {}) {
+  const full = kind === 'full', { w, h } = CARD, r = 0.16, s = new Shape();
+  s.moveTo(-w / 2 + r, -h / 2); s.lineTo(w / 2 - 0.5, -h / 2); s.lineTo(w / 2, -h / 2 + 0.5); s.lineTo(w / 2, h / 2 - r);
+  s.quadraticCurveTo(w / 2, h / 2, w / 2 - r, h / 2); s.lineTo(-w / 2 + r, h / 2); s.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r);
+  s.lineTo(-w / 2, -h / 2 + r); s.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + r, -h / 2);
+  const bodyGeo = new ExtrudeGeometry(s, { depth: 0.16, bevelEnabled: true, bevelThickness: 0.045, bevelSize: 0.045, bevelSegments: 3 });
+  bodyGeo.translate(0, 0, -0.08);
+  const rough = brushed(tex > 0.8 ? 1024 : 512, { circular: false, base: full ? 0.36 : 0.42 });
+  rough.repeat.set(0.3, 0.22);
+  const metal = new MeshStandardMaterial({ color: full ? 0x2c2c31 : 0x8b8d93, metalness: 1, roughness: 1, roughnessMap: rough, bumpMap: rough, bumpScale: 0.5 });
+  const side = new MeshStandardMaterial({ color: full ? 0x6a3a2c : 0xb9bbc0, metalness: 1, roughness: 0.28 });
+  const card = new Group();
+  card.add(new Mesh(bodyGeo, [metal, side]));
 
-// Reeded (ridged) edge band between z0 and z1.
-function reeding(teeth, z0, z1, ro, ri, inner) {
-  const p = [];
-  const quad = (a, b, c, d) => p.push(...a, ...b, ...c, ...a, ...c, ...d);
-  const at = (a, r, z) => [Math.cos(a) * r, Math.sin(a) * r, z];
-  const step = (Math.PI * 2) / teeth;
-  for (let i = 0; i < teeth; i++) {
-    const a = i * step, b = a + step * 0.58, c = a + step * 0.7, d = a + step * 0.9, e = a + step;
-    const line = [[a, ro], [b, ro], [c, ri], [d, ri], [e, ro]];
-    for (let j = 0; j < line.length - 1; j++) {
-      const [a0, r0] = line[j], [a1, r1] = line[j + 1];
-      quad(at(a0, r0, z0), at(a1, r1, z0), at(a1, r1, z1), at(a0, r0, z1));
-      quad(at(a0, inner, z1), at(a0, r0, z1), at(a1, r1, z1), at(a1, inner, z1));
-      quad(at(a0, inner, z0), at(a1, inner, z0), at(a1, r1, z0), at(a0, r0, z0));
-    }
-  }
-  const geo = new BufferGeometry();
-  geo.setAttribute('position', new Float32BufferAttribute(p, 3));
-  geo.computeVertexNormals();
-  return geo;
-}
+  const art = canvasTex(Math.round(990 * tex), Math.round(1440 * tex), (g) => {
+    g.scale(tex, tex);
+    const cw = 990, ch = 1440;
+    const ink = full ? '#F5F3EE' : '#0B0B0D', hot = full ? '#FF5A36' : '#FFFFFF';
+    g.fillStyle = hot; g.fillRect(70, 70, 180, 18);
+    if (!full) { g.fillStyle = '#FFFFFF'; g.fillRect(70, 70, 850, 6); }
+    g.fillStyle = ink; g.textBaseline = 'alphabetic';
+    g.font = '92px Anton'; g.fillText('TRADER U', 70, 200);
+    g.textAlign = 'right'; g.fillStyle = full ? '#FF5A36' : ink; g.fillText('3.0', cw - 70, 200); g.textAlign = 'left';
+    g.fillStyle = ink; g.font = '150px Anton';
+    g.fillText(full ? 'FULL' : 'CALLS', 70, ch - 330); g.fillStyle = full ? '#FF5A36' : '#FFFFFF'; g.fillText(full ? 'ACCESS' : 'ONLY', 70, ch - 170);
+    g.fillStyle = ink; g.font = '600 46px "Barlow Condensed"';
+    g.letterSpacing = '12px';
+    g.fillText(full ? 'ONE-TIME PAYMENT' : 'BILLED EVERY 14 DAYS', 70, ch - 76);
+  }, { srgb: true });
+  art.anisotropy = 8;
+  const face = new Mesh(new PlaneGeometry(w, h), new MeshStandardMaterial({ map: art, transparent: true, metalness: 0.35, roughness: 0.36, emissive: new Color(0xffffff), emissiveMap: art, emissiveIntensity: full ? 0.22 : 0.08 }));
+  face.position.z = 0.128;
+  card.add(face);
 
-// Lettering ring: silver-filled engraving cut into the titanium.
-function ringMaterial(size, rough) {
-  const paint = (g, bg, fg) => {
-    g.fillStyle = bg; g.fillRect(0, 0, size, size);
-    g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.font = `${size * 0.079}px Anton, "Arial Narrow", sans-serif`;
-    const radius = size * 0.448;
-    const run = (text, centre) => {
-      const widths = [...text].map((c) => g.measureText(c).width + size * 0.012);
-      let a = centre - widths.reduce((s, w) => s + w, 0) / radius / 2;
-      [...text].forEach((c, i) => {
-        a += widths[i] / radius / 2;
-        g.save(); g.translate(size / 2 + Math.sin(a) * radius, size / 2 - Math.cos(a) * radius); g.rotate(a);
-        g.fillText(c, 0, 0); g.restore();
-        a += widths[i] / radius / 2;
-      });
-    };
-    run('TRADER  U  3.0', 0);
-    run('TRADER  U  3.0', Math.PI);
-    for (const a of [Math.PI / 2, -Math.PI / 2]) for (let i = -2; i <= 2; i++) {
-      const t = a + i * 0.07;
-      g.beginPath(); g.arc(size / 2 + Math.sin(t) * radius, size / 2 - Math.cos(t) * radius, size * 0.006, 0, 6.283); g.fill();
-    }
-  };
-  return new MeshStandardMaterial({
-    map: canvasTex(size, size, (g) => paint(g, '#38383d', '#f1eee7'), { srgb: true }),
-    bumpMap: canvasTex(size, size, (g) => paint(g, '#ffffff', '#000000')), bumpScale: 5,
-    metalness: 0.95, roughness: 1, roughnessMap: rough,
-  });
-}
-
-export function buildCoin({ tex = 1024, teeth = 180, segments = 180 } = {}) {
-  const rough = brushed(tex);
-  const titanium = new MeshStandardMaterial({ color: 0x45454b, metalness: 1, roughness: 1, roughnessMap: rough, bumpMap: rough, bumpScale: 0.35 });
-  const polished = new MeshStandardMaterial({ color: 0x9a989a, metalness: 1, roughness: 0.55, roughnessMap: rough });
-  const edge = new MeshStandardMaterial({ color: 0x6a696e, metalness: 1, roughness: 0.34, side: DoubleSide, flatShading: true });
-  const glow = new MeshStandardMaterial({ color: 0x2a0d06, emissive: new Color(ORANGE), emissiveIntensity: 1.5, roughness: 0.5 });
-  const anodised = new MeshStandardMaterial({ color: 0xff6b3d, metalness: 0.45, roughness: 0.85, roughnessMap: rough, emissive: new Color(0xff4a1c), emissiveIntensity: 0.34 });
-  const ring = ringMaterial(tex, rough);
-
-  const coin = new Group();
-  const face = [[1.975, 0.205], [1.92, 0.3], [1.8, 0.3], [1.755, 0.235], [1.73, 0.2], [1.67, 0.2], [1.65, 0.248], [1.3, 0.248], [1.265, 0.295], [1.2, 0.295], [1.165, 0.17], [0.001, 0.17]];
-  const front = turned(face, titanium, segments);
-  const back = front.clone(); back.rotation.y = Math.PI;
-  coin.add(front, back);
-  coin.add(new Mesh(reeding(teeth, 0.035, 0.205, 2.03, 1.978, 1.9), edge));
-  coin.add(new Mesh(reeding(teeth, -0.205, -0.035, 2.03, 1.978, 1.9), edge));
-  const channel = turned([[1.955, -0.04], [1.955, 0.04]], glow, segments);
-  coin.add(channel);
-
-  const u = extrudeGlyph('U', 1.42, 0.13, 0.032, 14);
+  const u = extrudeGlyph('U', 1.55, 0.1, 0.03, 16);
   u.geo.computeBoundingBox();
-  const bb = u.geo.boundingBox;
-  u.geo.translate(-(bb.min.x + bb.max.x) / 2, -(bb.min.y + bb.max.y) / 2, 0);
-  const ringGeo = new RingGeometry(1.31, 1.645, segments, 1);
-  // planar UVs across the outer diameter, so the canvas lettering sits on the ring
-  const pos = ringGeo.attributes.position, uv = ringGeo.attributes.uv;
-  for (let i = 0; i < pos.count; i++) uv.setXY(i, pos.getX(i) / 3.29 + 0.5, pos.getY(i) / 3.29 + 0.5);
-
-  for (const dir of [1, -1]) {
-    const side = new Group();
-    const letters = new Mesh(ringGeo, ring); letters.position.z = 0.2505;
-    const emblem = new Mesh(u.geo, anodised); emblem.position.z = 0.19;
-    const groove = new Mesh(new TorusGeometry(1.7, 0.016, 6, segments), glow); groove.position.z = 0.208;
-    side.add(letters, emblem, groove);
-    for (const [radius, z] of [[1.04, 0.172], [0.97, 0.172]]) {
-      const t = new Mesh(new TorusGeometry(radius, 0.009, 5, segments), polished); t.position.z = z; side.add(t);
-    }
-    if (dir < 0) side.rotation.y = Math.PI;
-    coin.add(side);
+  const b = u.geo.boundingBox;
+  u.geo.translate(-(b.min.x + b.max.x) / 2, -(b.min.y + b.max.y) / 2, 0);
+  const emblem = new Mesh(u.geo, full
+    ? new MeshStandardMaterial({ color: 0xff6b3d, metalness: 0.45, roughness: 0.4, emissive: new Color(0xff4a1c), emissiveIntensity: 0.42 })
+    : new MeshStandardMaterial({ color: 0xf4f4f6, metalness: 0.9, roughness: 0.3 }));
+  emblem.position.set(0, 0.42, 0.13);
+  card.add(emblem);
+  if (full) {
+    const strip = new Mesh(new PlaneGeometry(0.05, h - 2.1), new MeshStandardMaterial({ color: 0x220a05, emissive: new Color(ORANGE), emissiveIntensity: 2 }));
+    strip.position.set(w / 2 - 0.2, -0.3, 0.129);
+    card.add(strip);
   }
-  return coin;
+  return card;
 }
 
 // Reflections come from a small studio of light panels, pre-filtered once.
@@ -225,5 +170,3 @@ export function studioEnvironment(renderer) {
   pm.dispose();
   return map;
 }
-
-export { BoxGeometry, DirectionalLight };

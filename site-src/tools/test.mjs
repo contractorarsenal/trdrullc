@@ -17,36 +17,79 @@ for (const [w, h] of [[320, 568], [375, 667], [390, 844], [430, 932], [768, 1024
   await c.shot(`${out}/fold_${w}.jpg`);
   await scrollAll(); await sleep(900);
   const m = await c.ev(`(()=>{
-    const clipped=[...document.querySelectorAll('.line>span,.modules h3,.skills li,.price,.steps h3,.channels h3,.tile figcaption b')].filter(e=>{const r=e.getBoundingClientRect();if(!r.width)return false;const range=document.createRange();range.selectNodeContents(e);const t=range.getBoundingClientRect();return t.right>innerWidth+1||t.left<-1}).map(e=>e.textContent.slice(0,30)).filter((x,i,a)=>!e_rail(x));
-    function e_rail(){return false}
-    const inRail=[...document.querySelectorAll('.tile figcaption b')].map(e=>e.textContent.slice(0,30));
+    const clipped=[...document.querySelectorAll('.line>span,.price,.plan-name,.panel h3,.tabs button')].filter(e=>{if(!e.offsetParent)return false;const range=document.createRange();range.selectNodeContents(e);const t=range.getBoundingClientRect();return t.width&&(t.right>innerWidth+1||t.left<-1)}).map(e=>e.textContent.slice(0,30));
     const btn=[...document.querySelectorAll('.btn')].filter(b=>b.offsetParent&&b.firstElementChild&&b.firstElementChild.getBoundingClientRect().width>b.clientWidth-6).map(b=>b.textContent.trim());
     const cut=[...document.querySelectorAll('.line>span')].filter(s=>{const range=document.createRange();range.selectNodeContents(s);const t=range.getBoundingClientRect(),p=s.parentElement.getBoundingClientRect();return t.width&&(t.right>p.right+1||t.left<p.left-1)}).map(s=>s.textContent);
     const offNav=[...document.querySelectorAll('#nav .brand,#nav .btn,#burger')].filter(e=>e.offsetParent&&e.getBoundingClientRect().right>innerWidth+0.5).length;
-    return {cut,offNav,overflow:document.documentElement.scrollWidth-innerWidth,clipped:clipped.filter(x=>!inRail.includes(x)),tightButtons:btn,cls:+window.__cls.toFixed(3),render:document.documentElement.dataset.render}})()`);
+    return {cut,offNav,overflow:document.documentElement.scrollWidth-innerWidth,clipped,len:document.documentElement.scrollHeight,pricingAt:Math.round(document.getElementById('pricing').getBoundingClientRect().top+scrollY),tightButtons:btn,cls:+window.__cls.toFixed(3),render:document.documentElement.dataset.render}})()`);
   check(`layout ${w}x${h}`, m.overflow === 0 && !m.cut.length && !m.offNav && !m.clipped.length && !m.tightButtons.length && m.cls < 0.05 && top.ctaBottom <= top.vh, { ...top, ...m });
 }
 
 // ── interactions (desktop) ──
 await c.size(1440, 900); await fresh();
-await to('.steps li:nth-child(4)', 400); await sleep(2000);
-check('study counts to the card value', await c.ev(`document.getElementById('count').textContent`) === '383X');
-for (const n of [1, 2, 3, 4, 5, 6]) { await to(`.steps li:nth-child(${n})`, 300); await sleep(120); }
-check('study reaches last step', await c.ev(`document.querySelector('.steps li:nth-child(6)').classList.contains('on')&&window.dataLayer.some(e=>e.event==='walkthrough_complete')`));
-await c.ev(`document.querySelector('.open-card').click()`); await sleep(500);
+check('tabs: one panel at a time', await c.ev(`[...document.querySelectorAll('.panel')].filter(p=>p.offsetParent).length`) === 1);
+for (const id of ['calls', 'community', 'workshops', 'mindset', 'course']) {
+  await c.ev(`document.getElementById('tab-${id}').click()`); await sleep(120);
+  check(`tab ${id} shows its panel`, await c.ev(`!!document.getElementById('panel-${id}').offsetParent && document.getElementById('tab-${id}').getAttribute('aria-selected')==='true'`));
+}
+await c.ev(`document.getElementById('tab-course').focus()`);
+await c.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'ArrowDown', code: 'ArrowDown' }); await sleep(150);
+check('tabs work from the keyboard', await c.ev(`document.activeElement.id==='tab-calls'`));
+
+// ── call card carousel ──
+await to('#rail', 250); await sleep(400);
+await c.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 5, y: 5 });
+const rx = () => c.ev(`document.getElementById('rail').scrollLeft`);
+const a0 = await rx(); await sleep(2000); const a1 = await rx();
+check('carousel moves slowly on its own', a1 - a0 > 30 && a1 - a0 < 110, `${Math.round(a1 - a0)}px in 2s`);
+await c.ev(`document.getElementById('rail-pause').click()`); await sleep(100);
+const p0 = await rx(); await sleep(1200);
+check('pause button stops it', Math.abs((await rx()) - p0) < 2);
+await c.ev(`document.getElementById('rail-pause').click()`);
+const box = await c.ev(`(()=>{const r=document.getElementById('rail').getBoundingClientRect();return {x:Math.round(r.left+200),y:Math.round(r.top+80)}})()`);
+await c.send('Input.dispatchMouseEvent', { type: 'mouseMoved', ...box }); await sleep(300);
+const h0 = await rx(); await sleep(1200);
+check('hover pauses it', Math.abs((await rx()) - h0) < 2);
+await c.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 5, y: 5 });
+await sleep(300);
+await c.ev(`(()=>{const r=document.getElementById('rail');r.dispatchEvent(new WheelEvent('wheel'));r.scrollLeft=(r.querySelectorAll('.card')[7].offsetLeft-r.querySelectorAll('.card')[0].offsetLeft)+50})()`); await sleep(300);
+check('carousel loops without running out', (await rx()) < 200, String(Math.round(await rx())));
+const n0 = await rx(); await c.ev(`document.querySelector('[data-step="1"]').click()`); await sleep(900);
+check('next arrow moves one card', (await rx()) - n0 > 300);
+await c.ev(`document.querySelector('.card button').click()`); await sleep(500);
 check('card opens full screen', await c.ev(`document.getElementById('viewer').open && !!document.querySelector('.viewer-body img').naturalWidth`));
 await c.ev(`document.querySelector('#viewer [data-close]').click()`); await sleep(200);
-await to('#reel', 100); await sleep(500);
-for (const id of ['member_1', 'intro', 'member_2']) {
-  await c.ev(`document.querySelector('[data-id="${id}"]').click()`); await sleep(1800);
-  const v = await c.ev(`(()=>{const v=document.querySelector('.viewer-body video');return v&&{playing:!v.paused,t:v.currentTime>0,cues:v.textTracks[0].mode,w:v.videoWidth,h:Math.round(v.getBoundingClientRect().height)}})()`);
-  check(`video viewer ${id}`, v && v.playing && v.t && v.cues === 'showing' && v.h > 200, v);
-  if (id === 'member_1') await c.shot(`${out}/viewer_1440.jpg`);
-  await c.ev(`document.getElementById('viewer').close()`); await sleep(200);
-}
-check('viewer releases video', await c.ev(`!document.querySelector('.viewer-body video')`));
-await c.ev(`document.querySelector('[data-scroll="reel"][data-dir="1"]').click()`); await sleep(900);
-check('gallery arrows scroll', await c.ev(`document.getElementById('reel').scrollLeft>100`));
+check('one real example, no invented story', await c.ev(`document.querySelectorAll('.example').length===1 && !/Sam Altman|catches on|utility pole|shark costume/i.test(document.body.innerText)`));
+
+// ── videos ──
+const vid = (id) => c.ev(`(()=>{const v=document.querySelector('[data-video=${id}]'),p=v.closest('.player');return {playing:!v.paused,muted:v.muted,t:+v.currentTime.toFixed(2),w:v.videoWidth,cue:p.querySelector('.cue').textContent.slice(0,40),btn:p.querySelector('.sound').textContent,box:[Math.round(p.getBoundingClientRect().width),Math.round(p.getBoundingClientRect().height)]}})()`);
+check('film featured once', await c.ev(`document.querySelectorAll('[data-video=intro]').length===1 && !document.body.innerHTML.includes('traderu-homepage-cut.mp4')`));
+await to('.community', 100); await sleep(2500);
+let v = await vid('intro');
+check('film autoplays muted on screen, captioned', v.playing && v.muted && v.t > 0.5 && v.cue.length > 5 && v.w === 1280, v);
+await c.ev(`document.querySelector('[data-video=intro]').closest('.player').querySelector('.sound').click()`); await sleep(900);
+v = await vid('intro');
+check('sound on starts from the first word', v.playing && !v.muted && v.t < 1.6 && v.btn === 'Mute', v);
+await c.shot(`${out}/film_1440.jpg`);
+await to('.videos', 100); await sleep(2500);
+const m1 = await vid('member_1'), m2 = await vid('member_2'), f0 = await vid('intro');
+check('film pauses when it leaves the screen', !f0.playing);
+check('both member previews play muted', m1.playing && m1.muted && m2.playing && m2.muted, { m1, m2 });
+check('member videos same size', m1.box.join() === m2.box.join(), [m1.box, m2.box]);
+await c.ev(`document.querySelector('[data-video=member_1]').closest('.player').querySelector('.sound').click()`); await sleep(500);
+await c.ev(`document.querySelector('[data-video=member_2]').closest('.player').querySelector('.sound').click()`); await sleep(700);
+check('only one video has sound', await c.ev(`[...document.querySelectorAll('[data-video]')].filter(v=>!v.muted).map(v=>v.dataset.video).join()`) === 'member_2');
+await c.ev(`document.querySelector('[data-video=member_2]').closest('.player').querySelector('[data-toggle]').click()`); await sleep(400);
+check('play/pause control', !(await vid('member_2')).playing);
+await c.ev(`(()=>{const p=document.querySelector('[data-video=member_2]').closest('.player'),s=p.querySelector('[data-seek]');s.value=500;s.dispatchEvent(new Event('input'))})()`); await sleep(500);
+check('seek control', (await vid('member_2')).t > 20);
+await c.ev(`Element.prototype.requestFullscreen=function(){window.__fs=this.className;return Promise.resolve()}`);
+const fs = await c.ev(`(()=>{const b=document.querySelector('[data-video=member_2]').closest('.player').querySelector('[data-fs]').getBoundingClientRect();return {x:b.left+b.width/2,y:b.top+b.height/2}})()`);
+for (const type of ['mousePressed', 'mouseReleased']) await c.send('Input.dispatchMouseEvent', { type, ...fs, button: 'left', clickCount: 1 });
+await sleep(900);
+check('full screen button asks for full screen on its player', /player tall/.test(await c.ev(`window.__fs`)));
+check('video events count only with sound on', await c.ev(`JSON.stringify([...new Set(window.dataLayer.filter(e=>e.event==='video_play').map(e=>e.video))].sort())`) === '["intro","member_1","member_2"]');
+check('member videos carry no names', await c.ev(`[...document.querySelectorAll('.member figcaption')].map(f=>f.textContent).join()`) === 'Member video,Member video');
 await to('#faq'); await c.ev(`document.querySelectorAll('.faq-item summary')[0].click()`); await sleep(150); await c.ev(`document.querySelectorAll('.faq-item summary')[2].click()`); await sleep(200);
 check('faq single open', await c.ev(`document.querySelectorAll('.faq-item[open]').length`) === 1);
 await c.ev(`document.getElementById('live-help-btn').click()`); await sleep(500);
@@ -69,65 +112,78 @@ await c.ev(`document.querySelector('#menu a[href="#pricing"]').click()`); await 
 check('menu link closes and scrolls', await c.ev(`!document.getElementById('menu').open && Math.abs(document.getElementById('pricing').getBoundingClientRect().top)<120`));
 check('full access first on phone', await c.ev(`document.querySelector('.plan.full').getBoundingClientRect().top<document.querySelector('.calls-plan').getBoundingClientRect().top`));
 check('sticky hidden at pricing', await c.ev(`!document.getElementById('sticky').classList.contains('show')`));
-await to('#ch-calls'); await sleep(600);
+await to('#trenches'); await sleep(600);
 check('sticky shown mid page', await c.ev(`document.getElementById('sticky').classList.contains('show')`));
 await to('#rail', 300); await sleep(600);
 const before = await c.ev(`document.getElementById('rail').scrollLeft`);
 const y = await c.ev(`Math.round(document.getElementById('rail').getBoundingClientRect().top+80)`);
 await c.send('Input.synthesizeScrollGesture', { x: 300, y, xDistance: -260, yDistance: 0, gestureSourceType: 'touch', speed: 900 }); await sleep(900);
-check('touch swipe moves gallery', await c.ev(`document.getElementById('rail').scrollLeft`) > before + 80);
-await to('#journey'); await sleep(300);
-const y0 = await c.ev('scrollY');
-await c.send('Input.synthesizeScrollGesture', { x: 195, y: 600, yDistance: -500, gestureSourceType: 'touch', speed: 1200 }); await sleep(900);
-check('touch scroll moves through the 3D journey', await c.ev('scrollY') > y0 + 300);
+check('touch swipe moves the call cards', await c.ev(`document.getElementById('rail').scrollLeft`) > before + 120);
+await to('.videos', 100); await sleep(700);
+const vy = await c.ev(`Math.round(document.querySelector('.videos').getBoundingClientRect().top+200)`);
+await c.send('Input.synthesizeScrollGesture', { x: 320, y: vy, xDistance: -260, yDistance: 0, gestureSourceType: 'touch', speed: 900 }); await sleep(900);
+check('touch swipe moves the member videos', await c.ev(`document.querySelector('.videos').scrollLeft`) > 150);
+await c.ev(`scrollTo({top:0,behavior:'instant'})`); await sleep(500);
+await c.send('Input.synthesizeScrollGesture', { x: 195, y: 300, yDistance: -500, gestureSourceType: 'touch', speed: 1200 }); await sleep(900);
+check('touch scroll is never trapped on the cards', await c.ev('scrollY') > 350);
 
 // ── calls offer dialog ──
 const openP = () => c.ev(`document.getElementById('promo').open`);
 const clear = () => c.ev(`localStorage.clear();sessionStorage.clear()`);
+const deep = (p) => c.ev(`scrollTo({top:(document.documentElement.scrollHeight-innerHeight)*${p},behavior:'instant'})`);
 for (const [w, h] of [[1440, 900], [390, 844], [320, 568]]) {
-  await c.size(w, h); await c.go(U, 800); await clear(); await fresh('', 3000);
-  check(`popup not during the opening ${w}`, !(await openP()));
-  await to('#ch-community'); await c.ev(`scrollTo({top:(document.body.scrollHeight-innerHeight)*0.5,behavior:'instant'})`); await sleep(3800);
+  await c.size(w, h); await c.go(U, 800); await clear(); await fresh('', 2000);
+  await deep(0.85); await sleep(4000);
+  check(`popup not in the first 15s ${w}`, !(await openP()));
+  await sleep(12000);
   const o = await openP();
-  const fit = o && await c.ev(`(()=>{const d=document.getElementById('promo'),r=d.getBoundingClientRect(),vis=s=>{const b=d.querySelector(s).getBoundingClientRect();return b.bottom<=r.bottom+1&&b.top>=r.top-1};return {h:Math.round(r.height),scroll:d.scrollHeight-d.clientHeight,cta:vis('[data-cta=popup]'),no:vis('.promo-no'),x:vis('.promo-x')}})()`);
-  check(`popup opens after engagement ${w}`, o && fit.cta && fit.x, fit || '');
+  const fit = o && await c.ev(`(()=>{const d=document.getElementById('promo'),r=d.getBoundingClientRect(),vis=s=>{const b=d.querySelector(s).getBoundingClientRect();return b.bottom<=r.bottom+1&&b.top>=r.top-1};return {h:Math.round(r.height),scroll:d.scrollHeight-d.clientHeight,cta:vis('[data-cta=popup]'),full:vis('[data-track=popup_view_full]'),x:vis('.promo-x'),art:d.querySelector('img').src.includes('pass-calls')}})()`);
+  check(`popup opens after engagement ${w}`, o && fit.cta && fit.x && fit.art, fit || '');
   await c.shot(`${out}/popup_${w}.jpg`);
-  await c.ev(`document.querySelector('.promo-no').click()`); await sleep(300);
+  await c.ev(`document.querySelector('.promo-x').click()`); await sleep(300);
   const until = await c.ev(`(Number(localStorage.getItem('u3-promo-until'))-Date.now())/864e5`);
   check(`dismissal kept seven days ${w}`, !(await openP()) && until > 6.99 && until <= 7, String(until.toFixed(2)));
 }
-await fresh('', 2000); await c.ev(`scrollTo({top:(document.body.scrollHeight-innerHeight)*0.5,behavior:'instant'})`); await sleep(4000);
+await fresh('', 2000); await deep(0.85); await sleep(16500);
 check('popup stays dismissed after reload', !(await openP()));
-await c.size(1440, 900); await c.go(U, 800); await clear(); await fresh('', 17500);
-check('popup after 15 seconds', await openP());
-await clear(); await fresh('', 2000);
-await c.ev(`(()=>{const v=document.querySelector('[data-video=intro]');v.scrollIntoView({behavior:'instant'});v.muted=false;return v.play()})()`); await sleep(16000);
+await c.size(1440, 900);
+const leave = () => c.ev(`document.dispatchEvent(new MouseEvent('mouseout',{clientY:-1,relatedTarget:null}))`);
+await c.go(U, 800); await clear(); await fresh('', 2000); await leave(); await sleep(300);
+check('exit intent ignored in the first 8s', !(await openP()));
+await sleep(7000); await leave(); await sleep(400);
+check('exit intent opens it on desktop', await openP());
+await clear(); await fresh('', 9000); await to('#pricing'); await sleep(500); await leave(); await sleep(400);
+check('popup not while comparing plans', !(await openP()));
+await clear(); await fresh('', 1500); await to('.community', 100); await sleep(1500);
+await c.ev(`document.querySelector('[data-video=intro]').closest('.player').querySelector('.sound').click()`); await sleep(7500); await leave(); await sleep(400);
 check('popup waits while a video plays', !(await openP()) && await c.ev(`!document.querySelector('[data-video=intro]').paused`));
-await clear(); await fresh('', 1500); await c.ev(`sessionStorage.setItem('u3-checkout','1')`); await sleep(16500);
+await clear(); await fresh('', 1500); await c.ev(`sessionStorage.setItem('u3-checkout','1')`); await sleep(7500); await leave(); await sleep(400);
 check('popup never after a checkout click', !(await openP()));
-await clear(); await fresh('', 1500); await to('#pricing'); await sleep(16500);
-check('popup not over pricing', !(await openP()));
 check('no script errors', !c.errors.filter((e) => !/favicon|404/.test(e)).length, c.errors.slice(0, 4));
 
 // ── fallbacks ──
+const still = () => c.ev(`(()=>{const a=document.querySelector('.hero-art'),i=a.querySelector('.art-full');return {mode:document.documentElement.dataset.render,shown:getComputedStyle(a).opacity,drawn:!!i.naturalWidth&&i.getBoundingClientRect().height>100,live:document.getElementById('hero').classList.contains('live'),scene:performance.getEntriesByType('resource').some(r=>r.name.includes('scene.js'))}})()`);
 await c.size(390, 844); await c.go(U + '?nopromo&render=none', 3000);
-let f = await c.ev(`(()=>{const v=document.querySelector('.backdrop video');return {mode:document.documentElement.dataset.render,video:!!v&&!v.paused&&v.currentTime>0,bg:getComputedStyle(document.getElementById('backdrop')).backgroundImage.includes('hero-m'),scene:performance.getEntriesByType('resource').some(r=>r.name.includes('scene.js'))}})()`);
-check('no WebGL: loop and poster, 3D code not loaded', f.video && f.bg && !f.scene, f); await c.shot(`${out}/fallback_390.jpg`);
-await c.ev(`scrollTo({top:document.querySelectorAll('[data-beat]')[3].offsetTop,behavior:'instant'})`); await sleep(700);
-check('fallback swaps stills with scroll', await c.ev(`document.getElementById('backdrop').style.backgroundImage.includes('three-m')`)); await c.shot(`${out}/fallback_three_390.jpg`);
+let f = await still();
+check('no WebGL: still cards, 3D code not loaded', f.mode === 'still' && f.shown === '1' && f.drawn && !f.scene, f); await c.shot(`${out}/fallback_390.jpg`);
 await c.go(U + '?nopromo&render=low', 2500);
-check('low tier uses video', await c.ev(`document.documentElement.dataset.render`) === 'video');
+check('low tier uses still cards', (await still()).mode === 'still');
 const broken = await c.send('Page.addScriptToEvaluateOnNewDocument', { source: `HTMLCanvasElement.prototype.getContext=function(){return null}` });
 await c.go(U + '?nopromo', 3000);
-check('real WebGL failure falls back', await c.ev(`document.documentElement.dataset.render`) === 'video');
+check('real WebGL failure falls back', (await still()).shown === '1');
 await c.send('Page.removeScriptToEvaluateOnNewDocument', { identifier: broken.result.identifier });
 await c.go(U + '?nopromo', 3500);
 await c.ev(`document.getElementById('gl').getContext('webgl2').getExtension('WEBGL_lose_context').loseContext()`); await sleep(1200);
-check('lost GPU context falls back', await c.ev(`document.documentElement.dataset.render`) === 'video');
+f = await still();
+check('lost GPU context falls back', f.mode === 'still' && !f.live && f.shown === '1', f);
 await c.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
 await c.size(1440, 900); await c.go(U + '?nopromo', 2500);
-const red = await c.ev(`(()=>({mode:document.documentElement.dataset.render,video:!!document.querySelector('.backdrop video'),ticker:getComputedStyle(document.querySelector('.ticker div')).animationName,h1:getComputedStyle(document.querySelector('h1 .line>span')).transform,hidden:[...document.querySelectorAll('[data-r]')].filter(e=>getComputedStyle(e).opacity==='0').length,scene:performance.getEntriesByType('resource').some(r=>r.name.includes('scene.js'))}))()`);
-check('reduced motion: still poster, no animation', red.mode === 'poster' && !red.video && red.ticker === 'none' && red.h1 === 'none' && !red.hidden && !red.scene, red);
-await c.shot(`${out}/reduced_1440.jpg`);
+const red = await c.ev(`(()=>({mode:document.documentElement.dataset.render,h1:getComputedStyle(document.querySelector('h1 .line>span')).transform,drift:document.documentElement.classList.contains('drift'),scene:performance.getEntriesByType('resource').some(r=>r.name.includes('scene.js'))}))()`);
+check('reduced motion: still cards, no animation', red.mode === 'poster' && !red.drift && red.h1 === 'none' && !red.scene, red);
+await to('#rail', 250); const r0 = await c.ev(`document.getElementById('rail').scrollLeft`); await sleep(1500);
+check('reduced motion: carousel does not move', await c.ev(`document.getElementById('rail').scrollLeft`) === r0);
+await to('.videos', 100); await sleep(1500);
+check('reduced motion: videos do not autoplay', await c.ev(`[...document.querySelectorAll('[data-video]')].every(v=>v.paused)`));
+await c.ev(`scrollTo({top:0,behavior:'instant'})`); await sleep(400); await c.shot(`${out}/reduced_1440.jpg`);
 console.log(failed ? `${failed} FAILED` : 'all passed');
 c.close(); process.exit(failed ? 1 : 0);

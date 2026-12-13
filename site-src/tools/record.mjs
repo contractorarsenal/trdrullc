@@ -24,19 +24,22 @@ await c.ev(`(async()=>{
   const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
   const move=(to,ms)=>new Promise(res=>{const from=scrollY,t0=performance.now();const f=n=>{const t=Math.min(1,(n-t0)/ms);scrollTo({top:from+(to-from)*ease(t),behavior:'instant'});t<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)});
   const hold=ms=>new Promise(r=>setTimeout(r,ms));
-  const j=document.getElementById('journey').offsetTop, b=[...document.querySelectorAll('[data-beat]')];
   const top=el=>el.getBoundingClientRect().top+scrollY;
-  for(const [i,f,ms,h] of [[1,0,2600,900],[2,0,2600,800],[3,0,2600,700],[3,.72,2000,0],[4,.05,1500,0],[4,.38,2000,900]]){const t=b.map(x=>x.offsetTop);await move(j+t[i]+b[i].offsetHeight*f,ms);await hold(h)}
-  await move(top(document.getElementById('era')),1700);await hold(1300);
-  await move(top(document.getElementById('ch-calls')),2600);await hold(700);
-  document.getElementById('rail').scrollBy({left:innerWidth*.8,behavior:'smooth'});await hold(1000);
-  await move(top(document.getElementById('ch-community')),1800);await hold(900);
-  const s=document.querySelectorAll('.steps li');
-  await move(top(s[0])-innerHeight*.5,2400);await hold(500);
-  await move(top(s[3])-innerHeight*.5,2600);await hold(1800);
-  await move(top(document.getElementById('reel'))-innerHeight*.2,2200);await hold(900);
-  await move(top(document.querySelector('.plans'))-80,2000);await hold(1600);
-  await move(top(document.querySelector('.plan-cta'))-innerHeight*.55,1800);await hold(1200);
+  const $=q=>document.querySelector(q);
+  const go=async(q,off,ms,h)=>{await move(top($(q))-off,ms);await hold(h)};
+  await hold(600);
+  await go('#what',0,1200,900);
+  for(const t of ['calls','community','workshops']){$('#tab-'+t).click();await hold(850)}
+  await go('#pricing',0,1100,1500);
+  await go('.calls-plan .plan-cta',innerHeight*.6,1200,1000);
+  await go('#trenches',0,1100,3000);
+  await go('.how',80,1200,1700);
+  await go('.community',90,1200,3200);
+  await go('.videos',90,1300,2800);
+  if(innerWidth<700){$('.videos').scrollBy({left:320,behavior:'smooth'});await hold(1800)}
+  await go('#faq',0,1100,1000);
+  await go('#join',innerHeight*.2,1000,900);
+  const p=$('#promo'),i=p.querySelector('img');i.src=i.dataset.src;p.showModal();await hold(2600);
 })()`);
 await c.send('Page.stopScreencast');
 const list = frames.map((f, i) => `file '${f.file}'\nduration ${Math.max(0.001, (frames[i + 1]?.t ?? f.t + 0.04) - f.t).toFixed(4)}`).join('\n') + `\nfile '${frames.at(-1).file}'\n`;

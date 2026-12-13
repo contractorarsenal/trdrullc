@@ -37,10 +37,11 @@
       if (d.open && !d.dataset.seen) { d.dataset.seen = '1'; track('faq_open', { question: $('summary', d).textContent }); }
     });
   });
+  /* video events count only once the visitor has turned the sound on */
   function watch(v, id) {
     var seen = {};
-    function once(key, name, extra) { if (!seen[key]) { seen[key] = 1; track(name, Object.assign({ video: id }, extra)); } }
-    v.addEventListener('play', function () { once('play', 'video_play'); });
+    function once(key, name, extra) { if (!v.muted && !seen[key]) { seen[key] = 1; track(name, Object.assign({ video: id }, extra)); } }
+    ['play', 'volumechange'].forEach(function (e) { v.addEventListener(e, function () { if (!v.paused) once('play', 'video_play'); }); });
     v.addEventListener('timeupdate', function () {
       if (!v.duration) return;
       var p = v.currentTime / v.duration;
@@ -48,143 +49,167 @@
     });
     v.addEventListener('ended', function () { once('end', 'video_complete'); });
   }
-  /* posters load as their video nears the screen */
-  var posterIO = 'IntersectionObserver' in window && new IntersectionObserver(function (es) {
-    es.forEach(function (en) { if (en.isIntersecting) { en.target.poster = en.target.dataset.poster; posterIO.unobserve(en.target); } });
-  }, { rootMargin: '600px' });
-  $$('video[data-poster]').forEach(function (v) { if (posterIO) posterIO.observe(v); else v.poster = v.dataset.poster; });
-  $$('video[data-video]').forEach(function (v) { watch(v, v.dataset.video); });
 
-  /* ── 3D journey ── */
-  var journey = $('#journey'), canvas = $('#gl'), backdrop = $('#backdrop'), beats = $$('[data-beat]');
-  var portraitQ = window.matchMedia('(max-aspect-ratio: 9/10)');
-  var scene = null, mode = 'poster', chapter = 0, target = 0, px = 0, py = 0, tx = 0, ty = 0;
-  var visible = true, raf = 0, odd = false, live = 'high', introStart = 0, ratio = 1, frames = 0, slow = 0, last = 0, size = '';
-  var tops = [];
-  function measure() {
-    tops = beats.map(function (b) { return b.offsetTop; });
-    tops.push(tops[tops.length - 1] + beats[beats.length - 1].offsetHeight);
-  }
-  function chapterAt() {
-    var y = window.scrollY - journey.offsetTop, i = 0;
-    while (i < beats.length - 1 && y >= tops[i + 1]) i++;
-    return i + clamp((y - tops[i]) / (tops[i + 1] - tops[i]), 0, 1);
-  }
-  function orientation() { return portraitQ.matches ? 'm' : 'd'; }
-  function still(name) { return 'url(/assets/fx/' + name + '-' + orientation() + '.jpg)'; }
-  var stillShown = '';
-  /* Low-power and unsupported devices get stills and a short loop rendered from the same scene. */
-  function fallbackChapter(c) {
-    var name = c < 0.55 ? 'hero' : c < 1.55 ? 'engrave' : c < 2.55 ? 'edge' : c < 3.75 ? 'three' : 'inside';
-    var key = name + orientation();
-    if (key === stillShown) return;
-    stillShown = key;
-    backdrop.style.backgroundImage = still(name);
-    var v = $('video', backdrop);
-    if (v) v.style.display = name === 'hero' ? '' : 'none';
-  }
-  function useFallback(why) {
-    mode = why === 'reduced' ? 'poster' : 'video';
-    doc.dataset.render = mode;
-    journey.classList.remove('live');
-    if (scene) { try { scene.dispose(); } catch (e) {} scene = null; }
-    stillShown = '';
-    fallbackChapter(chapterAt());
-    if (mode === 'video' && !$('video', backdrop)) {
-      var v = document.createElement('video');
-      v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
-      v.src = '/assets/fx/loop-' + orientation() + '.mp4';
-      backdrop.appendChild(v);
-      var p = v.play(); if (p && p.catch) p.catch(function () { v.remove(); });
+  /* ── Video players: muted preview on screen, sound on request, one voice at a time ── */
+  var saver = !!(navigator.connection && navigator.connection.saveData);
+  var players = $$('[data-player]').map(function (el) {
+    var v = $('video', el), sound = $('[data-sound]', el), toggle = $('[data-toggle]', el), seek = $('[data-seek]', el), cue = $('.cue', el);
+    var p = { el: el, video: v, inView: false, stopped: saver || reduce };
+    function load() { if (!v.getAttribute('src')) { v.poster = v.dataset.poster; v.src = v.dataset.src; captions(); } }
+    function play() { load(); var r = v.play(); if (r && r.catch) r.catch(function () {}); }
+    function captions() {
+      var t = v.textTracks && v.textTracks[0];
+      if (!t) return;
+      t.mode = 'hidden';
+      t.oncuechange = function () {
+        var c = t.activeCues && t.activeCues[0];
+        cue.textContent = '';
+        if (c) { var s = document.createElement('span'); s.textContent = c.text.replace(/\n/g, ' '); cue.appendChild(s); }
+      };
     }
+    function state() {
+      el.classList.toggle('paused', v.paused);
+      toggle.setAttribute('aria-label', v.paused ? 'Play' : 'Pause');
+      sound.textContent = v.muted ? 'Tap for sound' : 'Mute';
+      sound.setAttribute('aria-pressed', String(!v.muted));
+    }
+    p.load = load; p.play = play;
+    p.mute = function () { v.muted = true; v.loop = true; state(); };
+    function unmute() {
+      players.forEach(function (o) { if (o !== p) o.mute(); });
+      var first = !el.dataset.heard;
+      el.dataset.heard = '1';
+      load();
+      v.muted = false; v.loop = false;
+      if (first || v.ended) v.currentTime = 0; /* start from the first word */
+      p.stopped = false; play(); state();
+    }
+    sound.addEventListener('click', function () { if (v.muted) unmute(); else p.mute(); });
+    v.addEventListener('click', function () { if (v.muted) unmute(); else if (v.paused) play(); else v.pause(); });
+    toggle.addEventListener('click', function () { if (v.paused) { p.stopped = false; play(); } else { p.stopped = true; v.pause(); } });
+    ['play', 'pause', 'volumechange'].forEach(function (e) { v.addEventListener(e, state); });
+    v.addEventListener('timeupdate', function () { if (v.duration) seek.value = Math.round(v.currentTime / v.duration * 1000); });
+    seek.addEventListener('input', function () { load(); if (v.duration) v.currentTime = seek.value / 1000 * v.duration; });
+    $('[data-fs]', el).addEventListener('click', function () {
+      load(); if (v.muted) unmute();
+      var native = function () { if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); }; /* iPhone */
+      if (document.fullscreenElement) document.exitFullscreen();
+      else if (el.requestFullscreen) { var f = el.requestFullscreen(); if (f && f.catch) f.catch(native); }
+      else native();
+    });
+    /* iPhone full screen shows the video element alone, so hand captions to the system player */
+    v.addEventListener('webkitbeginfullscreen', function () { if (v.textTracks[0]) v.textTracks[0].mode = 'showing'; });
+    v.addEventListener('webkitendfullscreen', function () { captions(); });
+    watch(v, v.dataset.video);
+    state();
+    return p;
+  });
+  if ('IntersectionObserver' in window) {
+    var near = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { var v = $('video', en.target); v.poster = v.dataset.poster; near.unobserve(en.target); } });
+    }, { rootMargin: '500px' });
+    var seenIO = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        var p = players.filter(function (o) { return o.el === en.target; })[0];
+        if (document.fullscreenElement) return;
+        p.inView = en.intersectionRatio >= 0.5;
+        if (p.inView) { if (!p.stopped) p.play(); }
+        else if (en.intersectionRatio < 0.25) p.video.pause();
+      });
+    }, { threshold: [0, 0.25, 0.5] });
+    players.forEach(function (p) { near.observe(p.el); seenIO.observe(p.el); });
+  }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) players.forEach(function (p) { p.video.pause(); }); });
+
+  /* ── Hero: the two cards ── */
+  var hero = $('#hero'), canvas = $('#gl'), art = $('#art');
+  var scene = null, px = 0, py = 0, tx = 0, ty = 0, scroll = 0, visible = true, raf = 0, odd = false;
+  var live = 'high', introStart = 0, ratio = 1, frames = 0, slow = 0, last = 0, size = '';
+  function useStills(why) {
+    hero.classList.remove('live');
+    doc.classList.add('flat');
+    if (why !== 'reduced') doc.classList.add('drift');
+    doc.dataset.render = why === 'reduced' ? 'poster' : 'still';
+    if (scene) { try { scene.dispose(); } catch (e) {} scene = null; }
   }
   function pickTier() {
     var q = /[?&]render=(high|standard|low|none)/.exec(location.search);
     if (q) return q[1];
-    var saver = navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ''));
-    if (saver || (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2)) return 'low';
+    if (saver || /2g/.test((navigator.connection || {}).effectiveType || '') || (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2)) return 'low';
     var test = document.createElement('canvas'), gl = null;
     try { gl = test.getContext('webgl2', { failIfMajorPerformanceCaveat: true }); } catch (e) {}
     if (!gl) return 'none';
     var lose = gl.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext();
     return !fine || window.innerWidth < 900 ? 'standard' : 'high';
   }
-  function sizeScene(tier) {
+  function sizeScene() {
     if (!scene) return;
-    var w = canvas.clientWidth, h = canvas.clientHeight;
-    /* portrait: the coin sits in the open field between the navigation and the headline block */
-    var box = null;
-    if (portraitQ.matches) {
-      var lockup = $('.lockup').getBoundingClientRect().top + window.scrollY - journey.offsetTop;
-      box = { top: $('#nav').offsetHeight + 4, bottom: Math.max(lockup - 6, 170) };
-    }
-    var key = [w, h, ratio, box && box.bottom].join();
+    var h = hero.getBoundingClientRect(), a = art.getBoundingClientRect();
+    var box = { x: a.left - h.left, y: a.top - h.top, w: a.width, h: a.height };
+    var key = [h.width, h.height, ratio, box.x, box.y, box.w, box.h].map(Math.round).join();
     if (key === size) return;
     size = key;
-    scene.resize(w, h, ratio, box);
+    scene.resize(canvas.clientWidth, canvas.clientHeight, ratio, box);
+  }
+  function draw(now) {
+    var intro = introStart < 0 ? 10 : (now - introStart) / 1000;
+    scene.frame({ intro: intro, time: now / 1000, scroll: scroll, px: px, py: py });
+    return intro;
   }
   function loop(now) {
     raf = 0;
     if (!scene || !visible || document.hidden) return;
-    /* phones drop to 30 frames a second once the camera has settled, to save heat and battery */
-    var settled = live === 'standard' && Math.abs(target - chapter) < 0.002 && now - introStart > 3000;
-    if (settled && (odd = !odd)) { raf = requestAnimationFrame(loop); return; }
+    /* phones drop to 30 frames a second after the opening, to save heat and battery */
+    if (live === 'standard' && now - introStart > 2400 && Date.now() - scrolledAt > 300 && (odd = !odd)) { raf = requestAnimationFrame(loop); return; }
     var dt = last ? Math.min(now - last, 100) : 16; last = now;
     var k = 1 - Math.pow(0.0016, dt / 1000);
-    chapter += (target - chapter) * k; px += (tx - px) * k; py += (ty - py) * k;
-    var intro = introStart < 0 ? 10 : (now - introStart) / 1000;
-    scene.frame({ chapter: chapter, time: now / 1000, intro: intro, px: px, py: py });
-    /* adaptive quality: lower the resolution first, give up on real time only if that is not enough */
-    if (intro > 1.2 && !settled) {
+    px += (tx - px) * k; py += (ty - py) * k;
+    var intro = draw(now);
+    /* adaptive quality: lower the resolution first, then fall back to stills */
+    if (intro > 2.4 && live === 'high') {
       frames++; slow += dt;
       if (frames === 45) {
         var avg = slow / frames; frames = 0; slow = 0;
         if (avg > 24 && ratio > 1) { ratio = Math.max(1, ratio - 0.25); size = ''; sizeScene(); }
-        else if (avg > 55 && !/render=/.test(location.search)) { useFallback('slow'); return; }
+        else if (avg > 55 && !/render=/.test(location.search)) { useStills('slow'); return; }
       }
     }
     raf = requestAnimationFrame(loop);
   }
   function wake() { if (scene && visible && !raf && !document.hidden) { last = 0; raf = requestAnimationFrame(loop); } }
-
   function boot() {
-    measure();
-    target = chapter = chapterAt();
-    if (reduce) { useFallback('reduced'); return; }
+    if (reduce) { useStills('reduced'); return; }
     var tier = pickTier();
-    if (tier === 'none' || tier === 'low') { useFallback(tier); return; }
+    if (tier === 'none' || tier === 'low') { useStills(tier); return; }
     var started = performance.now();
-    var late = setTimeout(function () { if (!scene) fallbackChapter(chapterAt()); }, 1800);
     /* let the headline paint before the 3D code starts working */
     new Promise(function (go) { requestAnimationFrame(function () { setTimeout(go, 0); }); }).then(function () {
       return import('/assets/js/scene.js');
     }).then(function (m) {
       return m.createScene({ canvas: canvas, tier: tier });
     }).then(function (s) {
-      clearTimeout(late);
-      live = tier; scene = s; mode = 'live'; doc.dataset.render = tier;
+      live = tier; scene = s; doc.dataset.render = tier;
       ratio = Math.min(window.devicePixelRatio || 1, tier === 'high' ? 2 : 1.5);
       sizeScene();
-      /* play the reveal only if the scene arrived quickly and the visitor is still at the top */
-      introStart = performance.now() - started < 2200 && window.scrollY < 80 ? performance.now() : -1;
-      scene.frame({ chapter: chapter, time: performance.now() / 1000, intro: introStart < 0 ? 10 : 0 });
-      journey.classList.add('live');
-      canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); useFallback('lost'); });
+      /* play the opening only if the scene arrived quickly and the visitor is still at the top */
+      introStart = performance.now() - started < 1500 && window.scrollY < 80 ? performance.now() : -1;
+      draw(performance.now());
+      hero.classList.add('live');
+      canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); useStills('lost'); });
       wake();
-    }).catch(function () { clearTimeout(late); useFallback('error'); });
+    }).catch(function () { useStills('error'); });
   }
-
   if (fine) window.addEventListener('pointermove', function (e) {
     tx = e.clientX / window.innerWidth - 0.5; ty = e.clientY / window.innerHeight - 0.5;
   }, { passive: true });
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
     visible = es[0].isIntersecting; wake();
-  }).observe(journey);
+  }).observe(hero);
   document.addEventListener('visibilitychange', wake);
 
   /* ── Reveals ── */
   clearTimeout(window.__safe);
-  var reveals = $$('[data-r], .giant, .mega, .title, [data-zoom], .pass');
+  var reveals = $$('.giant, .pass');
   if ('IntersectionObserver' in window && !reduce) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
@@ -192,49 +217,93 @@
     reveals.forEach(function (el) { io.observe(el); });
   } else reveals.forEach(function (el) { el.classList.add('in'); });
 
-  /* ── Call study: the frame follows the step being read ── */
-  var steps = $$('.steps li'), panes = $$('.pane'), ticks = $$('.meter i'), count = $('#count'), bar = $('#bar');
-  var current = -1, counting = 0;
-  function runCount() {
-    cancelAnimationFrame(counting);
-    if (reduce) { count.textContent = '383X'; bar.style.transform = 'none'; return; }
-    var from = performance.now();
-    (function tickUp(now) {
-      var t = clamp(((now || from) - from) / 1400, 0, 1), e = 1 - Math.pow(1 - t, 3), v = Math.round(1 + 382 * e);
-      count.textContent = v + 'X'; bar.style.transform = 'scaleX(' + Math.max(1 / 383, v / 383) + ')';
-      if (t < 1) counting = requestAnimationFrame(tickUp);
-    })(from);
+  /* ── What you get: tabs ── */
+  var tabs = $$('[role=tab]');
+  function select(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      $('#' + t.getAttribute('aria-controls')).classList.toggle('on', on);
+    });
+    if (focus) tab.focus();
   }
-  function setStep(n) {
-    if (n === current) return;
-    current = n;
-    steps.forEach(function (s, i) { s.classList.toggle('on', i === n); });
-    panes.forEach(function (s, i) { s.classList.toggle('on', i === n); });
-    ticks.forEach(function (s, i) { s.classList.toggle('on', i <= n); });
-    if (n === 3) runCount();
-    if (n === steps.length - 1 && !doc.dataset.studyDone) { doc.dataset.studyDone = '1'; track('walkthrough_complete'); }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(t); });
+    t.addEventListener('keydown', function (e) {
+      var d = /Right|Down/.test(e.key) ? 1 : /Left|Up/.test(e.key) ? -1 : 0;
+      if (d) { e.preventDefault(); select(tabs[(i + d + tabs.length) % tabs.length], true); }
+    });
+  });
+
+  /* ── Call cards: a slow loop that gets out of the way the moment someone reaches for it ── */
+  var rail = $('#rail'), pauseBtn = $('#rail-pause'), cards = $$('.card', rail);
+  var paused = reduce, hover = false, held = 0, railOn = false, pos = 0, railLast = 0, railRaf = 0, gliding = 0;
+  function span() { return cards[cards.length / 2].offsetLeft - cards[0].offsetLeft; }
+  function showPause() { pauseBtn.textContent = paused ? 'Play' : 'Pause'; pauseBtn.setAttribute('aria-pressed', String(paused)); }
+  function wrap() {
+    var w = span();
+    if (w && rail.scrollLeft >= w) rail.scrollLeft -= w;
+    else if (w && rail.scrollLeft <= 0 && held > Date.now()) rail.scrollLeft += w;
   }
+  function drift(now) {
+    railRaf = 0;
+    if (!railOn) return;
+    var dt = railLast ? Math.min(now - railLast, 60) : 16; railLast = now;
+    var busyNow = paused || hover || held > Date.now() || gliding > Date.now() || rail.contains(document.activeElement) || $('dialog[open]') || document.hidden;
+    if (busyNow) pos = rail.scrollLeft;
+    else {
+      pos += dt * 0.032; /* about 32 pixels a second */
+      var w = span();
+      if (w && pos >= w) pos -= w;
+      rail.scrollLeft = pos;
+    }
+    railRaf = requestAnimationFrame(drift);
+  }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
+    railOn = es[0].isIntersecting;
+    if (railOn && !railRaf) { railLast = 0; pos = rail.scrollLeft; railRaf = requestAnimationFrame(drift); }
+  }).observe(rail);
+  function hold() { held = Date.now() + 4000; }
+  rail.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover = true; });
+  rail.addEventListener('pointerleave', function () { hover = false; });
+  ['pointerdown', 'touchstart', 'touchmove', 'wheel'].forEach(function (e) { rail.addEventListener(e, hold, { passive: true }); });
+  rail.addEventListener('scroll', function () { if (held > Date.now()) wrap(); }, { passive: true });
+  pauseBtn.addEventListener('click', function () { paused = !paused; held = 0; showPause(); });
+  showPause();
+  $$('[data-step]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var d = Number(b.dataset.step), step = cards[1].offsetLeft - cards[0].offsetLeft;
+      if (d < 0 && rail.scrollLeft < step) rail.scrollLeft += span();
+      gliding = Date.now() + 2500;
+      rail.scrollBy({ left: d * step, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  });
+  if (fine) (function () {
+    var x = 0, start = 0, down = false, moved = false;
+    rail.addEventListener('pointerdown', function (e) { if (e.button) return; down = true; moved = false; x = e.clientX; start = rail.scrollLeft; });
+    window.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      if (Math.abs(e.clientX - x) > 6) { moved = true; rail.classList.add('drag'); }
+      if (moved) { hold(); rail.scrollLeft = start - (e.clientX - x); }
+    });
+    window.addEventListener('pointerup', function () { down = false; rail.classList.remove('drag'); });
+    rail.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  })();
 
   /* ── Scroll state ── */
-  var nav = $('#nav'), sticky = $('#sticky'), heroBtns = $('.hero-btns'), scope = $('.scope');
+  var nav = $('#nav'), sticky = $('#sticky'), heroBtns = $('.hero-btns');
   var hideSticky = [$('#pricing'), $('#join'), $('footer')];
   var scrolledAt = 0;
   function update() {
     var vh = window.innerHeight;
-    target = chapterAt();
-    var jr = journey.getBoundingClientRect();
-    doc.classList.toggle('in-journey', jr.bottom > vh * 0.5 && window.innerWidth < 760);
-    doc.classList.toggle('through', target > 3.96);
-    if (mode !== 'live') fallbackChapter(target); else wake();
-    nav.classList.toggle('solid', window.scrollY > journey.offsetTop + journey.offsetHeight - 260);
-    var sb = scope.getBoundingClientRect(), line = window.innerWidth >= 980 ? vh * 0.55 : Math.min(sb.bottom + 80, vh * 0.82), n = 0;
-    steps.forEach(function (s, i) { if (s.getBoundingClientRect().top < line) n = i; });
-    setStep(n);
+    scroll = clamp(window.scrollY / hero.offsetHeight, 0, 1);
+    nav.classList.toggle('solid', window.scrollY > 24);
     var past = heroBtns.getBoundingClientRect().bottom < 0;
-    var covered = hideSticky.some(function (el) { var r = el.getBoundingClientRect(); return r.top < vh * 0.75 && r.bottom > 0; });
+    var covered = hideSticky.some(function (el) { var r = el.getBoundingClientRect(); return r.top < vh * 0.85 && r.bottom > vh * 0.2; });
     var show = past && !covered && window.innerWidth < 820;
     sticky.classList.toggle('show', show);
-    doc.classList.toggle('at-hero', !past && window.innerWidth < 760);
+    doc.classList.toggle('at-hero', !past && window.innerWidth < 900);
     doc.style.setProperty('--sticky-h', show ? (sticky.offsetHeight - 6) + 'px' : '0px');
   }
   var queued = false;
@@ -245,32 +314,7 @@
   var resizeTimer = 0;
   window.addEventListener('resize', function () {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(function () { measure(); sizeScene(); if (mode !== 'live') { stillShown = ''; } update(); }, 120);
-  });
-
-  /* ── Galleries: native swipe everywhere, drag and arrows with a mouse ── */
-  $$('[data-scroll]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var rail = $('#' + b.dataset.scroll);
-      rail.scrollBy({ left: Number(b.dataset.dir) * Math.min(rail.clientWidth * 0.7, 780), behavior: reduce ? 'auto' : 'smooth' });
-    });
-  });
-  if (fine) $$('.rail').forEach(function (rail) {
-    var x = 0, start = 0, down = false, moved = false;
-    rail.addEventListener('pointerdown', function (e) { if (e.button) return; down = true; moved = false; x = e.clientX; start = rail.scrollLeft; });
-    window.addEventListener('pointermove', function (e) {
-      if (!down) return;
-      if (Math.abs(e.clientX - x) > 6) { moved = true; rail.classList.add('drag'); }
-      if (moved) rail.scrollLeft = start - (e.clientX - x);
-    });
-    window.addEventListener('pointerup', function () { down = false; rail.classList.remove('drag'); });
-    rail.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
-  });
-  /* hover previews on desktop only */
-  if (fine && !reduce) $$('[data-preview]').forEach(function (v) {
-    var b = v.closest('button');
-    b.addEventListener('pointerenter', function () { if (!v.src) v.src = v.dataset.preview; var p = v.play(); if (p && p.catch) p.catch(function () {}); });
-    b.addEventListener('pointerleave', function () { v.pause(); });
+    resizeTimer = setTimeout(function () { sizeScene(); update(); }, 120);
   });
 
   /* ── Dialogs ── */
@@ -287,25 +331,13 @@
   var viewer = $('#viewer'), body = $('.viewer-body', viewer), cap = $('.viewer-cap', viewer);
   $$('[data-view]').forEach(function (b) {
     b.addEventListener('click', function () {
-      var src = b.dataset.view, el;
-      $$('video').forEach(function (v) { if (!v.closest('.backdrop')) v.pause(); });
-      if (/\.mp4$/.test(src)) {
-        el = document.createElement('video');
-        el.controls = true; el.playsInline = true; el.setAttribute('playsinline', ''); el.src = src;
-        el.dataset.shape = /member/.test(src) ? 'tall' : 'wide';
-        var t = document.createElement('track');
-        t.kind = 'captions'; t.srclang = 'en'; t.label = 'English'; t.default = true; t.src = b.dataset.captions;
-        el.appendChild(t);
-        watch(el, b.dataset.id);
-      } else {
-        el = document.createElement('img');
-        el.src = src; el.alt = b.dataset.cap;
-        track('proof_expand', { card: src.split('/').pop().replace('.jpg', '') });
-      }
+      var el = document.createElement('img');
+      el.src = b.dataset.view; el.alt = b.dataset.cap;
+      track('proof_expand', { card: b.dataset.view.split('/').pop().replace('.jpg', '') });
       body.textContent = ''; body.appendChild(el);
       cap.textContent = b.dataset.cap;
+      players.forEach(function (p) { p.video.pause(); });
       open(viewer);
-      if (el.play) { var p = el.play(); if (p && p.catch) p.catch(function () {}); }
     });
   });
   viewer.addEventListener('close', function () { body.textContent = ''; });
@@ -313,10 +345,6 @@
   burger.addEventListener('click', function () { open(menu); burger.setAttribute('aria-expanded', 'true'); });
   menu.addEventListener('close', function () { burger.setAttribute('aria-expanded', 'false'); });
   $$('a', menu).forEach(function (a) { a.addEventListener('click', function () { menu.close(); }); });
-  $$('video[data-video]').forEach(function (v) {
-    v.addEventListener('play', function () { $$('video[data-video]').forEach(function (o) { if (o !== v) o.pause(); }); });
-  });
-
   /* ── Pointer details on desktop ── */
   if (fine && !reduce) {
     $$('[data-magnet]').forEach(function (b) {
@@ -338,39 +366,46 @@
     });
   }
 
-  /* ── Calls offer dialog ──
-     After 15 seconds or once the visitor is well into the page. Never over a video, another dialog,
-     the signature transition, the pricing section or after a checkout click. Dismissal lasts 7 days. */
-  var promo = $('#promo'), born = Date.now(), engaged = false, promoShown = false;
+  /* ── Calls Only dialog ──
+     Only after real engagement (most of the page read, or 45 seconds with some reading), or when a desktop
+     visitor heads for the tab bar. Never over sound, another dialog, pricing or after a checkout click.
+     Dismissal lasts 7 days. */
+  var promo = $('#promo'), born = Date.now(), promoShown = false, deepest = 0;
   function dismissed() { return Number(store.get('localStorage', 'u3-promo-until') || 0) > Date.now(); }
+  function onScreen(el) { var r = el.getBoundingClientRect(); return r.top < window.innerHeight * 0.8 && r.bottom > window.innerHeight * 0.2; }
   function busy() {
-    if (document.hidden || $('dialog[open]') || $('#help-modal.open')) return true;
+    if (document.hidden || document.fullscreenElement || $('dialog[open]') || $('#help-modal.open')) return true;
     if (store.get('sessionStorage', 'u3-checkout')) return true;
-    if ($$('video').some(function (v) { return !v.paused && !v.muted; })) return true;
-    var y = window.scrollY, end = journey.offsetTop + journey.offsetHeight - window.innerHeight;
-    if (y > 80 && y < end) return true;
-    var r = $('#pricing').getBoundingClientRect();
-    if (r.top < window.innerHeight && r.bottom > 0) return true;
+    if (players.some(function (p) { return !p.video.paused && (!p.video.muted || p.inView); })) return true;
+    if (onScreen($('#pricing'))) return true;
     var a = document.activeElement;
     return !!a && /INPUT|TEXTAREA|SELECT/.test(a.tagName);
   }
-  function maybePromo() {
-    if (promoShown || dismissed()) return;
-    var age = Date.now() - born;
-    if (window.scrollY > (document.body.scrollHeight - window.innerHeight) * 0.45) engaged = true;
-    if (age < 4000 || (age < 15000 && !engaged) || Date.now() - scrolledAt < 1200 || busy()) return;
+  function showPromo(how) {
+    if (promoShown || dismissed() || busy()) return;
     promoShown = true;
-    var img = $('img', promo); if (!img.src) img.src = img.dataset.src;
+    var img = $('img', promo); if (!img.getAttribute('src')) img.src = img.dataset.src;
     open(promo);
-    track('popup_view');
+    track('popup_view', { trigger: how });
+  }
+  function maybePromo() {
+    deepest = Math.max(deepest, window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight));
+    var age = Date.now() - born;
+    if (Date.now() - scrolledAt < 1500) return;
+    if ((age > 15000 && deepest > 0.6) || (age > 45000 && deepest > 0.25)) showPromo('engaged');
   }
   promo.addEventListener('close', function () {
     store.set('localStorage', 'u3-promo-until', String(Date.now() + 7 * 864e5));
     track('popup_dismiss');
   });
-  if (!/[?&]nopromo/.test(location.search)) setInterval(maybePromo, 1000);
+  if (!/[?&]nopromo/.test(location.search)) {
+    setInterval(maybePromo, 1000);
+    if (fine) document.addEventListener('mouseout', function (e) {
+      if (!e.relatedTarget && e.clientY <= 0 && Date.now() - born > 8000) showPromo('exit');
+    });
+  }
 
   update();
   boot();
-  window.addEventListener('load', function () { measure(); sizeScene(); update(); });
+  window.addEventListener('load', function () { sizeScene(); update(); });
 })();

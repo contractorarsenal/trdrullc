@@ -98,13 +98,25 @@ function callsDestination(env) {
 }
 
 const CALLS_UNAVAILABLE_PAGE = `<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex"><title>Calls Only is not open yet | Trader U</title></head>
-<body style="margin:0;background:#08080A;color:#F7F5F0;font:17px/1.6 system-ui,sans-serif;padding:64px 24px">
-<h1>Calls Only checkout is not open yet.</h1>
-<p>Nothing has been charged.</p>
-<p><a href="/#pricing" style="color:#FF5A36">Back to membership options</a></p>
-</body></html>`;
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#070708"><title>Calls Only checkout isn't open yet | Trader U</title>
+<style>
+@font-face{font-family:Anton;src:url(/assets/fonts/anton-400.woff2) format('woff2');font-display:swap}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;background:radial-gradient(60% 45% at 50% 30%,#23130f,#070708 70%);color:#F5F3EE;font:17px/1.6 system-ui,sans-serif;text-align:center}
+main{padding:32px 22px;max-width:420px}
+img{width:150px;height:auto;filter:drop-shadow(0 24px 28px #000)}
+h1{font:400 40px/1.02 Anton,'Arial Narrow',sans-serif;text-transform:uppercase;margin:16px 0 12px}
+p{color:#A9A69F;margin:0 0 20px}
+a{display:block;padding:16px;margin-top:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:14px;text-decoration:none;color:#F5F3EE;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+a.go{background:#FF5A36;color:#070708;box-shadow:none}
+</style></head>
+<body><main>
+<img src="/assets/fx/pass-calls.webp" alt="" width="720" height="960">
+<h1>Calls Only checkout isn't open yet</h1>
+<p>Nothing was charged. The $99.99 every 14 days option can't be bought online right now.</p>
+<a class="go" href="/#pricing">Back to membership options</a>
+<a href="/">Back to the home page</a>
+</main></body></html>`;
 
 function handleCallsGet(request, env) {
   if (isPrefetchRequest(request)) {
