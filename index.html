@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Trader U | Memecoin Trading Community &mdash; $299 One Time</title>
-<meta name="description" content="Trader U is a memecoin trading community and education. Learn to spot narratives, track wallets, read the market and manage risk. $299 one time, no monthly fees.">
+<meta name="description" content="Trader U is a memecoin trading community and education. Learn to spot narratives, track wallets, read the market and manage risk. Full Access is $299, one time.">
 <meta name="theme-color" content="#08080A">
 <link rel="canonical" href="https://traderuinsider.com/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -12,10 +12,10 @@
 <meta property="og:site_name" content="Trader U">
 <meta property="og:url" content="https://traderuinsider.com/">
 <meta property="og:title" content="Everyone sees the pump. Few understand the coin.">
-<meta property="og:description" content="Trader U is a memecoin trading community and education. Learn to spot narratives, track wallets, read the market and manage risk. $299 one time, no monthly fees.">
+<meta property="og:description" content="Trader U is a memecoin trading community and education. Learn to spot narratives, track wallets, read the market and manage risk. Full Access is $299, one time.">
 <meta property="og:image" content="https://traderuinsider.com/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Trader U Membership", "description": "Trader U is a memecoin trading community and education. Learn to spot narratives, track wallets, read the market and manage risk. $299 one time, no monthly fees.", "brand": {"@type": "Brand", "name": "Trader U"}, "image": "https://traderuinsider.com/assets/img/og.jpg", "offers": {"@type": "Offer", "price": "299.00", "priceCurrency": "USD", "url": "https://traderuinsider.com/", "availability": "https://schema.org/InStock"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Trader U Full Access", "description": "Trader U is a memecoin trading community and education. Learn to spot narratives, track wallets, read the market and manage risk. Full Access is $299, one time.", "brand": {"@type": "Brand", "name": "Trader U"}, "image": "https://traderuinsider.com/assets/img/og.jpg", "offers": {"@type": "Offer", "price": "299.00", "priceCurrency": "USD", "url": "https://traderuinsider.com/", "availability": "https://schema.org/InStock"}}</script>
 <script>document.documentElement.classList.add('js');window.__rv=setTimeout(function(){document.documentElement.classList.add('failsafe')},4000);</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,10 +31,17 @@
   --font:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;
   --mono:'Geist Mono',ui-monospace,Menlo,monospace;
   --font-heading:var(--font); --font-body:var(--font); --font-mono:var(--mono);
-  --pad:clamp(20px,4.5vw,64px);
+  /* spacing system */
+  --max:1312px; --pad:22px;
+  --sec:clamp(56px,16vw,72px);
+  --gap-text:18px; --gap-cta:26px; --gap-block:36px; --card-pad:24px; --btn-h:58px;
   --sticky-h:0px;
 }
+@media(min-width:700px){:root{--pad:40px;--sec:clamp(72px,10vw,96px);--gap-text:20px;--gap-cta:30px;--gap-block:48px;--card-pad:32px}}
+@media(min-width:1100px){:root{--pad:64px;--sec:clamp(96px,8vw,128px);--gap-text:24px;--gap-cta:32px;--gap-block:56px;--card-pad:40px}}
 *,*::before,*::after{box-sizing:border-box}
+p{text-wrap:pretty}
+h3{text-wrap:balance}
 html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%;background:var(--bg);color-scheme:dark}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
 /* faint film grain so large black areas are not flat */
@@ -49,17 +56,17 @@ button{background:transparent;border:0;padding:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .skip-link{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--accent);color:var(--black);padding:10px 16px;font-weight:600}
 .skip-link:focus{left:8px}
-.wrap{max-width:1360px;margin:0 auto;padding-inline:var(--pad)}
-.sec{padding-block:clamp(64px,8vw,128px);position:relative}
+.wrap{max-width:calc(var(--max) + 2 * var(--pad));margin:0 auto;padding-inline:var(--pad)}
+.sec{padding-block:var(--sec);position:relative}
 .d{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.005em;line-height:.93;text-wrap:balance}
 .d em{font-style:normal;color:var(--accent)}
 .h2{font-size:clamp(46px,8vw,118px)}
 .kicker{font:500 12px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
-.sub{font-size:clamp(17px,1.5vw,20px);color:var(--ink-2);max-width:44ch;margin-top:18px}
+.sub{font-size:clamp(17px,1.5vw,20px);color:var(--ink-2);max-width:44ch;margin-top:var(--gap-text)}
 .fine{font:400 12px/1.6 var(--mono);color:var(--ink3)}
 
 /* buttons: hard-edged with a cut corner */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:0 30px;font:600 15px/1 var(--font);letter-spacing:.09em;text-transform:uppercase;text-decoration:none;white-space:nowrap;cursor:pointer;border:0;
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:var(--btn-h);padding:0 30px;font:600 15px/1 var(--font);letter-spacing:.09em;text-transform:uppercase;text-decoration:none;white-space:nowrap;cursor:pointer;border:0;
   clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%);
   transition:background-color .18s,color .18s,transform .18s}
 .btn-go{background:var(--accent);color:var(--black)}
@@ -76,7 +83,7 @@ button{background:transparent;border:0;padding:0;cursor:pointer}
 /* nav */
 #site-nav{position:fixed;inset:0 0 auto;z-index:50;padding-top:env(safe-area-inset-top);background:linear-gradient(rgba(8,8,10,.92),rgba(8,8,10,.6));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid transparent}
 #site-nav.nav-solid{border-bottom-color:var(--line);background:rgba(8,8,10,.94)}
-.nav-in{height:66px;display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1360px;margin:0 auto;padding-inline:var(--pad)}
+.nav-in{height:66px;display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:calc(var(--max) + 2 * var(--pad));margin:0 auto;padding-inline:var(--pad)}
 .brand{font:400 25px/1 var(--display);text-transform:uppercase;text-decoration:none;letter-spacing:.03em}
 .brand b{color:var(--accent);font-weight:400}
 .nav-links{display:none;gap:34px;font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
@@ -109,11 +116,14 @@ button{background:transparent;border:0;padding:0;cursor:pointer}
 .hero h1 .l2{color:var(--accent);margin-top:.08em}
 @media(min-width:760px){.hero h1{font-size:clamp(62px,8.4vw,122px);white-space:nowrap}.hero h1 br{display:none}}
 .hero-row{display:grid;gap:40px}
-.hero .sub{color:#D6D3CB;margin-top:22px;max-width:46ch}
-.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero .sub{color:#D6D3CB;margin-top:var(--gap-text);max-width:46ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:var(--gap-cta)}
 .hero-cta .btn{flex:1 1 100%}
 @media(min-width:560px){.hero-cta .btn{flex:0 0 auto}}
-.micro{margin-top:16px;font:500 12px/1.7 var(--mono);letter-spacing:.06em;color:var(--ink-2);text-transform:uppercase}
+.micro{margin-top:16px;font:400 14px/1.6 var(--font);color:var(--ink-2)}
+.alt{margin-top:8px;font-size:15px}
+.alt a{display:inline-block;padding:10px 0;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:5px}
+.alt a:hover{color:var(--accent)}
 .hero-side{display:none}
 @media(min-width:1080px){
   .hero-row{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px}
@@ -140,7 +150,7 @@ button{background:transparent;border:0;padding:0;cursor:pointer}
 .rail-btns button{width:52px;height:52px;border:1px solid var(--line-strong);font-size:20px}
 .rail-btns button:hover{border-color:var(--accent);color:var(--accent)}
 @media(min-width:900px){.rail-btns{display:flex}}
-.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:40px;padding:0 var(--pad) 18px;scroll-padding-inline:var(--pad);scrollbar-width:none;overscroll-behavior-x:contain}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:var(--gap-block);padding:0 max(var(--pad),calc((100% - var(--max)) / 2)) 18px;scroll-padding-inline:max(var(--pad),calc((100% - var(--max)) / 2));scrollbar-width:none;overscroll-behavior-x:contain}
 .rail::-webkit-scrollbar{display:none}
 .shot{flex:0 0 min(86vw,540px);scroll-snap-align:start}
 .shot button{display:block;width:100%;position:relative;background:#000;border:1px solid var(--line);cursor:zoom-in}
@@ -152,12 +162,13 @@ button{background:transparent;border:0;padding:0;cursor:pointer}
 .risk{border-left:3px solid var(--accent);padding:4px 0 4px 16px;max-width:70ch;font-size:14px;line-height:1.55;color:var(--ink-2);margin-top:24px}
 
 /* video */
-.watch{background:var(--bg2);border-block:1px solid var(--line)}
+.band,.watch{background:var(--bg2);border-block:1px solid var(--line)}
 .watch .wrap{display:grid;gap:36px}
-@media(min-width:1040px){.watch .wrap{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);align-items:center;gap:56px}}
+@media(min-width:1040px){.watch .wrap{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);grid-template-areas:"copy screen" "cta screen";grid-template-rows:1fr 1fr;gap:var(--gap-cta) 56px}.watch .wrap>div:first-child{grid-area:copy;align-self:end}.watch .screen{grid-area:screen;align-self:center}.watch .watch-cta{grid-area:cta;align-self:start}}
 .screen{position:relative;aspect-ratio:16/9;background:#000;border:1px solid var(--line-strong)}
 .screen video{width:100%;height:100%;object-fit:cover}
-.watch .btn{margin-top:28px;width:100%}
+.watch .btn{width:100%}
+@media(min-width:1040px){.watch .h2{font-size:clamp(52px,5.2vw,76px)}}
 @media(min-width:560px){.watch .btn{width:auto}}
 
 /* day inside: sticky stage with a step list */
@@ -177,7 +188,7 @@ button{background:transparent;border:0;padding:0;cursor:pointer}
 .stage-meter i.on{background:var(--accent)}
 .steps-list li{border-top:1px solid var(--line);padding:30px 0 34px;opacity:.38;transition:opacity .3s}
 .steps-list li.on{opacity:1}
-@media(min-width:980px){.steps-list li{min-height:38vh;padding:44px 0}}
+@media(min-width:980px){.steps-list li{min-height:26vh;padding:40px 0}}
 .steps-list .t{font:500 12px/1 var(--mono);letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
 .steps-list h3{font:400 clamp(32px,4vw,52px)/1 var(--display);text-transform:uppercase;margin:14px 0 10px}
 .steps-list p{color:var(--ink-2);max-width:46ch}
@@ -187,7 +198,7 @@ button{background:transparent;border:0;padding:0;cursor:pointer}
 .plays .kicker{color:#B7321A}
 .plays .d em{color:#E64623}
 .plays .sub{color:#46443F}
-.case{display:grid;gap:28px;margin-top:56px;border-top:3px solid var(--black);padding-top:28px}
+.case{display:grid;gap:28px;margin-top:var(--gap-block);border-top:3px solid var(--black);padding-top:28px}
 @media(min-width:980px){.case{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px}}
 .case button{display:block;background:#000;cursor:zoom-in;width:100%}
 .case img{width:100%;height:auto}
@@ -209,7 +220,7 @@ button{background:transparent;border:0;padding:0;cursor:pointer}
 .ledger button:hover .n{color:#B7321A}
 
 /* curriculum */
-.learn ol{margin-top:56px;border-top:1px solid var(--line-strong)}
+.learn ol{margin-top:var(--gap-block);border-top:1px solid var(--line-strong)}
 .learn li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:6px 18px;padding:28px 0;border-bottom:1px solid var(--line-strong);position:relative;isolation:isolate}
 @media(min-width:900px){.learn li{grid-template-columns:120px minmax(0,1fr) minmax(0,.85fr);gap:32px;align-items:baseline;padding:34px 0}}
 .learn li::before{content:"";position:absolute;inset:0 calc(-1 * var(--pad));background:var(--accent);transform:scaleY(0);transform-origin:bottom;transition:transform .28s cubic-bezier(.2,.7,.2,1);z-index:-1}
@@ -224,7 +235,7 @@ button{background:transparent;border:0;padding:0;cursor:pointer}
 
 /* discord */
 .inside{background:var(--bg2);border-block:1px solid var(--line)}
-.inside-grid{display:grid;gap:56px;margin-top:48px}
+.inside-grid{display:grid;gap:56px;margin-top:var(--gap-block)}
 @media(min-width:980px){.inside-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:80px;align-items:start}}
 .channels li{border-top:1px solid var(--line);padding:22px 0}
 .channels li:last-child{border-bottom:1px solid var(--line)}
@@ -236,30 +247,50 @@ button{background:transparent;border:0;padding:0;cursor:pointer}
 .founder figcaption{margin-top:12px;font:500 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
 
 /* member videos */
-.voices-grid{display:grid;grid-auto-flow:column;grid-auto-columns:min(78vw,360px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:44px;padding:0 var(--pad) 12px;scroll-padding-inline:var(--pad);scrollbar-width:none}
+.voices-wrap{display:grid;gap:var(--gap-block)}
+.voices-grid{display:grid;grid-auto-flow:column;grid-auto-columns:min(76vw,340px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * var(--pad));padding:0 var(--pad) 8px;scroll-padding-inline:var(--pad);scrollbar-width:none;min-width:0}
 .voices-grid::-webkit-scrollbar{display:none}
-@media(min-width:900px){.voices-grid{justify-content:center;grid-auto-columns:380px;gap:48px;overflow:visible;padding-bottom:64px}.voice:nth-child(2){transform:translateY(64px)}}
+@media(min-width:700px){.voices-grid{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,340px));justify-content:start;gap:24px;overflow:visible;margin:0;padding:0}}
+@media(min-width:980px){.voices-wrap{grid-template-columns:minmax(0,1fr) auto;align-items:center}.voices-grid{grid-template-columns:repeat(2,clamp(220px,21vw,300px))}.voices-wrap .h2{font-size:clamp(46px,5.4vw,84px)}}
 .voice{scroll-snap-align:center}
 .voice video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000;border:1px solid var(--line-strong)}
 .voice figcaption{margin-top:12px;font:500 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
 
-/* offer */
+/* offer: two plans, Full Access dominant and first in source order */
 .offer{background:var(--bg);border-top:1px solid var(--line)}
-.offer-grid{display:grid;gap:48px}
-@media(min-width:980px){.offer-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:72px}}
-.price{font:400 clamp(150px,46vw,330px)/.86 var(--display);color:var(--accent);margin-top:26px;letter-spacing:-.01em}
-@media(min-width:980px){.price{font-size:clamp(220px,24vw,340px)}}
-.price-sub{font:400 clamp(28px,3.4vw,46px)/1 var(--display);text-transform:uppercase;margin-top:14px}
-.price-note{color:var(--ink-2);margin-top:14px;max-width:40ch}
-.offer .btn{width:100%;margin-top:28px;min-height:68px;font-size:17px}
-.offer .btn .p{font-size:26px}
-.get li{display:flex;gap:18px;align-items:baseline;border-top:1px solid var(--line);padding:17px 0;font-size:clamp(18px,1.8vw,22px);font-weight:500}
-.get li::before{content:"+";font:400 26px/1 var(--display);color:var(--accent)}
-.get li:last-child{border-bottom:1px solid var(--line)}
-.get-note{margin-top:18px;font-size:14px;color:var(--ink3)}
+.plans{display:grid;gap:16px;margin-top:var(--gap-block)}
+.plan{display:flex;flex-direction:column;padding:var(--card-pad);border:1px solid var(--line-strong);background:var(--bg2);scroll-margin-top:12px}
+.plan-full{border:2px solid var(--accent);background:radial-gradient(120% 60% at 0 0,rgba(255,90,54,.2),transparent 70%),var(--bg3);box-shadow:0 40px 90px -50px rgba(255,90,54,.55)}
+.plan-label{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:28px;font:500 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
+.plan-full .plan-label{color:var(--accent)}
+.plan-label b{background:var(--accent);color:var(--black);font-weight:500;padding:8px 10px}
+.price{font:400 clamp(84px,22vw,116px)/1 var(--display);margin-top:var(--gap-text)}
+.plan-full .price{font-size:clamp(128px,37vw,208px);color:var(--accent)}
+.term{font:500 13px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;margin-top:12px}
+.plan-intro{margin-top:var(--gap-cta);padding-top:var(--gap-cta);border-top:1px solid var(--line)}
+.plan-intro h3{font:400 clamp(32px,3.6vw,48px)/1.02 var(--display);text-transform:uppercase}
+.plan-intro p{color:var(--ink-2);margin-top:var(--gap-text);max-width:44ch}
+.plan-list{margin-top:var(--gap-cta);flex:1}
+.plan-list li{display:flex;gap:14px;padding:7px 0;line-height:1.45}
+.plan-list li::before{content:"+";color:var(--accent);font:400 20px/1.15 var(--display);width:10px;flex:0 0 10px}
+.plan-list .no li{color:var(--ink3)}
+.plan-list .no li::before{content:"\2013";color:var(--ink3)}
+.plan-not{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin:var(--gap-text) 0 8px;padding-top:var(--gap-text);border-top:1px solid var(--line)}
+.plan .btn{width:100%;margin-top:var(--gap-cta);padding-inline:12px}
+.plan-full .btn{font-size:16px}
+.plan-fine{font-size:14px;line-height:1.55;color:var(--ink-2);margin-top:16px;text-wrap:pretty}
+.get-note{margin-top:var(--gap-text);font-size:14px;color:var(--ink3);max-width:80ch}
+@media(min-width:900px){
+  .plans{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:repeat(5,auto);gap:0 24px}
+  .plan{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0}
+  .plan-price{display:flex;flex-direction:column}
+  .plan-price .price{margin-top:auto;padding-top:var(--gap-text)}
+  .plan-full .price{font-size:clamp(170px,17vw,240px)}
+  .price{font-size:clamp(110px,10vw,140px)}
+}
 
 /* fit */
-.fit{display:grid;gap:44px;margin-top:48px}
+.fit{display:grid;gap:44px;margin-top:var(--gap-block)}
 @media(min-width:860px){.fit{grid-template-columns:1.2fr .8fr;gap:80px}}
 .fit h3{font:500 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);margin-bottom:18px}
 .fit .yes h3{color:var(--accent)}
@@ -280,8 +311,8 @@ button{background:transparent;border:0;padding:0;cursor:pointer}
 /* final */
 .final{background:var(--accent);color:var(--black);overflow:hidden}
 .final .d{font-size:clamp(52px,11vw,176px)}
-.final p{font-size:19px;font-weight:500;margin-top:22px;max-width:40ch}
-.final .btn{margin-top:30px;width:100%;min-height:68px;font-size:17px}
+.final p{font-size:19px;font-weight:500;margin-top:var(--gap-text);max-width:40ch}
+.final .btn{margin-top:var(--gap-cta);width:100%;min-height:68px;font-size:17px}
 @media(min-width:560px){.final .btn{width:auto;padding-inline:44px}}
 .final .micro{color:rgba(8,8,10,.8)}
 .final :focus-visible{outline-color:var(--black)}
@@ -340,20 +371,21 @@ dialog.lb::backdrop{background:rgba(0,0,0,.92)}
 .js [data-r]{opacity:0;transform:translateY(22px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
 .js [data-r].in,.js.failsafe [data-r]{opacity:1;transform:none}
 @keyframes rise{from{opacity:0;transform:translateY(26px)}}
-.hero h1 span,.hero .sub,.hero-cta,.micro{animation:rise .6s cubic-bezier(.2,.7,.2,1) backwards}
-.hero h1 .l2{animation-delay:.1s}.hero .sub{animation-delay:.18s}.hero-cta{animation-delay:.24s}.hero .micro{animation-delay:.3s}
+.hero h1 span,.hero .sub,.hero-cta,.micro,.alt{animation:rise .6s cubic-bezier(.2,.7,.2,1) backwards}
+.hero h1 .l2{animation-delay:.1s}.hero .sub{animation-delay:.18s}.hero-cta{animation-delay:.24s}.hero .micro,.hero .alt{animation-delay:.3s}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js [data-r]{opacity:1;transform:none}
 }
-.final .micro{font-size:12px;margin-top:16px;font-weight:500}
-/* desktop wrap control */
-.offer .h2{font-size:clamp(46px,5.6vw,88px)}
-@media(min-width:980px){.price{font-size:clamp(200px,19.5vw,290px)}}
+.final .micro{font-size:14px;margin-top:16px;font-weight:500}
 .final .d{font-size:clamp(50px,8.4vw,128px)}
-.price-sub{margin-top:clamp(28px,3vw,46px)}
 .micro{text-wrap:balance}
+.tbc{display:inline-block;background:var(--accent);color:var(--black);padding:1px 8px;font-weight:600}
+.final .micro{color:rgba(8,8,10,.85)}
+.plays .h2{font-size:clamp(46px,7vw,100px)}
+@media(max-width:979px){.founder{max-width:460px}}
+@media(min-width:980px){br.nw{display:none}.learn .h2{font-size:clamp(70px,7vw,100px)}}
 </style>
 </head>
 <body>
@@ -361,7 +393,7 @@ dialog.lb::backdrop{background:rgba(0,0,0,.92)}
 <nav id="site-nav" aria-label="Main">
   <div class="nav-in">
     <a href="#hero" class="brand">Trader <b>U</b></a>
-    <div class="nav-links"><a href="#proof">Proof</a><a href="#day">Inside</a><a href="#plays">The plays</a><a href="#pricing">What you get</a><a href="#faq">FAQ</a></div>
+    <div class="nav-links"><a href="#proof">Proof</a><a href="#day">Inside</a><a href="#plays">The plays</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
     <div class="nav-right">
       <a href="/checkout" class="btn btn-go" data-cta="nav">Join &mdash; $299</a>
       <button id="hamburger-btn" class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
@@ -372,7 +404,7 @@ dialog.lb::backdrop{background:rgba(0,0,0,.92)}
   <div id="mobile-menu-backdrop"></div>
   <div id="mobile-menu-panel">
     <div class="mm-head"><span class="brand">Trader <b>U</b></span><button id="mobile-menu-close" type="button" class="mm-close" aria-label="Close menu">&#10005;</button></div>
-    <div class="mm-links"><a href="#proof" class="mobile-link">Proof</a><a href="#day" class="mobile-link">Inside</a><a href="#plays" class="mobile-link">The plays</a><a href="#pricing" class="mobile-link">What you get</a><a href="#faq" class="mobile-link">FAQ</a>
+    <div class="mm-links"><a href="#proof" class="mobile-link">Proof</a><a href="#day" class="mobile-link">Inside</a><a href="#plays" class="mobile-link">The plays</a><a href="#pricing" class="mobile-link">Pricing</a><a href="#faq" class="mobile-link">FAQ</a>
       <a href="/checkout" class="btn btn-go mobile-link-cta" data-cta="menu">Join Trader U &mdash; $299</a>
     </div>
   </div>
@@ -386,9 +418,10 @@ dialog.lb::backdrop{background:rgba(0,0,0,.92)}
       <h1 class="d"><span class="l1">Everyone sees<br> the pump.</span> <span class="l2">Few understand<br> the coin.</span></h1>
     <div class="hero-row">
     <div>
-      <p class="sub">Learn how to spot emerging narratives, find opportunities early, manage risk and understand what actually makes a memecoin move.</p>
-      <div class="hero-cta"><a href="/checkout" class="btn btn-go" data-cta="hero">Join Trader U <span aria-hidden="true">&mdash;</span> <span class="p">$299</span></a><a href="#day" class="btn btn-line" data-track="see_inside">See what&rsquo;s inside</a></div>
+      <p class="sub">Learn how to spot emerging narratives, identify opportunities, manage risk and understand what actually makes a memecoin move.</p>
+      <div class="hero-cta"><a href="/checkout" class="btn btn-go" data-cta="hero">Join Trader U <span aria-hidden="true">&mdash;</span> <span class="p">$299</span></a></div>
       <p class="micro">One-time payment. Instant access. No monthly fees.</p>
+      <p class="alt"><a href="#access-calls" data-track="calls_link">Or start today for $99 every two weeks.</a></p>
     </div>
     <div class="hero-side">
       <figure><img src="/assets/img/call-cate.jpg" width="1200" height="675" decoding="async" alt="Phanes call card: $CATE called at 50.5K market cap, 1609X after 8d 1h"><figcaption class="fine">Historical token move, not member profit</figcaption></figure>
@@ -415,7 +448,6 @@ dialog.lb::backdrop{background:rgba(0,0,0,.92)}
       <p class="kicker">Intro &mdash; 23 seconds</p>
       <h2 class="d h2">Press play.<br><em>Lock in.</em></h2>
       <p class="sub">Lessons, student chat, help when you are stuck, and a community talking about the market.</p>
-      <a href="/checkout" class="btn btn-go" data-cta="video">Join Trader U <span aria-hidden="true">&mdash;</span> <span class="p">$299</span></a>
     </div>
     <div class="screen" data-r>
       <video controls playsinline preload="none" poster="/assets/traderu-homepage-cut-poster.jpg" data-video="intro" aria-label="Trader U introduction video">
@@ -423,6 +455,7 @@ dialog.lb::backdrop{background:rgba(0,0,0,.92)}
         <track kind="captions" src="/assets/traderu-homepage-cut.en.vtt" srclang="en" label="English" default>
       </video>
     </div>
+    <div class="watch-cta"><a href="/checkout" class="btn btn-go" data-cta="video">Join Trader U <span aria-hidden="true">&mdash;</span> <span class="p">$299</span></a></div>
   </div>
 </section>
 
@@ -463,7 +496,7 @@ dialog.lb::backdrop{background:rgba(0,0,0,.92)}
 <section id="learn" class="sec learn">
   <div class="wrap">
     <p class="kicker">What you learn</p>
-    <h2 class="d h2" data-r>Stop trading off<br><em>somebody else&rsquo;s screenshot.</em></h2>
+    <h2 class="d h2" data-r>Stop trading off<br><em>somebody<br class="nw"> else&rsquo;s screenshot.</em></h2>
     <p class="sub">Never traded? You start at wallet setup and work up from there.</p>
     <ol><li data-r><span class="n">01</span><h3>Find the narrative</h3><p>Spot what the internet is about to care about, and where to look for it first.</p></li><li data-r><span class="n">02</span><h3>Track smart money</h3><p>Wallet tracking: who is buying, how early, and what that does not tell you.</p></li><li data-r><span class="n">03</span><h3>Read the market</h3><p>Market cap, liquidity, volume, price moves. You have seen the charts. Now read them.</p></li><li data-r><span class="n">04</span><h3>Buy with a plan</h3><p>Entries, timing and FOMO. Know what you are buying and why.</p></li><li data-r><span class="n">05</span><h3>Know your exit</h3><p>Taking profits, cutting losses, sizing. Decide how you get out before you get in.</p></li><li data-r><span class="n">06</span><h3>Sharpen the edge</h3><p>Wallets, terminals, Dexscreener, a trading journal. Review every trade.</p></li></ol>
   </div>
@@ -481,7 +514,7 @@ dialog.lb::backdrop{background:rgba(0,0,0,.92)}
           <li data-r><h3>student-help</h3><p>Stuck on a lesson or a setup? Ask.</p></li>
           <li data-r><h3>market-discussion</h3><p>What is moving, what people are seeing and why it matters.</p></li>
         </ul>
-        <p class="sub">Not a signals group. Nobody trades for you.</p>
+        <p class="sub">Nobody trades for you. Every decision is yours.</p>
       </div>
       <figure class="founder" data-r>
         <img src="/assets/img/founder.jpg" width="900" height="1200" loading="lazy" decoding="async" alt="Chepeex, founder of Trader U">
@@ -493,7 +526,8 @@ dialog.lb::backdrop{background:rgba(0,0,0,.92)}
 </section>
 
 <section id="voices" class="sec">
-  <div class="wrap"><p class="kicker">Members, in their own words</p><h2 class="d h2" data-r>The community<br><em>speaks for itself.</em></h2></div>
+  <div class="wrap voices-wrap">
+    <div><p class="kicker">Members, in their own words</p><h2 class="d h2" data-r>The community<br><em>speaks for itself.</em></h2><p class="risk">These are individual experiences, not typical results. Trading memecoins is high risk and you can lose what you put in.</p></div>
   <div class="voices-grid" aria-label="Member videos">
     <figure class="voice">
       <video controls playsinline preload="none" poster="/assets/img/member-1.jpg" data-video="member_1" aria-label="Video from Indira, a Trader U member">
@@ -508,34 +542,58 @@ dialog.lb::backdrop{background:rgba(0,0,0,.92)}
       <figcaption>Trader U member</figcaption>
     </figure>
   </div>
-  <div class="wrap"><p class="risk">These are individual experiences, not typical results. Trading memecoins is high risk and you can lose what you put in.</p></div>
-</section>
-
-<section id="pricing" class="sec offer">
-  <div class="wrap offer-grid">
-    <div>
-      <p class="kicker">Membership</p>
-      <h2 class="d h2">One payment.<br><em>Get locked in.</em></h2>
-      <p class="price">$299</p>
-      <p class="price-sub">One-time payment</p>
-      <p class="price-note">No monthly fees. No recurring membership charge. Lifetime access to the core lessons.</p>
-      <a href="/checkout" class="btn btn-go" data-cta="pricing">Join Trader U <span aria-hidden="true">&mdash;</span> <span class="p">$299</span></a>
-      <p class="micro">Pay once. Start learning immediately.</p>
-    </div>
-    <div>
-      <p class="kicker">Everything included</p>
-      <ul class="get"><li>Step-by-step trading education</li><li>Private Discord community</li><li>Memecoin research strategies</li><li>Market analysis</li><li>Wallet tracking education</li><li>Risk management</li><li>Entry and exit strategies</li><li>Historical trade breakdowns</li><li>Community support</li><li>Lifetime access to core lessons</li></ul>
-      <p class="get-note">Taxes and fees that apply are added at checkout. Workshops and 1-on-1 mentorship are separate products and are not included.</p>
-    </div>
   </div>
 </section>
 
-<section id="fit" class="sec watch">
-  <div style="max-width:1360px;margin:0 auto;padding-inline:var(--pad)">
+<section id="pricing" class="sec offer">
+  <div class="wrap">
+    <p class="kicker">Membership</p>
+    <h2 class="d h2">Choose your<br><em>access.</em></h2>
+    <p class="sub">Whether you&rsquo;re here for the calls or ready to learn the entire game, there&rsquo;s a place for you inside Trader U.</p>
+    <div class="plans">
+      <article class="plan plan-full" aria-labelledby="plan-full-h">
+        <div class="plan-price">
+          <p class="plan-label"><span>Full Access</span><b>Best value</b></p>
+          <p class="price">$299</p>
+          <p class="term">One-time payment</p>
+        </div>
+        <div class="plan-intro">
+          <h3 id="plan-full-h">Learn the entire game.</h3>
+          <p>Go beyond the calls. Learn how to find opportunities, understand narratives and develop your own trading strategy.</p>
+        </div>
+        <div class="plan-list"><ul class="yes"><li>Everything in Calls Only</li><li>Full trading course</li><li>Private Discord community</li><li>Memecoin research strategies</li><li>Wallet tracking education</li><li>Risk management</li><li>Entry and exit strategies</li><li>Educational resources</li><li>Lifetime access to core lessons</li></ul></div>
+        <a href="/checkout" class="btn btn-go" data-cta="pricing" data-plan="full" data-value="299">Get Full Access <span aria-hidden="true">&mdash;</span> <span class="p">$299</span></a>
+        <p class="plan-fine">One payment. No recurring membership fees.</p>
+      </article>
+      <article class="plan plan-calls" id="access-calls" aria-labelledby="plan-calls-h">
+        <div class="plan-price">
+          <p class="plan-label"><span>Calls Only</span></p>
+          <p class="price">$99</p>
+          <p class="term">Every 2 weeks</p>
+        </div>
+        <div class="plan-intro">
+          <h3 id="plan-calls-h">Get in the trenches.</h3>
+          <p>Get access to community trade callouts and follow what traders are watching.</p>
+        </div>
+        <div class="plan-list">
+          <ul class="yes"><li>Trade callouts</li><li>Access to designated calls channels</li></ul>
+          <p class="plan-not">Does not include</p>
+          <ul class="no"><li>Full trading course</li><li>Full community access</li><li>Educational resources</li></ul>
+        </div>
+        <a href="/checkout/calls" class="btn btn-line" data-cta="pricing_calls" data-plan="calls" data-value="99">Start today <span aria-hidden="true">&mdash;</span> <span class="p">$99</span></a>
+        <p class="plan-fine">Recurring payment: $99 every 14 days until cancelled. Does not automatically convert into full membership.</p>
+      </article>
+    </div>
+    <p class="get-note">Taxes and fees that apply are added at checkout. Trade callouts are not financial advice, and you can lose what you put in. Workshops and 1-on-1 mentorship are separate products and are not included in either membership.</p>
+  </div>
+</section>
+
+<section id="fit" class="sec band">
+  <div class="wrap">
     <h2 class="d h2" data-r>Built for the ones<br><em>who want to know why.</em></h2>
     <div class="fit">
       <div class="yes"><h3>This is you</h3><ul>
-        <li>New, and done guessing</li><li>Tired of buying the top</li><li>Want people watching the market with you</li><li>Ready to put in the reps</li>
+        <li>New, and done guessing</li><li>Tired of buying the top</li><li>Want a crew watching with you</li><li>Ready to put in the reps</li>
       </ul></div>
       <div class="no"><h3>Not for you</h3><ul>
         <li>You want guaranteed wins</li><li>You want someone to trade for you</li><li>You won&rsquo;t study</li><li>You would risk money you need</li>
@@ -547,7 +605,7 @@ dialog.lb::backdrop{background:rgba(0,0,0,.92)}
 <section id="faq" class="sec">
   <div class="wrap faq-wrap">
     <div><p class="kicker">FAQ</p><h2 class="d h2">Before<br><em>you join.</em></h2><p class="sub">Something else? Hit Live Help and the team will reply by email.</p></div>
-    <div class="faq"><details class="faq-item"><summary>What is Trader U?</summary><p>A memecoin trading community with step-by-step education. You learn how to find narratives, read the market, plan entries and exits and manage risk, alongside other members.</p></details><details class="faq-item"><summary>How much is it?</summary><p>$299, one time. There are no monthly fees or recurring membership payments. Taxes and fees that apply are added at checkout.</p></details><details class="faq-item"><summary>I have never traded. Can I join?</summary><p>Yes. You start with wallet setup and how the market works, then build up to narratives, entries, exits and risk.</p></details><details class="faq-item"><summary>Is this a signals group?</summary><p>No. It is not copy trading either. You learn how to research ideas, understand setups, manage risk and make your own decisions.</p></details><details class="faq-item"><summary>What happens after I pay?</summary><p>You get access to the Trader U lessons and community right after checkout.</p></details><details class="faq-item"><summary>Are workshops or mentorship included?</summary><p>No. Workshops and 1-on-1 mentorship are separate products.</p></details><details class="faq-item"><summary>What is the refund policy?</summary><p>All purchases are final and non-refundable because members receive immediate access to the curriculum, tools, community, and digital resources. Trading results are never guaranteed.</p></details></div>
+    <div class="faq"><details class="faq-item"><summary>What is Trader U?</summary><p>A memecoin trading community with step-by-step education. You learn how to find narratives, read the market, plan entries and exits and manage risk, alongside other members.</p></details><details class="faq-item"><summary>What is the difference between Calls Only and Full Access?</summary><p>Calls Only gives you trade callouts and the designated calls channels. It does not include the trading course, full community access or educational resources. Full Access includes everything in Calls Only, plus the full trading course, the private Discord community, educational resources and lifetime access to the core lessons.</p></details><details class="faq-item"><summary>How am I billed?</summary><p>Calls Only is a recurring payment of $99 every 14 days. Full Access is a single payment of $299 with no recurring membership fees. Taxes and fees that apply are added at checkout.</p></details><details class="faq-item"><summary>Does Calls Only turn into Full Access?</summary><p>No. Calls Only does not automatically convert into full membership.</p></details><details class="faq-item"><summary>How do I cancel Calls Only?</summary><p><span class="tbc">To be confirmed before launch:</span> how to cancel, when cancellation takes effect and what happens to channel access.</p></details><details class="faq-item"><summary>I have never traded. Can I join?</summary><p>Yes. With Full Access you start with wallet setup and how the market works, then build up to narratives, entries, exits and risk.</p></details><details class="faq-item"><summary>Is this a signals group?</summary><p>Trader U shares community trade callouts, and Calls Only is built around them. They show what traders are watching. They are not financial advice, instructions or copy trading. You decide what to do, and you can lose money. Full Access teaches you how to research ideas and make your own decisions.</p></details><details class="faq-item"><summary>What happens after I pay?</summary><p>You get access to what your membership includes. Full Access covers the lessons and community. Calls Only covers the designated calls channels.</p></details><details class="faq-item"><summary>Are workshops or mentorship included?</summary><p>No. Workshops and 1-on-1 mentorship are separate products.</p></details><details class="faq-item"><summary>What is the refund policy?</summary><p>All purchases are final and non-refundable because members receive immediate access to the curriculum, tools, community, and digital resources. Trading results are never guaranteed.</p></details></div>
   </div>
 </section>
 
@@ -556,7 +614,7 @@ dialog.lb::backdrop{background:rgba(0,0,0,.92)}
     <h2 class="d" data-r>You&rsquo;ve seen the charts.<br>Now learn to read them.</h2>
     <p>The market moves fast. Get around people who are locked in.</p>
     <a href="/checkout" class="btn btn-ink" data-cta="final">Join Trader U <span aria-hidden="true">&mdash;</span> <span class="p">$299</span></a>
-    <p class="micro">One-time payment. Instant access. No monthly fees.</p>
+    <p class="micro">Full Access is a one-time payment. No recurring membership fees.</p>
   </div>
 </section>
 </main>
@@ -907,13 +965,14 @@ dialog.lb::backdrop{background:rgba(0,0,0,.92)}
     window.dataLayer.push(Object.assign({ event: name }, data));
     if (window.zaraz && window.zaraz.track) window.zaraz.track(name, data);
   }
-  var lastCheckout = 0;
+  var lastCheckout = {};
   document.addEventListener('click', function (e) {
     var cta = e.target.closest('[data-cta]');
     if (cta) {
       var now = Date.now();
-      if (now - lastCheckout > 1500) track('checkout_initiated', { cta_location: cta.dataset.cta, value: 299, currency: 'USD' });
-      lastCheckout = now;
+      var plan = cta.dataset.plan || 'full';
+      if (now - (lastCheckout[plan] || 0) > 1500) track('checkout_initiated', { cta_location: cta.dataset.cta, plan: plan, value: Number(cta.dataset.value || 299), currency: 'USD' });
+      lastCheckout[plan] = now;
       return;
     }
     var other = e.target.closest('[data-track]');

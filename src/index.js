@@ -86,10 +86,47 @@ async function handleCheckoutGet(request, env) {
   });
 }
 
-async function handleCheckout(request, env) {
+// /checkout/calls is the separate $99 every-two-weeks subscription. Its Whop URL
+// comes from the CHECKOUT_URL_CALLS secret. It never rotates, never touches the
+// D1 counter, and never falls back to a one-time checkout: with no valid URL of
+// its own it answers 503.
+function callsDestination(env) {
+  const url = env.CHECKOUT_URL_CALLS;
+  if (!url || !url.startsWith("https://whop.com/")) return null;
+  if (url === CHECKOUT_URL || url === env.CHECKOUT_URL_AFFILIATE) return null;
+  return url;
+}
+
+const CALLS_UNAVAILABLE_PAGE = `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Calls Only is not open yet | Trader U</title></head>
+<body style="margin:0;background:#08080A;color:#F7F5F0;font:17px/1.6 system-ui,sans-serif;padding:64px 24px">
+<h1>Calls Only checkout is not open yet.</h1>
+<p>Nothing has been charged.</p>
+<p><a href="/#pricing" style="color:#FF5A36">Back to membership options</a></p>
+</body></html>`;
+
+function handleCallsGet(request, env) {
+  if (isPrefetchRequest(request)) {
+    return new Response(null, { status: 204, headers: NO_STORE_HEADERS });
+  }
+  const destination = callsDestination(env);
+  if (!destination) {
+    return new Response(CALLS_UNAVAILABLE_PAGE, {
+      status: 503,
+      headers: { "Content-Type": "text/html; charset=utf-8", ...NO_STORE_HEADERS },
+    });
+  }
+  return new Response(null, {
+    status: 302,
+    headers: { Location: destination, ...NO_STORE_HEADERS },
+  });
+}
+
+async function handleCheckout(request, env, onGet = handleCheckoutGet) {
   switch (request.method) {
     case "GET":
-      return handleCheckoutGet(request, env);
+      return onGet(request, env);
     // HEAD/OPTIONS/anything else always get an empty, uncached response.
     case "HEAD":
       return new Response(null, { status: 204, headers: NO_STORE_HEADERS });
@@ -112,6 +149,10 @@ export default {
 
     if (url.pathname === "/checkout") {
       return handleCheckout(request, env);
+    }
+
+    if (url.pathname === "/checkout/calls") {
+      return handleCheckout(request, env, handleCallsGet);
     }
 
     return env.ASSETS.fetch(request);
