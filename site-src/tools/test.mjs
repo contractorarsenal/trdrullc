@@ -93,8 +93,37 @@ check('member videos carry no names', await c.ev(`[...document.querySelectorAll(
 await to('#faq'); await c.ev(`document.querySelectorAll('.faq-item summary')[0].click()`); await sleep(150); await c.ev(`document.querySelectorAll('.faq-item summary')[2].click()`); await sleep(200);
 check('faq single open', await c.ev(`document.querySelectorAll('.faq-item[open]').length`) === 1);
 await c.ev(`document.getElementById('live-help-btn').click()`); await sleep(500);
-await c.ev(`document.querySelector('.help-option').click()`); await sleep(300);
-check('support dialog reaches step 2', await c.ev(`document.getElementById('help-modal').classList.contains('open')&&!document.getElementById('help-step-2').classList.contains('hidden')&&document.getElementById('help-form').action`) === 'https://api.web3forms.com/submit');
+const vis = await c.ev(`[...document.querySelectorAll('#help-form input,#help-form textarea')].filter(e=>e.type!=='hidden'&&e.name!=='botcheck').map(e=>[e.name,e.required,e.placeholder,parseFloat(getComputedStyle(e).fontSize)>=16].join('|'))`);
+check('support form has exactly four required fields', JSON.stringify(vis) === JSON.stringify(['name|true|Your full name|true', 'email|true|you@example.com|true', 'instagram_username|true|@username|true', 'message|true|How can we help you?|true']), vis);
+// the real inbox is never touched: every request to the form service is answered here
+await c.ev(`window.__sent=[];window.__reply={success:true};window.__wait=600;const real=window.fetch;window.fetch=(u,o)=>/web3forms/.test(u)?new Promise(r=>{window.__sent.push(Object.fromEntries(o.body));setTimeout(()=>r(new Response(JSON.stringify(window.__reply),{status:window.__reply.success?200:400})),window.__wait)}):real(u,o)`);
+const set = (v) => c.ev(`(()=>{const v=${JSON.stringify(v)};for(const k in v)document.getElementById('help-'+k).value=v[k]})()`);
+const submit = () => c.ev(`document.getElementById('help-form').requestSubmit()`);
+const errs = () => c.ev(`[...document.querySelectorAll('#help-form .err:not(.hidden)')].map(e=>e.id.replace(/help-|-error/g,''))`);
+await submit();
+check('empty form: four errors, nothing sent', (await errs()).join() === 'name,email,instagram,message' && await c.ev('__sent.length') === 0, await errs());
+await set({ name: 'Test Person', email: 'nope@x', instagram: 'two words', message: '   ' }); await submit();
+check('bad email, handle and blank message rejected', (await errs()).join() === 'email,instagram,message' && await c.ev('__sent.length') === 0, await errs());
+for (const [i, typed] of ['some.name_1', '@Some.Name_1', 'https://instagram.com/Some.Name_1/?hl=en'].entries()) {
+  await set({ name: ' Test Person ', email: 'test@example.com', instagram: typed, message: 'Please cancel ' + i });
+  await submit(); await submit(); await sleep(100);
+  const busy = await c.ev(`document.getElementById('help-submit-btn').disabled&&document.getElementById('help-submit-label').textContent`);
+  await sleep(900);
+  check(`sends once, with loading state (${typed})`, busy === 'Sending...' && await c.ev('__sent.length') === i + 1, String(busy));
+  check('handle normalised', await c.ev(`__sent.at(-1).instagram_username`) === '@some.name_1' && await c.ev(`__sent.at(-1).name`) === 'Test Person');
+  check('success state', await c.ev(`!document.getElementById('help-success').classList.contains('hidden')`));
+  await c.ev(`document.getElementById('help-done-btn').click()`); await sleep(400);
+  await c.ev(`document.getElementById('live-help-btn').click()`); await sleep(200);
+}
+check('no order or Whop fields are sent', !/whop|order/i.test(await c.ev(`Object.keys(__sent[0]).join()`)), await c.ev(`Object.keys(__sent[0]).join()`));
+await set({ name: 'Test Person', email: 'test@example.com', instagram: 'abc', message: 'Please cancel 2' }); await submit(); await sleep(200);
+check('identical message is not sent twice', await c.ev('__sent.length') === 3);
+await c.ev(`document.getElementById('help-done-btn').click()`); await sleep(400);
+await c.ev(`window.__reply={success:false}`);
+await c.ev(`document.querySelector('.qa [data-topic], .faq-item [data-topic]').click()`); await sleep(300);
+await set({ name: 'Test Person', email: 'test@example.com', instagram: 'abc', message: 'Fail case' }); await submit(); await sleep(1000);
+check('failure shows an error and keeps the message', await c.ev(`!document.getElementById('help-error').classList.contains('hidden')&&document.getElementById('help-message').value==='Fail case'&&!document.getElementById('help-submit-btn').disabled`));
+check('Contact Support link carries the cancellation topic', await c.ev(`__sent.at(-1).help_topic`) === 'Cancel Starter Access' && /Cancel Starter/.test(await c.ev(`__sent.at(-1).subject`)));
 await c.ev(`document.getElementById('help-modal-close').click()`);
 await c.ev(`document.addEventListener('click',e=>{if(e.target.closest('a[href^="/checkout"]'))e.preventDefault()},true)`);
 for (const s of ['.hero .btn-go', '.plan.full .btn', '.calls-plan .btn']) await c.ev(`document.querySelector('${s}').click()`);

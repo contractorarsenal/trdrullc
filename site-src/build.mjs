@@ -3,6 +3,7 @@ import { build } from 'esbuild';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import config from './config.mjs';
 
 const src = fileURLToPath(new URL('.', import.meta.url));
 const root = src + '../';
@@ -12,11 +13,15 @@ execFileSync('node', [src + 'tools/glyphs.mjs']);
 await build({ entryPoints: [src + 'scene/main.js'], bundle: true, format: 'esm', minify: true, outfile: root + 'assets/js/scene.js', legalComments: 'none' });
 
 const PRICE = { full: '$299', calls: '$99.99' };
-const TBC = '<span class="tbc">To be confirmed before launch</span>';
+const FREE = config.freeClassBonus;
+const bonus = (html) => (FREE ? html : '');
+/* shown beside lesson unlocking until a paid renewal has been proven to unlock the next lesson */
+const SOON = config.starterLessonsVerified ? '' : ' <span class="soon">Lesson unlocks not live yet</span>';
+const starter = (loc, cls = 'btn btn-line') =>
+  `<a href="/checkout/calls" class="${cls}" data-cta="${loc}" data-plan="calls" data-value="99.99" data-magnet><span>Start today <i aria-hidden="true">&mdash;</i> <b>$99.99</b></span></a>`;
+const support = (topic, label = 'Contact Support') => `<a href="#support" class="js-open-help" data-topic="${topic}">${label}</a>`;
 const join = (loc, label = 'Join Trader U', cls = 'btn btn-go') =>
   `<a href="/checkout" class="${cls}" data-cta="${loc}" data-plan="full" data-value="299" data-magnet><span>${label} <i aria-hidden="true">&mdash;</i> <b>${PRICE.full}</b></span></a>`;
-const calls = (loc, label, cls = 'btn btn-line') =>
-  `<a href="/checkout/calls" class="${cls}" data-cta="${loc}" data-plan="calls" data-value="99.99" data-magnet><span>${label}</span></a>`;
 const lines = (...l) => l.map((t, i) => `<span class="line"><span style="--i:${i}">${t}</span></span>`).join('');
 
 const CALLS = [
@@ -35,9 +40,9 @@ const rail = CALLS.map((c) => cardTile(c)).join('') + CALLS.map((c) => cardTile(
 const tag = (text, kind = '') => `<b class="${kind}">${text}</b>`;
 const GET = [
   ['course', 'The course', 'Learn how to research coins, track wallets, read charts and manage your trades.',
-    tag('Full Access', 'full'), '<img src="/assets/img/chart.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="A memecoin price chart on a trading screen">'],
+    tag('Full Access: all at once', 'full') + tag('Starter Access: one lesson every two weeks'), '<img src="/assets/img/chart.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="A memecoin price chart on a trading screen">'],
   ['calls', 'The calls', 'See what our callers are watching and why they&rsquo;re interested.',
-    tag('Calls Only') + tag(`Full Access: ${TBC.replace(/<[^>]+>/g, '').toLowerCase()}`, 'sep'), '<img src="/assets/img/call-cate-880.jpg" width="880" height="495" loading="lazy" decoding="async" alt="A past Trader U call card for $CATE">'],
+    tag('Full Access', 'full') + tag('Starter Access'), '<img src="/assets/img/call-cate-880.jpg" width="880" height="495" loading="lazy" decoding="async" alt="A past Trader U call card for $CATE">'],
   ['community', 'The community', 'Ask questions, share ideas and learn alongside other traders in our private Discord.',
     tag('Full Access', 'full'), '<ul class="chan"><li>lessons</li><li>student-chat</li><li>student-help</li><li>market-discussion</li></ul>'],
   ['workshops', 'The workshops', 'Join live sessions covering research, entries, exits and risk management. About 30 minutes, two to three a month.',
@@ -47,14 +52,15 @@ const GET = [
 ];
 
 const FAQ = [
-  ['What is Trader U?', 'A memecoin trading community with a course. You learn how to find coins, research them and manage your risk.'],
-  ['What&rsquo;s the difference between Full Access and Calls Only?', 'Full Access is one $299 payment for the course and the private Discord. Calls Only is $99.99 every 14 days for the calls channels and nothing else.'],
-  ['Does Full Access include the calls channels?', `${TBC}.`],
-  ['How am I billed?', 'Full Access is charged once. Calls Only is charged $99.99 every 14 days. Taxes and fees are added at checkout.'],
-  ['How do I cancel Calls Only?', `${TBC}: how to cancel, when it takes effect and what happens to your channel access.`],
-  ['I&rsquo;ve never traded. Can I join?', 'Yes. The course starts with wallet setup and the basics.'],
-  ['Are the calls financial advice?', 'No. They show what traders are watching. You make your own decisions, and you can lose money.'],
-  ['Are workshops or mentorship included?', 'No. Both are sold separately.'],
+  ['What is Trader U 3.0?', 'Trader U is a private trading community where you can learn how to research memecoins, read charts, manage risk and understand when to enter and exit trades.'],
+  ['What&rsquo;s the difference between Starter and Full Access?', `Starter Access includes calls, student questions and a new lesson every two weeks as your membership renews.${SOON}</p><p>Full Access unlocks the complete course immediately, along with our entire private community and additional resources.`],
+  ['Does Full Access include the calls channels?', 'Yes. When you purchase Full Access, you also get access to our calls channels at no additional cost.'],
+  ['How am I billed?', 'Full Access is a one-time payment of $299.</p><p>Starter Access is a recurring subscription of $99.99 every 14 days until canceled.'],
+  ['How do lessons work with Starter Access?', `Your first lesson unlocks when you join. Every two weeks, your next lesson unlocks when your membership renews.${SOON}`],
+  ['Do my Starter payments go toward Full Access?', 'No. Starter Access is a separate recurring membership. Payments do not count toward Full Access.'],
+  ['Can I cancel my Starter membership?', `Yes. Simply message our support team and we&rsquo;ll cancel your membership for you.</p><p>${support('Cancel Starter Access')}`],
+  ['I&rsquo;ve never traded before. Can I still join?', 'Absolutely. Trader U is beginner-friendly. We walk you through the fundamentals so you can start learning even if you&rsquo;ve never traded before.'],
+  ['Are workshops or mentorships included?', `Workshops and private mentorships are sold separately.${bonus('</p><p>However, for a limited time, new Full Access members receive one free class when they join.')}`],
   ['What is the refund policy?', read('partials/refund.html')],
 ];
 
@@ -73,7 +79,7 @@ const player = ({ id, file, captions, poster, label, shape }) => `<div class="pl
 </div>`;
 const member = (n) => `<figure class="member">${player({ id: `member_${n}`, file: `/assets/video/member-${n}.mp4`, captions: `/assets/video/member-${n}.vtt`, poster: `/assets/img/member-${n}.jpg`, label: `Member video ${n}`, shape: 'tall' })}<figcaption>Member video</figcaption></figure>`;
 
-const DESC = 'Learn how to find memecoins, research them and manage your risk with the Trader U community. Full Access is $299, one time.';
+const DESC = 'Learn how to find memecoins, research them and manage your risk with the Trader U community. Full Access is $299 one time. Starter Access is $99.99 every 14 days.';
 const ld = { '@context': 'https://schema.org', '@type': 'Product', name: 'Trader U Full Access', description: DESC, brand: { '@type': 'Brand', name: 'Trader U' }, image: 'https://traderuinsider.com/assets/img/og.jpg', offers: { '@type': 'Offer', price: '299.00', priceCurrency: 'USD', url: 'https://traderuinsider.com/', availability: 'https://schema.org/InStock' } };
 
 const NAV = [['#what', 'What you get'], ['#pricing', 'Pricing'], ['#trenches', 'Calls'], ['#members', 'Members'], ['#faq', 'FAQ']];
@@ -119,13 +125,14 @@ ${read('styles.css')}</style>
   <div class="menu-head"><span class="brand">${brandMark}</span><button type="button" data-close aria-label="Close menu">&#10005;</button></div>
   <div class="menu-links">${NAV.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</div>
   ${join('menu')}
+  <a class="btn btn-line menu-starter" href="#access-calls" data-close data-track="calls_link"><span>Starter Access <i aria-hidden="true">&mdash;</i> <b>$99.99</b></span></a>
 </dialog>
 
 <main id="main">
 <section class="hero" id="hero">
-  <div class="stage" aria-hidden="true"><canvas id="gl"></canvas><div class="vignette"></div></div>
   <div class="wrap hero-in">
     <div class="hero-art" id="art" aria-hidden="true">
+      <div class="stage"><canvas id="gl"></canvas></div>
       <img class="art-calls" src="/assets/fx/pass-calls.webp" width="720" height="960" alt="">
       <img class="art-full" src="/assets/fx/pass-full.webp" width="720" height="960" alt="" fetchpriority="high">
     </div>
@@ -135,10 +142,10 @@ ${read('styles.css')}</style>
       <p class="hero-sub">Learn how to find memecoins, research them, manage your risk and build your own trading strategy alongside the Trader U community.</p>
       <div class="hero-act">
         <div class="hero-btns">
-          <div>${join('hero')}<p class="hero-term">One-time payment.</p></div>
+          <div>${join('hero')}<p class="hero-term">One-time payment.${bonus(' <span class="bonus">Free class included, limited time</span>')}</p></div>
           <a href="#what" class="btn btn-line" data-track="see_inside" data-magnet><span>See what&rsquo;s inside</span></a>
         </div>
-        <a class="hero-alt" href="#access-calls" data-track="calls_link">Just want the calls? <b>$99.99 every 14 days.</b></a>
+        <a class="hero-alt" href="#access-calls" data-track="calls_link">Rather learn as you go? <b>Starter Access, $99.99 every 14 days.</b></a>
       </div>
     </div>
   </div>
@@ -151,7 +158,7 @@ ${read('styles.css')}</style>
       <div class="tabs" role="tablist" aria-label="What you get">${GET.map(([id, t], i) => `<button type="button" role="tab" id="tab-${id}" aria-controls="panel-${id}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}>${t.replace('The ', '')}</button>`).join('')}</div>
       <div class="panels">${GET.map(([id, t, d, tags, visual], i) => `<div role="tabpanel" id="panel-${id}" aria-labelledby="tab-${id}" class="panel panel-${id}${i ? '' : ' on'}">
         <div class="visual">${visual}</div>
-        <div class="panel-text"><h3>${t}</h3><p>${d}</p>${tags ? `<p class="who">${tags}</p>` : ''}${id === 'workshops' ? '<a class="more" href="/workshops/">See workshops &rarr;</a>' : ''}</div>
+        <div class="panel-text"><h3>${t}</h3><p>${d}</p>${tags ? `<p class="who">${tags}</p>` : ''}${id === 'workshops' ? bonus('<p class="panel-bonus">Limited time: Full Access includes one free class.</p>') : ''}${id === 'workshops' ? '<a class="more" href="/workshops/">See workshops &rarr;</a>' : ''}</div>
       </div>`).join('')}</div>
     </div>
   </div>
@@ -164,28 +171,43 @@ ${read('styles.css')}</style>
       <article class="plan full" aria-labelledby="p-full">
         <div class="pass" data-tilt><img src="/assets/fx/pass-full.webp" width="720" height="960" loading="lazy" decoding="async" alt="Black Full Access card with orange detailing"></div>
         <div class="plan-body">
-          <h3 class="plan-name" id="p-full">Full Access</h3>
+          <p class="plan-top"><span class="plan-name" id="p-full">Full Access</span><span class="best">Best value</span></p>
           <p class="price">$299</p>
           <p class="term">One-time payment</p>
-          <ul class="yes">${['Full trading course', 'Private Discord community', `Calls channels ${TBC}`, 'Memecoin research', 'Wallet tracking', 'Risk management', 'Entry and exit strategies', 'Lifetime access to core lessons'].map((x) => `<li><span>${x}</span></li>`).join('')}</ul>
-          <div class="plan-cta">${join('pricing', 'Join Trader U 3.0')}
+          <p class="pitch">Unlock everything immediately.</p>
+          ${bonus('<p class="bonus-box"><b>Limited-time bonus</b> Get a free class when you join with Full Access.</p>')}
+          <ul class="yes">${['Everything included in Starter Access', 'Immediate access to the complete course', 'Full private Discord community', 'All membership calls channels', 'Educational resources', 'Lifetime access to core lessons', ...(FREE ? ['One free class for a limited time'] : [])].map((x) => `<li><span>${x}</span></li>`).join('')}</ul>
+          <div class="plan-cta">${join('pricing', 'Get Full Access')}
           <p class="plan-fine">One payment. No recurring membership fees.</p></div>
         </div>
       </article>
       <article class="plan calls-plan" id="access-calls" aria-labelledby="p-calls">
-        <div class="pass" data-tilt><img src="/assets/fx/pass-calls.webp" width="720" height="960" loading="lazy" decoding="async" alt="Silver Calls Only card"></div>
+        <div class="pass" data-tilt><img src="/assets/fx/pass-calls.webp" width="720" height="960" loading="lazy" decoding="async" alt="Silver Starter Access card"></div>
         <div class="plan-body">
-          <h3 class="plan-name" id="p-calls">Calls Only</h3>
+          <p class="plan-top"><span class="plan-name" id="p-calls">Starter Access</span></p>
           <p class="price">$99.99</p>
           <p class="term">Every 14 days</p>
-          <ul class="yes"><li>Access to the designated calls channels</li></ul>
-          <ul class="no" aria-label="Not included"><li>No full course</li><li>No general community access</li></ul>
-          <div class="plan-cta">${calls('pricing_calls', `Get the calls <i aria-hidden="true">&mdash;</i> <b>${PRICE.calls}</b>`)}
-          <p class="plan-fine">Recurring: $99.99 is charged every 14 days. Cancellation terms ${TBC.toLowerCase()}. Not a payment toward Full Access.</p></div>
+          <p class="pitch">Learn progressively.</p>
+          <ul class="yes"><li><span>Access to our calls channels</span></li><li><span>Progressive access to course lessons</span></li><li><span>A new lesson every two weeks${SOON}</span></li><li><span>Access to student questions and support</span></li></ul>
+          <ul class="no" aria-label="Not included"><li>No full Discord community, general chat, Yap or giveaways</li></ul>
+          <div class="plan-cta">${starter('pricing_calls')}
+          <p class="plan-fine">Unlock a new lesson every two weeks as your membership renews. $99.99 recurs every 14 days until canceled. To cancel, ${support('Cancel Starter Access', 'message our team')}.</p></div>
         </div>
       </article>
     </div>
-    <p class="fineprint">Taxes and fees are added at checkout. Calls are not financial advice, and you can lose what you put in. Workshops and 1-on-1 mentorship are sold separately.</p>
+    <table class="compare">
+      <caption>Side by side</caption>
+      <thead><tr><th scope="col"><span class="sr">What you get</span></th><th scope="col">Starter</th><th scope="col">Full Access</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Calls channels</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Student questions and support</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Course lessons</th><td>One every 2 weeks</td><td>All at once</td></tr>
+        <tr><th scope="row">Full community, general chat, Yap, giveaways</th><td class="none">No</td><td>Yes</td></tr>
+        ${bonus('<tr><th scope="row">Free class (limited time)</th><td class="none">No</td><td>Yes</td></tr>')}
+        <tr><th scope="row">You pay</th><td>$99.99 every 14 days</td><td>$299 once</td></tr>
+      </tbody>
+    </table>
+    <p class="fineprint">Taxes and fees are added at checkout. Trading memecoins is high risk and you can lose what you put in. Workshops and private mentorship are separate purchases.</p>
   </div>
 </section>
 
@@ -239,16 +261,18 @@ ${read('styles.css')}</style>
 
 <section id="faq" class="sec faq">
   <div class="wrap faq-grid">
-    <header><h2 class="giant">${lines('FAQ')}</h2><p class="lead">Still stuck? Hit Live Help and we&rsquo;ll email you back.</p></header>
+    <header><h2 class="giant">${lines('FAQ')}</h2><p class="lead">Still stuck? Send us a message and we&rsquo;ll email you back.</p></header>
     <div class="qa">${FAQ.map(([q, a]) => `<details class="faq-item"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
   </div>
 </section>
 
 <section id="join" class="sec final">
   <div class="wrap">
-    <h2 class="giant">${lines('Join Trader U.')}</h2>
-    ${join('final', 'Join Trader U', 'btn btn-ink')}
-    <p>One-time payment. No recurring membership fees.</p>
+    <div class="coin" data-coin aria-hidden="true"><img src="/assets/fx/coin.webp" width="640" height="640" loading="lazy" decoding="async" alt=""><canvas width="260" height="260" data-sheet="/assets/fx/coin-sheet.webp"></canvas></div>
+    <h2 class="giant">${lines('Join Trader U <em>3.0</em>')}</h2>
+    ${bonus('<p class="bonus-line"><b>Join today.</b> Get your first class free with Full Access.</p>')}
+    ${join('final', 'Join Trader U')}
+    <p class="final-fine">One-time payment. ${bonus('Free class is a limited-time bonus.')}</p>
   </div>
 </section>
 </main>
@@ -263,8 +287,8 @@ ${read('styles.css')}</style>
 
 <div class="sticky" id="sticky">${join('sticky')}</div>
 
-<button id="live-help-btn" type="button" aria-haspopup="dialog" aria-controls="help-modal" aria-label="Live Help" class="live-help">
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Live Help</span>
+<button id="live-help-btn" type="button" aria-haspopup="dialog" aria-controls="help-modal" aria-label="Contact Support" class="live-help">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Contact Support</span>
 </button>
 
 <dialog id="viewer" aria-label="Full screen viewer">
@@ -275,14 +299,14 @@ ${read('styles.css')}</style>
 
 <dialog id="promo" aria-labelledby="promo-h">
   <button type="button" class="promo-x" data-close aria-label="Close">&#10005;</button>
-  <div class="promo-art"><img data-src="/assets/fx/pass-calls.webp" alt="Silver Calls Only card" width="720" height="960"></div>
+  <div class="promo-art"><img data-src="/assets/fx/pass-calls.webp" alt="Silver Starter Access card" width="720" height="960"></div>
   <div class="promo-body">
-    <h2 id="promo-h">Just want the <em>calls?</em></h2>
+    <h2 id="promo-h">Start with <em>Trader U.</em></h2>
     <p class="promo-price"><b>$99.99</b><span>Every 14 days</span></p>
-    <p class="promo-copy">Get access to our private calls channels.</p>
-    ${calls('popup', 'Start today', 'btn btn-go')}
-    <a href="#pricing" class="btn btn-line" data-close data-track="popup_view_full"><span>View Full Access <i aria-hidden="true">&mdash;</i> <b>$299</b></span></a>
-    <p class="promo-fine">$99.99 is charged every 14 days. Cancellation terms ${TBC.toLowerCase()}.</p>
+    <p class="promo-copy">Get access to our calls, ask questions and unlock new lessons as you go.${SOON}</p>
+    ${starter('popup', 'btn btn-go')}
+    <a href="#pricing" class="btn btn-line" data-close data-track="popup_view_full"><span>Get Full Access <i aria-hidden="true">&mdash;</i> <b>$299</b></span></a>
+    <p class="promo-fine">$99.99 recurs every 14 days until canceled. To cancel, message our team.</p>
   </div>
 </dialog>
 

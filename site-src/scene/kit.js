@@ -50,30 +50,6 @@ export function brushed(size, { circular = true, base = 0.36 } = {}) {
   }, { repeat: true });
 }
 
-export function concrete(size, tone = 58, seed = 3) {
-  return canvasTex(size, size, (g) => {
-    const r = rng(seed);
-    g.fillStyle = `rgb(${tone},${tone},${tone + 2})`; g.fillRect(0, 0, size, size);
-    for (let i = 0; i < 420; i++) {
-      const x = r() * size, y = r() * size, rad = r() * size * 0.11 + 8, l = r() > 0.5 ? 255 : 0;
-      const gr = g.createRadialGradient(x, y, 0, x, y, rad);
-      gr.addColorStop(0, `rgba(${l},${l},${l},${r() * 0.07})`); gr.addColorStop(1, `rgba(${l},${l},${l},0)`);
-      g.fillStyle = gr; g.fillRect(x - rad, y - rad, rad * 2, rad * 2);
-    }
-    for (let i = 0; i < size * 14; i++) {
-      const l = r() > 0.5 ? 210 : 0;
-      g.fillStyle = `rgba(${l},${l},${l},${r() * 0.2})`; g.fillRect(r() * size, r() * size, r() * 2 + 0.5, r() * 2 + 0.5);
-    }
-    // cast-panel seams and form-tie holes
-    g.fillStyle = 'rgba(0,0,0,.5)';
-    for (let i = 1; i < 3; i++) { g.fillRect((size / 3) * i, 0, 2, size); }
-    g.fillRect(0, size * 0.52, size, 2);
-    for (let x = 0; x < 3; x++) for (const fy of [0.12, 0.4, 0.66, 0.92]) for (const fx of [0.18, 0.82]) {
-      g.beginPath(); g.arc((x + fx) * (size / 3), fy * size, size * 0.007, 0, 6.283); g.fill();
-    }
-  }, { srgb: true, repeat: true });
-}
-
 // Brand glyphs (Anton outlines, generated at build time) as three.js shapes, baseline at y = 0, cap height = 1.
 export function glyphShapes(ch) {
   const gl = GLYPHS.glyphs[ch], k = 1 / GLYPHS.cap, sp = new ShapePath();
@@ -122,7 +98,7 @@ export function buildCard(kind, { tex = 1 } = {}) {
     g.font = '92px Anton'; g.fillText('TRADER U', 70, 200);
     g.textAlign = 'right'; g.fillStyle = full ? '#FF5A36' : ink; g.fillText('3.0', cw - 70, 200); g.textAlign = 'left';
     g.fillStyle = ink; g.font = '150px Anton';
-    g.fillText(full ? 'FULL' : 'CALLS', 70, ch - 330); g.fillStyle = full ? '#FF5A36' : '#FFFFFF'; g.fillText(full ? 'ACCESS' : 'ONLY', 70, ch - 170);
+    g.fillText(full ? 'FULL' : 'STARTER', 70, ch - 330); g.fillStyle = full ? '#FF5A36' : '#FFFFFF'; g.fillText('ACCESS', 70, ch - 170);
     g.fillStyle = ink; g.font = '600 46px "Barlow Condensed"';
     g.letterSpacing = '12px';
     g.fillText(full ? 'ONE-TIME PAYMENT' : 'BILLED EVERY 14 DAYS', 70, ch - 76);

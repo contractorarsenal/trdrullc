@@ -142,18 +142,23 @@
     var lose = gl.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext();
     return !fine || window.innerWidth < 900 ? 'standard' : 'high';
   }
+  var settled = false;
   function sizeScene() {
     if (!scene) return;
-    var h = hero.getBoundingClientRect(), a = art.getBoundingClientRect();
-    var box = { x: a.left - h.left, y: a.top - h.top, w: a.width, h: a.height };
-    var key = [h.width, h.height, ratio, box.x, box.y, box.w, box.h].map(Math.round).join();
-    if (key === size) return;
+    var w = canvas.clientWidth, h = canvas.clientHeight;
+    var key = [w, h, ratio].join();
+    if (!w || !h || key === size) return;
     size = key;
-    scene.resize(canvas.clientWidth, canvas.clientHeight, ratio, box);
+    scene.resize(w, h, ratio);
+    draw(performance.now()); /* redraw at once: resizing clears the canvas */
+    mark();
   }
+  /* where the cards landed inside the canvas, read by the layout tests */
+  function mark() { canvas.dataset.bounds = JSON.stringify(scene.bounds()); }
   function draw(now) {
     var intro = introStart < 0 ? 10 : (now - introStart) / 1000;
     scene.frame({ intro: intro, time: now / 1000, scroll: scroll, px: px, py: py });
+    if (intro > 2.2 && !settled) { settled = true; mark(); }
     return intro;
   }
   function loop(now) {
@@ -176,6 +181,8 @@
     }
     raf = requestAnimationFrame(loop);
   }
+  /* follows every change of the card area, including a browser window being dragged */
+  if ('ResizeObserver' in window) new ResizeObserver(function () { sizeScene(); }).observe(art);
   function wake() { if (scene && visible && !raf && !document.hidden) { last = 0; raf = requestAnimationFrame(loop); } }
   function boot() {
     if (reduce) { useStills('reduced'); return; }
@@ -216,6 +223,47 @@
     }, { rootMargin: '0px 0px -6% 0px' });
     reveals.forEach(function (el) { io.observe(el); });
   } else reveals.forEach(function (el) { el.classList.add('in'); });
+
+  /* ── The coin ── */
+  $$('[data-coin]').forEach(function (box) {
+    var c = $('canvas', box), g = c.getContext('2d'), sheet = null, on = false, raf = 0, last = 0;
+    var turn = 0, speed = 0, idle = reduce ? 0 : 0.11, dragging = false, lx = 0; /* half turns per second */
+    var N = 48, COLS = 8, S = 260;
+    function paint() {
+      var f = ((turn % 1) + 1) % 1 * N, i = Math.floor(f), mixNext = f - i;
+      g.clearRect(0, 0, S, S);
+      [[i % N, 1], [(i + 1) % N, mixNext]].forEach(function (p) {
+        g.globalAlpha = p[1];
+        g.drawImage(sheet, (p[0] % COLS) * S, Math.floor(p[0] / COLS) * S, S, S, 0, 0, S, S);
+      });
+      g.globalAlpha = 1;
+    }
+    function step(now) {
+      raf = 0;
+      if (!on) return;
+      var dt = last ? Math.min(now - last, 80) / 1000 : 0; last = now;
+      if (!dragging) { speed += (idle - speed) * Math.min(1, dt * 1.6); turn += speed * dt; }
+      paint();
+      if (dragging || Math.abs(speed) > 0.001 || idle) raf = requestAnimationFrame(step);
+    }
+    function wakeCoin() { if (sheet && on && !raf) { last = 0; raf = requestAnimationFrame(step); } }
+    function load() {
+      if (sheet || saver) return;
+      var img = new Image();
+      img.onload = function () { sheet = img; paint(); box.classList.add('spin'); wakeCoin(); };
+      img.src = c.dataset.sheet;
+    }
+    if (!('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (es) { if (es[0].isIntersecting) load(); }, { rootMargin: '400px' }).observe(box);
+    new IntersectionObserver(function (es) { on = es[0].isIntersecting; wakeCoin(); }).observe(box);
+    c.addEventListener('pointerdown', function (e) { dragging = true; lx = e.clientX; speed = 0; c.setPointerCapture(e.pointerId); wakeCoin(); });
+    c.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var d = (e.clientX - lx) / c.clientWidth; lx = e.clientX;
+      turn += d * 0.9; speed = clamp(d * 30, -2.5, 2.5);
+    });
+    ['pointerup', 'pointercancel'].forEach(function (ev) { c.addEventListener(ev, function () { dragging = false; wakeCoin(); }); });
+  });
 
   /* ── What you get: tabs ── */
   var tabs = $$('[role=tab]');
@@ -366,7 +414,7 @@
     });
   }
 
-  /* ── Calls Only dialog ──
+  /* ── Starter Access dialog ──
      Only after real engagement (most of the page read, or 45 seconds with some reading), or when a desktop
      visitor heads for the tab bar. Never over sound, another dialog, pricing or after a checkout click.
      Dismissal lasts 7 days. */

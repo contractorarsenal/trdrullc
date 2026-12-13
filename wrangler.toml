@@ -7,6 +7,12 @@ directory = "."
 binding = "ASSETS"
 run_worker_first = ["/checkout", "/checkout/calls"]
 
+# Full Access checkout stays closed until the Whop checkouts behind /checkout are
+# confirmed to charge $299. Set to "true" only after checking both of them.
+# While it is not "true", /checkout shows a "not open yet" page and charges nothing.
+[vars]
+FULL_CHECKOUT_OPEN = "false"
+
 [[d1_databases]]
 binding = "CHECKOUT_DB"
 database_name = "traderu-checkout"

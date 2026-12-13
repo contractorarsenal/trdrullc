@@ -25,6 +25,13 @@ for (const kind of ['full', 'calls']) {
   png(`${fx}pass-${kind}.webp`, await c.ev(`m.renderPass(document.createElement('canvas'),'${kind}')`));
 }
 
+// the coin: sprite sheet plus a still for reduced motion and data saver
+await build({ entryPoints: [ROOT + 'site-src/tools/coin.js'], bundle: true, format: 'esm', nodePaths: [ROOT + 'site-src/node_modules'], outfile: tmp + '/coin.js' });
+await c.go(srv.url + '/lab', 400);
+const coin = await c.ev(`(async()=>{document.head.innerHTML='<style>@font-face{font-family:Anton;src:url(/assets/fonts/anton-400.woff2)}</style>';
+  const u=URL.createObjectURL(new Blob([${JSON.stringify(readFileSync(tmp + '/coin.js', 'utf8'))}],{type:'text/javascript'}));return (await import(u)).renderCoinSheet();})()`);
+png(fx + 'coin-sheet.webp', coin.sheet); png(fx + 'coin.webp', coin.still);
+
 // share image: the two cards with the headline
 await c.size(1200, 630, { mobile: false });
 await c.go(srv.url + '/lab', 400);

@@ -10,6 +10,9 @@
 // (CHECKOUT_URL_AFFILIATE secret), using the D1 counter. Instagram in-app
 // browsers, HEAD/OPTIONS, prefetch, and any missing config or D1 failure use
 // the regular checkout. There is no instruction page.
+//
+// The whole route is held closed unless the FULL_CHECKOUT_OPEN var is "true",
+// so nobody can reach a checkout showing an outdated price.
 
 const CHECKOUT_URL = "https://whop.com/checkout/plan_ZGMrESSXs8qbw";
 
@@ -71,6 +74,11 @@ async function handleCheckoutGet(request, env) {
     return new Response(null, { status: 204, headers: NO_STORE_HEADERS });
   }
 
+  // Held closed: no redirect, and no rotation slot is used.
+  if (env.FULL_CHECKOUT_OPEN !== "true") {
+    return unavailable({ name: "Full Access", card: "pass-full", detail: "The $299 one-time membership" });
+  }
+
   // Instagram in-app visitors always go straight to the regular checkout and
   // do not advance the counter.
   const destination = isInstagramBrowser(request)
@@ -86,7 +94,7 @@ async function handleCheckoutGet(request, env) {
   });
 }
 
-// /checkout/calls is the separate $99.99 every-two-weeks subscription. Its Whop URL
+// /checkout/calls is the separate $99.99 every-two-weeks Starter Access subscription. Its Whop URL
 // comes from the CHECKOUT_URL_CALLS secret. It never rotates, never touches the
 // D1 counter, and never falls back to a one-time checkout: with no valid URL of
 // its own it answers 503.
@@ -97,9 +105,9 @@ function callsDestination(env) {
   return url;
 }
 
-const CALLS_UNAVAILABLE_PAGE = `<!DOCTYPE html>
+const unavailablePage = ({ name, card, detail }) => `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex"><meta name="theme-color" content="#070708"><title>Calls Only checkout isn't open yet | Trader U</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#070708"><title>${name} checkout isn't open yet | Trader U</title>
 <style>
 @font-face{font-family:Anton;src:url(/assets/fonts/anton-400.woff2) format('woff2');font-display:swap}
 body{margin:0;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;background:radial-gradient(60% 45% at 50% 30%,#23130f,#070708 70%);color:#F5F3EE;font:17px/1.6 system-ui,sans-serif;text-align:center}
@@ -111,12 +119,19 @@ a{display:block;padding:16px;margin-top:10px;font-weight:700;letter-spacing:.08e
 a.go{background:#FF5A36;color:#070708;box-shadow:none}
 </style></head>
 <body><main>
-<img src="/assets/fx/pass-calls.webp" alt="" width="720" height="960">
-<h1>Calls Only checkout isn't open yet</h1>
-<p>Nothing was charged. The $99.99 every 14 days option can't be bought online right now.</p>
+<img src="/assets/fx/${card}.webp" alt="" width="720" height="960">
+<h1>${name} checkout isn't open yet</h1>
+<p>Nothing was charged. ${detail} can't be bought online right now.</p>
 <a class="go" href="/#pricing">Back to membership options</a>
-<a href="/">Back to the home page</a>
+<a href="/#support">Contact support</a>
 </main></body></html>`;
+
+function unavailable(product) {
+  return new Response(unavailablePage(product), {
+    status: 503,
+    headers: { "Content-Type": "text/html; charset=utf-8", ...NO_STORE_HEADERS },
+  });
+}
 
 function handleCallsGet(request, env) {
   if (isPrefetchRequest(request)) {
@@ -124,10 +139,7 @@ function handleCallsGet(request, env) {
   }
   const destination = callsDestination(env);
   if (!destination) {
-    return new Response(CALLS_UNAVAILABLE_PAGE, {
-      status: 503,
-      headers: { "Content-Type": "text/html; charset=utf-8", ...NO_STORE_HEADERS },
-    });
+    return unavailable({ name: "Starter Access", card: "pass-calls", detail: "The $99.99 every 14 days membership" });
   }
   return new Response(null, {
     status: 302,

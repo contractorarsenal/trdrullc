@@ -10,152 +10,123 @@
     });
   });
 
-  // ─── LIVE HELP MODAL ───
-  const helpModal = document.getElementById('help-modal');
-  const helpModalPanel = document.getElementById('help-modal-panel');
-  const helpModalClose = document.getElementById('help-modal-close');
-  const helpModalBackdrop = document.getElementById('help-modal-backdrop');
-  const helpStep1 = document.getElementById('help-step-1');
-  const helpStep2 = document.getElementById('help-step-2');
-  const helpSuccess = document.getElementById('help-success');
-  const helpOptions = document.querySelectorAll('.help-option');
-  const helpBackBtn = document.getElementById('help-back-btn');
-  const helpForm = document.getElementById('help-form');
-  const helpTopicInput = document.getElementById('help-topic');
-  const helpPageUrlInput = document.getElementById('help-page-url');
-  const helpTopicLabel = document.getElementById('help-selected-topic-label');
-  const helpSubmitBtn = document.getElementById('help-submit-btn');
-  const helpSpinner = document.getElementById('help-spinner');
-  const helpSubmitLabel = document.getElementById('help-submit-label');
-  const helpErrorMsg = document.getElementById('help-error');
-  const openHelpTriggers = document.querySelectorAll('.js-open-help, #live-help-btn');
+  // ─── SUPPORT FORM ───
+  (function () {
+    const $ = (id) => document.getElementById(id);
+    const modal = $('help-modal'), panel = $('help-modal-panel'), closeBtn = $('help-modal-close');
+    const form = $('help-form'), success = $('help-success'), errorMsg = $('help-error');
+    const button = $('help-submit-btn'), spinner = $('help-spinner'), label = $('help-submit-label');
+    let lastFocused = null, sending = false, sentKey = '';
 
-  let helpLastFocused = null;
-  let helpSubmitting = false;
-
-  function openHelpModal() {
-    helpLastFocused = document.activeElement;
-    helpModal.classList.add('open');
-    helpModalPanel.setAttribute('tabindex', '-1');
-    document.body.style.overflow = 'hidden';
-    window.setTimeout(() => {
-      const firstOption = helpModal.querySelector('.help-option');
-      (firstOption || helpModalClose).focus();
-    }, 10);
-    document.addEventListener('keydown', handleHelpKeydown);
-  }
-
-  function closeHelpModal() {
-    if (helpSubmitting) return;
-    helpModal.classList.remove('open');
-    document.body.style.overflow = '';
-    document.removeEventListener('keydown', handleHelpKeydown);
-    if (helpLastFocused) helpLastFocused.focus();
-  }
-
-  function handleHelpKeydown(e) {
-    if (e.key === 'Escape') {
-      closeHelpModal();
-      return;
+    // "@Name", "name" and a pasted profile link all become "@name"
+    function handle(value) {
+      const name = value.trim().replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i, '').replace(/[/?#].*$/, '').replace(/^@+/, '');
+      return /^(?!.*\.\.)[A-Za-z0-9._]{1,30}$/.test(name) ? '@' + name.toLowerCase() : '';
     }
-    if (e.key === 'Tab') {
-      const focusable = helpModalPanel.querySelectorAll('button:not([disabled]), input, textarea, a[href]');
-      if (!focusable.length) return;
-      const list = Array.prototype.slice.call(focusable).filter(el => el.offsetParent !== null);
-      const first = list[0];
-      const last = list[list.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
+    const fields = [
+      ['help-name', (v) => v.length >= 2, 'Enter your full name.'],
+      ['help-email', (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v), 'Enter a valid email address, like you@example.com.'],
+      ['help-instagram', (v) => !!handle(v), 'Enter your Instagram username: letters, numbers, periods and underscores.'],
+      ['help-message', (v) => v.length >= 2, 'Write a short message.'],
+    ];
+    function check(id, ok, text) {
+      const input = $(id), err = $(id + '-error');
+      const good = ok(input.value.trim());
+      input.setAttribute('aria-invalid', String(!good));
+      err.textContent = good ? '' : text;
+      err.classList.toggle('hidden', good);
+      return good;
+    }
+    fields.forEach(([id, ok, text]) => $(id).addEventListener('input', () => { if ($(id).getAttribute('aria-invalid') === 'true') check(id, ok, text); }));
+
+    function open(topic) {
+      lastFocused = document.activeElement;
+      if (topic) {
+        success.classList.add('hidden');
+        form.classList.remove('hidden');
       }
+      $('help-topic').value = topic || '';
+      $('help-subject').value = topic ? 'Trader U Support: ' + topic : 'New Trader U Support Message';
+      $('help-topic-note').textContent = topic ? 'About: ' + topic : '';
+      $('help-topic-note').classList.toggle('hidden', !topic);
+      modal.classList.add('open');
+      panel.setAttribute('tabindex', '-1');
+      document.body.style.overflow = 'hidden';
+      window.setTimeout(() => (success.classList.contains('hidden') ? $('help-name') : $('help-done-btn')).focus({ preventScroll: true }), 30);
+      document.addEventListener('keydown', keys);
     }
-  }
-
-  openHelpTriggers.forEach(trigger => trigger.addEventListener('click', openHelpModal));
-  helpModalClose.addEventListener('click', closeHelpModal);
-  helpModalBackdrop.addEventListener('click', closeHelpModal);
-
-  helpOptions.forEach(opt => {
-    opt.addEventListener('click', () => {
-      helpOptions.forEach(o => o.setAttribute('aria-pressed', 'false'));
-      opt.setAttribute('aria-pressed', 'true');
-      const topic = opt.dataset.topic;
-      helpTopicInput.value = topic;
-      helpTopicLabel.textContent = topic;
-      helpStep1.classList.add('hidden');
-      helpStep2.classList.remove('hidden');
-      window.setTimeout(() => {
-        const nameField = document.getElementById('help-name');
-        if (nameField) nameField.focus();
-      }, 10);
+    function close() {
+      if (sending) return;
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+      document.removeEventListener('keydown', keys);
+      if (lastFocused) lastFocused.focus({ preventScroll: true });
+    }
+    function keys(e) {
+      if (e.key === 'Escape') return close();
+      if (e.key !== 'Tab') return;
+      const list = Array.from(panel.querySelectorAll('button:not([disabled]), input:not([type=hidden]), textarea, a[href]')).filter((el) => el.offsetParent !== null);
+      const first = list[0], last = list[list.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+    document.addEventListener('click', (e) => {
+      const trigger = e.target.closest('.js-open-help, #live-help-btn');
+      if (!trigger) return;
+      e.preventDefault();
+      open(trigger.dataset.topic);
     });
-  });
-
-  if (helpBackBtn) {
-    helpBackBtn.addEventListener('click', () => {
-      helpStep2.classList.add('hidden');
-      helpStep1.classList.remove('hidden');
+    closeBtn.addEventListener('click', close);
+    $('help-modal-backdrop').addEventListener('click', close);
+    $('help-done-btn').addEventListener('click', () => {
+      close();
       window.setTimeout(() => {
-        const selected = helpModal.querySelector('.help-option[aria-pressed="true"]') || helpModal.querySelector('.help-option');
-        if (selected) selected.focus();
-      }, 10);
-    });
-  }
-
-  const helpDoneBtn = document.getElementById('help-done-btn');
-  if (helpDoneBtn) {
-    helpDoneBtn.addEventListener('click', () => {
-      closeHelpModal();
-      window.setTimeout(() => {
-        helpSuccess.classList.add('hidden');
-        helpStep1.classList.remove('hidden');
-        helpOptions.forEach(o => o.setAttribute('aria-pressed', 'false'));
-        helpForm.reset();
-        if (helpErrorMsg) helpErrorMsg.classList.add('hidden');
+        success.classList.add('hidden');
+        form.classList.remove('hidden');
       }, 300);
     });
-  }
 
-  if (helpForm) {
-    helpForm.addEventListener('submit', async (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (helpSubmitting) return;
-      helpPageUrlInput.value = window.location.href;
-      helpSubmitting = true;
-      helpSubmitBtn.disabled = true;
-      helpSpinner.classList.remove('hidden');
-      helpSubmitLabel.textContent = 'Sending request...';
-      if (helpErrorMsg) helpErrorMsg.classList.add('hidden');
+      if (sending) return;
+      errorMsg.classList.add('hidden');
+      const bad = fields.filter(([id, ok, text]) => !check(id, ok, text));
+      if (bad.length) { $(bad[0][0]).focus(); return; }
+      const data = new FormData(form);
+      ['name', 'email', 'message'].forEach((k) => data.set(k, data.get(k).trim()));
+      data.set('instagram_username', handle(data.get('instagram_username')));
+      data.set('page_url', window.location.href);
+      const key = [data.get('email'), data.get('message')].join('|');
+      const done = () => {
+        form.classList.add('hidden');
+        success.classList.remove('hidden');
+        form.reset();
+        window.setTimeout(() => $('help-done-btn').focus({ preventScroll: true }), 10);
+      };
+      if (key === sentKey) return done(); // the same message is never sent twice
 
+      sending = true;
+      button.disabled = true;
+      spinner.classList.remove('hidden');
+      label.textContent = 'Sending...';
+      const stop = new AbortController(), timer = window.setTimeout(() => stop.abort(), 20000);
       try {
-        const formData = new FormData(helpForm);
-        const response = await fetch(helpForm.action, {
-          method: 'POST',
-          headers: { Accept: 'application/json' },
-          body: formData,
-        });
+        const response = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: data, signal: stop.signal });
         const result = await response.json();
-        if (response.status === 200 && result.success) {
-          helpStep2.classList.add('hidden');
-          helpSuccess.classList.remove('hidden');
-          window.setTimeout(() => {
-            const doneBtn = document.getElementById('help-done-btn');
-            if (doneBtn) doneBtn.focus();
-          }, 10);
-        } else {
-          if (helpErrorMsg) helpErrorMsg.classList.remove('hidden');
-        }
+        if (!response.ok || !result.success) throw new Error('rejected');
+        sentKey = key;
+        done();
       } catch (err) {
-        if (helpErrorMsg) helpErrorMsg.classList.remove('hidden');
+        errorMsg.classList.remove('hidden');
       } finally {
-        helpSubmitting = false;
-        helpSubmitBtn.disabled = false;
-        helpSpinner.classList.add('hidden');
-        helpSubmitLabel.textContent = 'Send help request';
+        window.clearTimeout(timer);
+        sending = false;
+        button.disabled = false;
+        spinner.classList.add('hidden');
+        label.textContent = 'Send message';
       }
     });
-  }
+
+    if (location.hash === '#support') open();
+  })();
 </script>
