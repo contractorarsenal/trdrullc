@@ -86,7 +86,7 @@ async function handleCheckoutGet(request, env) {
   });
 }
 
-// /checkout/calls is the separate $99 every-two-weeks subscription. Its Whop URL
+// /checkout/calls is the separate $99.99 every-two-weeks subscription. Its Whop URL
 // comes from the CHECKOUT_URL_CALLS secret. It never rotates, never touches the
 // D1 counter, and never falls back to a one-time checkout: with no valid URL of
 // its own it answers 503.

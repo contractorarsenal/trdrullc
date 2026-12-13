@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs" },
+  "devDependencies": { "three": "0.180.0", "esbuild": "0.25.10", "opentype.js": "1.3.4" }
+}

@@ -1,0 +1,115 @@
+<div id="help-modal" class="fixed inset-0 z-[70]">
+  <div id="help-modal-backdrop" class="absolute inset-0"></div>
+  <div class="fixed inset-0 flex items-center justify-center" style="padding:16px;">
+    <div id="help-modal-panel" role="dialog" aria-modal="true" aria-labelledby="help-modal-title" class="relative" style="background:var(--surface-2);border:1px solid var(--line-strong);border-radius:14px;box-shadow:0 32px 64px rgba(0,0,0,0.5);width:100%;max-width:440px;max-height:90vh;overflow-y:auto;">
+      <button id="help-modal-close" type="button" aria-label="Close Live Help" class="absolute flex items-center justify-center rounded-full text-ink2 bg-transparent border-none cursor-pointer z-10" style="top:16px;right:16px;width:36px;height:36px;font-size:18px;">&#10005;</button>
+
+      <div style="padding:clamp(24px,4vw,32px);">
+        <h2 id="help-modal-title" class="tu-h4" style="font-size:20px;margin:0 0 4px;">Live Help</h2>
+        <p class="tu-body-sm" style="margin:0 0 16px;">Tell us what you need help with and our team will reply by email.</p>
+        <div style="background:var(--surface);border-radius:8px;border:1px solid var(--line);padding:12px;margin-bottom:24px;">
+          <p class="tu-fine" style="line-height:1.5;margin:0;">Trader U support will never ask for your seed phrase, private key, or wallet recovery information.</p>
+        </div>
+
+        <!-- STEP 1 -->
+        <div id="help-step-1">
+          <p class="font-mono uppercase" style="letter-spacing:0.1em;font-size:11px;margin:0 0 4px;color:var(--ink3);">Step 1 of 2</p>
+          <h3 class="tu-h4" style="font-size:18px;margin:0 0 16px;">What can we help you with?</h3>
+          <div class="flex flex-col" style="gap:10px;">
+            <button type="button" class="help-option" data-topic="Trouble accessing Trader U" aria-pressed="false" style="width:100%;text-align:left;border-radius:8px;border:1px solid var(--line);background:var(--void);padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;color:var(--ink);">
+              <span>
+                <span class="block font-bold" style="font-size:14px;">Trouble accessing Trader U</span>
+                <span class="block tu-fine" style="margin-top:2px;">Login, Whop access, or missing content</span>
+              </span>
+            </button>
+            <button type="button" class="help-option" data-topic="Billing or checkout" aria-pressed="false" style="width:100%;text-align:left;border-radius:8px;border:1px solid var(--line);background:var(--void);padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;color:var(--ink);">
+              <span>
+                <span class="block font-bold" style="font-size:14px;">Billing or checkout</span>
+                <span class="block tu-fine" style="margin-top:2px;">Payment issues, checkout errors, or charges</span>
+              </span>
+            </button>
+            <button type="button" class="help-option" data-topic="Membership and access" aria-pressed="false" style="width:100%;text-align:left;border-radius:8px;border:1px solid var(--line);background:var(--void);padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;color:var(--ink);">
+              <span>
+                <span class="block font-bold" style="font-size:14px;">Membership and access</span>
+                <span class="block tu-fine" style="margin-top:2px;">Trader U access or upgrading</span>
+              </span>
+            </button>
+            <button type="button" class="help-option" data-topic="Curriculum or community" aria-pressed="false" style="width:100%;text-align:left;border-radius:8px;border:1px solid var(--line);background:var(--void);padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;color:var(--ink);">
+              <span>
+                <span class="block font-bold" style="font-size:14px;">Curriculum or community</span>
+                <span class="block tu-fine" style="margin-top:2px;">Lessons or the Trader U community</span>
+              </span>
+            </button>
+            <button type="button" class="help-option" data-topic="Something else" aria-pressed="false" style="width:100%;text-align:left;border-radius:8px;border:1px solid var(--line);background:var(--void);padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;color:var(--ink);">
+              <span>
+                <span class="block font-bold" style="font-size:14px;">Something else</span>
+                <span class="block tu-fine" style="margin-top:2px;">Anything not covered above</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div id="help-step-2" class="hidden">
+          <button type="button" id="help-back-btn" class="inline-flex items-center font-bold bg-transparent border-none cursor-pointer" style="gap:6px;font-size:12px;margin-bottom:16px;padding:0;color:var(--ink2);">&#8592; Back</button>
+          <p class="font-mono uppercase" style="letter-spacing:0.1em;font-size:11px;margin:0 0 4px;color:var(--ink3);">Step 2 of 2</p>
+          <h3 class="tu-h4" style="font-size:18px;margin:0 0 4px;">Tell us a little more.</h3>
+          <p class="tu-fine" style="margin:0 0 20px;">Topic: <span id="help-selected-topic-label" class="font-bold" style="color:var(--ink);"></span></p>
+
+          <form id="help-form" action="https://api.web3forms.com/submit" method="POST" class="flex flex-col" style="gap:16px;" novalidate>
+            <input type="hidden" name="access_key" value="756759c3-41b4-49a9-9c78-8c23ce4c2e9f">
+            <input type="hidden" name="subject" value="New Trader U Live Help Request">
+            <input type="hidden" name="from_name" value="Trader U Website">
+            <input type="hidden" name="help_topic" id="help-topic">
+            <input type="hidden" name="page_url" id="help-page-url">
+            <input type="checkbox" name="botcheck" style="display:none">
+
+            <div>
+              <label for="help-name" class="block font-bold" style="font-size:12px;margin-bottom:6px;color:var(--ink);">Full name</label>
+              <input required type="text" id="help-name" name="name" class="w-full box-border" style="border-radius:6px;border:1px solid var(--line-strong);padding:10px 14px;font-size:14px;background:var(--void);color:var(--ink);"/>
+            </div>
+            <div>
+              <label for="help-email" class="block font-bold" style="font-size:12px;margin-bottom:6px;color:var(--ink);">Email used for Trader U or checkout</label>
+              <input required type="email" id="help-email" name="email" class="w-full box-border" style="border-radius:6px;border:1px solid var(--line-strong);padding:10px 14px;font-size:14px;background:var(--void);color:var(--ink);"/>
+            </div>
+            <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px;">
+              <div>
+                <label for="help-whop" class="block font-bold" style="font-size:12px;margin-bottom:6px;color:var(--ink);">Whop username <span class="font-normal" style="color:var(--ink3);">(optional)</span></label>
+                <input type="text" id="help-whop" name="whop_username" class="w-full box-border" style="border-radius:6px;border:1px solid var(--line-strong);padding:10px 14px;font-size:14px;background:var(--void);color:var(--ink);"/>
+              </div>
+              <div>
+                <label for="help-order" class="block font-bold" style="font-size:12px;margin-bottom:6px;color:var(--ink);">Order ID <span class="font-normal" style="color:var(--ink3);">(optional)</span></label>
+                <input type="text" id="help-order" name="order_id" class="w-full box-border" style="border-radius:6px;border:1px solid var(--line-strong);padding:10px 14px;font-size:14px;background:var(--void);color:var(--ink);"/>
+              </div>
+            </div>
+            <div>
+              <label for="help-instagram" class="block font-bold" style="font-size:12px;margin-bottom:6px;color:var(--ink);">Instagram username <span class="font-normal" style="color:var(--ink3);">(optional)</span></label>
+              <input type="text" id="help-instagram" name="instagram_username" placeholder="@username" class="w-full box-border" style="border-radius:6px;border:1px solid var(--line-strong);padding:10px 14px;font-size:14px;background:var(--void);color:var(--ink);"/>
+            </div>
+            <div>
+              <label for="help-message" class="block font-bold" style="font-size:12px;margin-bottom:6px;color:var(--ink);">Message</label>
+              <textarea required id="help-message" name="message" rows="4" class="w-full box-border" style="border-radius:6px;border:1px solid var(--line-strong);padding:10px 14px;font-size:14px;background:var(--void);color:var(--ink);font-family:inherit;"></textarea>
+            </div>
+
+            <button type="submit" id="help-submit-btn" class="tu-btn tu-btn-primary w-full disabled:opacity-60" style="gap:8px;">
+              <span id="help-spinner" class="help-spinner hidden inline-block" style="width:15px;height:15px;border:2px solid rgba(255,255,255,0.4);border-top-color:#fff;border-radius:999px;"></span>
+              <span id="help-submit-label">Send help request</span>
+            </button>
+            <p class="tu-fine text-center" style="margin:0;">We'll respond to the email provided.</p>
+            <p id="help-error" class="hidden font-semibold text-center" style="color:#ff6b6b;font-size:14px;margin:0;">We couldn't send your request. Please check your information and try again.</p>
+          </form>
+        </div>
+
+        <!-- SUCCESS -->
+        <div id="help-success" class="hidden text-center" style="padding:24px 0;">
+          <div class="flex items-center justify-center mx-auto" style="width:56px;height:56px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin:0 auto 20px;font-size:24px;">&#10003;</div>
+          <h3 class="tu-h4" style="font-size:20px;margin:0 0 8px;">Request received.</h3>
+          <p class="tu-body-sm" style="margin:0 0 24px;">We've received your message and will reply to the email you provided.</p>
+          <button type="button" id="help-done-btn" class="tu-btn tu-btn-light" style="padding-inline:32px;">Done</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+

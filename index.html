@@ -3,639 +3,752 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Trader U | Memecoin Trading Community &mdash; $299 One Time</title>
-<meta name="description" content="Trader U is a memecoin trading community and education. Learn to spot narratives, track wallets, read the market and manage risk. Full Access is $299, one time.">
-<meta name="theme-color" content="#08080A">
+<title>Trader U 3.0 | Memecoin Trading Community</title>
+<meta name="description" content="Trader U 3.0 is a memecoin trading community and education. Learn to spot narratives, track wallets, read the market and manage risk. Full Access is $299, one time.">
+<meta name="theme-color" content="#070708">
 <link rel="canonical" href="https://traderuinsider.com/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Trader U">
 <meta property="og:url" content="https://traderuinsider.com/">
-<meta property="og:title" content="Everyone sees the pump. Few understand the coin.">
-<meta property="og:description" content="Trader U is a memecoin trading community and education. Learn to spot narratives, track wallets, read the market and manage risk. Full Access is $299, one time.">
+<meta property="og:title" content="Trader U 3.0 | Everyone sees the pump. Few understand the coin.">
+<meta property="og:description" content="Trader U 3.0 is a memecoin trading community and education. Learn to spot narratives, track wallets, read the market and manage risk. Full Access is $299, one time.">
 <meta property="og:image" content="https://traderuinsider.com/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Trader U Full Access", "description": "Trader U is a memecoin trading community and education. Learn to spot narratives, track wallets, read the market and manage risk. Full Access is $299, one time.", "brand": {"@type": "Brand", "name": "Trader U"}, "image": "https://traderuinsider.com/assets/img/og.jpg", "offers": {"@type": "Offer", "price": "299.00", "priceCurrency": "USD", "url": "https://traderuinsider.com/", "availability": "https://schema.org/InStock"}}</script>
-<script>document.documentElement.classList.add('js');window.__rv=setTimeout(function(){document.documentElement.classList.add('failsafe')},4000);</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Trader U Full Access","description":"Trader U 3.0 is a memecoin trading community and education. Learn to spot narratives, track wallets, read the market and manage risk. Full Access is $299, one time.","brand":{"@type":"Brand","name":"Trader U"},"image":"https://traderuinsider.com/assets/img/og.jpg","offers":{"@type":"Offer","price":"299.00","priceCurrency":"USD","url":"https://traderuinsider.com/","availability":"https://schema.org/InStock"}}</script>
+<script>document.documentElement.classList.add('js');window.__safe=setTimeout(function(){document.documentElement.classList.add('failsafe')},3500);</script>
+<link rel="preload" href="/assets/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:Anton;src:url(/assets/fonts/anton-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url(/assets/fonts/barlow-600.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Geist;src:url(/assets/fonts/geist-400.woff2) format('woff2');font-weight:400 500;font-display:swap}
+@font-face{font-family:Geist;src:url(/assets/fonts/geist-600.woff2) format('woff2');font-weight:600 700;font-display:swap}
+
+/* ── Design system ── */
 :root{
-  --bg:#08080A; --bg2:#101013; --bg3:#17171B; --paper:#F4F1EA;
-  --ink:#F7F5F0; --ink-2:#B5B2AA; --ink3:#86837C;
-  --accent:#FF5A36; --accent-hover:#FF7A5C; --accent-soft:rgba(255,90,54,.13); --black:#08080A;
-  --line:rgba(255,255,255,.13); --line-strong:rgba(255,255,255,.26);
-  --void:#0F0F11; --surface:#131315; --surface-2:#1A1A1D; --ink2:#B5B2AA;
+  --black:#070708; --coal:#0E0E10; --steel:#17171A; --paper:#ECE8E0; --white:#F5F3EE; --grey:#A9A69F; --dim:#77746E;
+  --orange:#FF5A36; --orange-hi:#FF7C5C;
+  --line:rgba(255,255,255,.14); --line-2:rgba(255,255,255,.28);
   --display:'Anton','Arial Narrow',Impact,sans-serif;
-  --font:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --mono:'Geist Mono',ui-monospace,Menlo,monospace;
-  --font-heading:var(--font); --font-body:var(--font); --font-mono:var(--mono);
-  /* spacing system */
-  --max:1312px; --pad:22px;
-  --sec:clamp(56px,16vw,72px);
-  --gap-text:18px; --gap-cta:26px; --gap-block:36px; --card-pad:24px; --btn-h:58px;
-  --sticky-h:0px;
+  --label:'Barlow Condensed','Arial Narrow',sans-serif;
+  --text:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --accent:var(--orange); --accent-soft:rgba(255,90,54,.14); --ink:var(--white); --ink-2:var(--grey); --ink2:var(--grey); --ink3:var(--dim);
+  --bg3:var(--steel); --mono:var(--label); --void:var(--coal); --surface:#131315; --surface-2:#1A1A1D;
+  --font:var(--text); --font-heading:var(--text); --font-body:var(--text); --font-mono:var(--label);
+  --max:1360px; --pad:22px; --sec:clamp(72px,18vw,96px); --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:64px;
+  --nav:62px; --sticky-h:0px;
 }
-@media(min-width:700px){:root{--pad:40px;--sec:clamp(72px,10vw,96px);--gap-text:20px;--gap-cta:30px;--gap-block:48px;--card-pad:32px}}
-@media(min-width:1100px){:root{--pad:64px;--sec:clamp(96px,8vw,128px);--gap-text:24px;--gap-cta:32px;--gap-block:56px;--card-pad:40px}}
+@media(min-width:700px){:root{--pad:40px;--sec:112px;--s4:48px;--s5:80px}}
+@media(min-width:1100px){:root{--pad:64px;--sec:clamp(128px,11vw,176px);--s4:56px;--s5:104px;--nav:70px}}
+
 *,*::before,*::after{box-sizing:border-box}
-p{text-wrap:pretty}
-h3{text-wrap:balance}
-html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%;background:var(--bg);color-scheme:dark}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
-/* faint film grain so large black areas are not flat */
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:45;opacity:.055;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav);-webkit-text-size-adjust:100%;background:var(--black);color-scheme:dark}
+body{margin:0;background:var(--black);color:var(--white);font:400 17px/1.6 var(--text);-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3,p,ul,ol,figure,blockquote{margin:0;padding:0}
 ul,ol{list-style:none}
+p{text-wrap:pretty}
 a{color:inherit}
 img,video{display:block;max-width:100%;height:auto}
 button,input,textarea,select{font:inherit;color:inherit}
 button{background:transparent;border:0;padding:0;cursor:pointer}
-::selection{background:var(--accent);color:var(--black)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.skip-link{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--accent);color:var(--black);padding:10px 16px;font-weight:600}
+::selection{background:var(--orange);color:var(--black)}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.skip-link{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--orange);color:var(--black);padding:10px 16px;font-weight:600}
 .skip-link:focus{left:8px}
 .wrap{max-width:calc(var(--max) + 2 * var(--pad));margin:0 auto;padding-inline:var(--pad)}
 .sec{padding-block:var(--sec);position:relative}
-.d{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.005em;line-height:.93;text-wrap:balance}
-.d em{font-style:normal;color:var(--accent)}
-.h2{font-size:clamp(46px,8vw,118px)}
-.kicker{font:500 12px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
-.sub{font-size:clamp(17px,1.5vw,20px);color:var(--ink-2);max-width:44ch;margin-top:var(--gap-text)}
-.fine{font:400 12px/1.6 var(--mono);color:var(--ink3)}
+br.m{display:inline}
+@media(min-width:760px){br.m{display:none}}
 
-/* buttons: hard-edged with a cut corner */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:var(--btn-h);padding:0 30px;font:600 15px/1 var(--font);letter-spacing:.09em;text-transform:uppercase;text-decoration:none;white-space:nowrap;cursor:pointer;border:0;
-  clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%);
-  transition:background-color .18s,color .18s,transform .18s}
-.btn-go{background:var(--accent);color:var(--black)}
-.btn-go:hover{background:var(--accent-hover)}
-.btn-line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-strong);clip-path:none}
-.btn-line:hover{box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent)}
-.btn-ink{background:var(--black);color:var(--ink)}
-.btn-ink:hover{background:#1f1f24}
-.btn:hover{transform:translateY(-2px)}
-.btn:active{transform:scale(.98)}
+/* ── Type ── */
+h1,.mega,.giant,.title{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.92;letter-spacing:.002em}
+h1 em,.mega em,.giant em,.title em{font-style:normal;color:var(--orange)}
+.line{display:block;overflow:hidden;padding:.06em 0 .02em;margin:-.06em 0 -.02em}
+.line>span{display:block}
+.giant{font-size:clamp(52px,12.6vw,200px)}
+.giant.small{font-size:clamp(46px,9.4vw,132px)}
+.mega{font-size:clamp(42px,11vw,150px)}
+@media(max-width:759px){.beat{padding-bottom:calc(112px + env(safe-area-inset-bottom))}.beat.hero{padding-bottom:calc(var(--s3) + env(safe-area-inset-bottom))}.beat.tall .beat-in{padding-bottom:calc(104px + env(safe-area-inset-bottom))}}
+.title{font-size:clamp(56px,13vw,184px)}
+.eyebrow{font:600 15px/1 var(--label);letter-spacing:.3em;text-transform:uppercase;color:var(--grey);margin-bottom:var(--s3)}
+.eyebrow b{color:var(--black);background:var(--orange);padding:2px 7px 1px;letter-spacing:.06em}
+.lead{font-size:clamp(18px,1.6vw,23px);line-height:1.5;color:var(--grey);max-width:40ch;margin-top:var(--s3)}
+.risk{border-left:3px solid var(--orange);padding-left:var(--s2);max-width:74ch;font-size:14px;color:var(--grey);margin-top:var(--s4)}
+.note{font-size:15px;color:var(--grey);margin-top:var(--s3)}
+
+/* ── Buttons ── */
+.btn{--mx:0px;--my:0px;position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 30px;overflow:hidden;isolation:isolate;
+  font:600 19px/1 var(--label);letter-spacing:.13em;text-transform:uppercase;text-decoration:none;white-space:nowrap;border:0;cursor:pointer;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 15px),calc(100% - 15px) 100%,0 100%);transform:translate(var(--mx),var(--my));transition:transform .25s cubic-bezier(.2,.8,.2,1),color .2s,background-color .2s}
+.btn span{display:inline-flex;align-items:center;gap:11px}
+.btn i{font-style:normal;opacity:.7}
+.btn b{font:400 23px/1 var(--display);letter-spacing:.03em}
+.btn::after{content:"";position:absolute;inset:-20% auto -20% -60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);z-index:-1;transition:left .55s ease}
+.btn:hover::after{left:130%}
+.btn:active{transform:translate(var(--mx),var(--my)) scale(.98)}
 .btn:focus-visible{clip-path:none}
-.btn .p{font-family:var(--display);font-weight:400;font-size:21px;letter-spacing:.02em}
+.btn-go{background:var(--orange);color:var(--black)}
+.btn-go:hover{background:var(--orange-hi)}
+.btn-line{background:rgba(7,7,8,.45);color:var(--white);box-shadow:inset 0 0 0 1px var(--line-2);clip-path:none}
+.btn-line:hover{box-shadow:inset 0 0 0 1px var(--orange);color:var(--orange)}
+.btn-ink{background:var(--black);color:var(--white)}
+.btn-sm{min-height:42px;padding:0 18px;font-size:16px}
+.btn-sm b{font-size:18px}
 
-/* nav */
-#site-nav{position:fixed;inset:0 0 auto;z-index:50;padding-top:env(safe-area-inset-top);background:linear-gradient(rgba(8,8,10,.92),rgba(8,8,10,.6));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid transparent}
-#site-nav.nav-solid{border-bottom-color:var(--line);background:rgba(8,8,10,.94)}
-.nav-in{height:66px;display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:calc(var(--max) + 2 * var(--pad));margin:0 auto;padding-inline:var(--pad)}
-.brand{font:400 25px/1 var(--display);text-transform:uppercase;text-decoration:none;letter-spacing:.03em}
-.brand b{color:var(--accent);font-weight:400}
-.nav-links{display:none;gap:34px;font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
-.nav-links a{text-decoration:none;padding:8px 0}
-.nav-links a:hover{color:var(--accent)}
+/* ── Navigation ── */
+#nav{position:fixed;inset:0 0 auto;z-index:50;padding-top:env(safe-area-inset-top);background:linear-gradient(rgba(7,7,8,.9),rgba(7,7,8,0));transition:background-color .3s,box-shadow .3s}
+#nav.solid{background:rgba(7,7,8,.93);box-shadow:0 1px 0 var(--line)}
+.nav-in{height:var(--nav);display:flex;align-items:center;justify-content:space-between;gap:var(--s3);max-width:calc(var(--max) + 2 * var(--pad));margin:0 auto;padding-inline:var(--pad)}
+.brand{display:inline-flex;align-items:center;gap:6px;font:400 23px/1 var(--display);text-transform:uppercase;text-decoration:none;letter-spacing:.03em;white-space:nowrap}
+.brand b{color:var(--orange);font-weight:400}
+.brand em{font-style:normal;background:var(--white);color:var(--black);padding:2px 5px 3px;font-size:17px}
+.nav-links{display:none;gap:34px;font:600 14px/1 var(--label);letter-spacing:.22em;text-transform:uppercase;color:var(--grey)}
+.nav-links a{text-decoration:none;padding:10px 0}
+.nav-links a:hover{color:var(--white)}
 .nav-right{display:flex;align-items:center;gap:6px}
-.nav-right .btn{min-height:42px;padding:0 18px;font-size:13px}
-.burger{width:44px;height:44px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px}
-.burger span{width:24px;height:2px;background:var(--ink)}
-@media(min-width:980px){.nav-links{display:flex}.burger{display:none}}
-#mobile-menu{position:fixed;inset:0;z-index:60;visibility:hidden;opacity:0;transition:opacity .25s,visibility 0s .25s}
-#mobile-menu.open{visibility:visible;opacity:1;transition:opacity .25s}
-#mobile-menu-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.6)}
-#mobile-menu-panel{position:absolute;inset:0;background:var(--bg);display:flex;flex-direction:column;padding:env(safe-area-inset-top) var(--pad) calc(24px + env(safe-area-inset-bottom));overflow:auto}
-.mm-head{height:66px;display:flex;align-items:center;justify-content:space-between;flex:0 0 auto}
-.mm-close{width:44px;height:44px;margin-right:-10px;font-size:20px}
-.mm-links{display:flex;flex-direction:column;flex:1}
-.mm-links a.mobile-link{font:400 40px/1 var(--display);text-transform:uppercase;text-decoration:none;padding:18px 0;border-bottom:1px solid var(--line)}
-.mm-links .btn{margin-top:auto;width:100%}
+.burger{width:44px;height:44px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:7px;margin-right:-6px}
+.burger span{width:26px;height:2px;background:var(--white)}
+.burger span+span{width:18px}
+@media(max-width:359px){.nav-in{gap:8px}.nav-right{gap:2px}.nav-right .btn{padding:0 9px;font-size:14px;letter-spacing:.06em}.nav-right .btn span{gap:6px}.nav-right .btn i{display:none}.brand{font-size:19px;gap:4px}.brand em{font-size:14px}.burger{width:40px}}
+@media(min-width:1040px){.nav-links{display:flex}.burger{display:none}}
+dialog{color:var(--white)}
+#menu{width:100%;max-width:100%;height:100%;max-height:100%;margin:0;border:0;padding:env(safe-area-inset-top) var(--pad) calc(24px + env(safe-area-inset-bottom));background:var(--black)}
+#menu[open]{display:flex;flex-direction:column}
+.menu-head{height:var(--nav);display:flex;align-items:center;justify-content:space-between;flex:0 0 auto}
+.menu-head button{width:44px;height:44px;font-size:20px;margin-right:-10px}
+.menu-links{flex:1;display:flex;flex-direction:column;justify-content:center}
+.menu-links a{font:400 clamp(40px,12vw,64px)/1 var(--display);text-transform:uppercase;text-decoration:none;padding:14px 0;border-bottom:1px solid var(--line)}
+
+/* ── The journey: one canvas, native scroll ── */
+#journey{position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100lvh;margin-bottom:-100vh;margin-bottom:-100lvh;overflow:hidden;z-index:0;background:radial-gradient(60% 40% at 66% 40%,#23130f,var(--black) 70%)}
+.backdrop,.stage canvas,.vignette{position:absolute;inset:0;width:100%;height:100%}
+.backdrop{background:center/cover no-repeat;transition:opacity .6s}
+.backdrop video{width:100%;height:100%;object-fit:cover}
+.stage canvas{opacity:0;transition:opacity .5s}
+.live .stage canvas{opacity:1}
+.live .backdrop{opacity:0}
+.vignette{background:linear-gradient(0deg,rgba(7,7,8,.9) 0%,rgba(7,7,8,.45) 24%,transparent 50%);pointer-events:none}
+.beat{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;padding-bottom:calc(var(--s4) + 40px)}
+.beat.tall{min-height:170vh;min-height:170svh;align-items:flex-start}
+.beat.tall .beat-in{position:sticky;top:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:calc(var(--s5))}
+.beat>.wrap{width:100%}
+.beat-in p{max-width:36ch;margin-top:var(--s3);font-size:clamp(17px,1.5vw,21px);color:#D9D5CD;text-shadow:0 2px 18px #000}
+.beat .mega{text-shadow:0 8px 40px rgba(0,0,0,.75)}
+.beat.right .beat-in{display:flex;flex-direction:column;align-items:flex-end;text-align:right}
+.beat.center .beat-in{display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;min-height:calc(100svh - var(--nav) - 110px)}
+.beat.center .beat-in p{max-width:none;margin:0}
+.zero .eyebrow{font-size:clamp(20px,3vw,34px)}
+.hint{font:600 14px/1 var(--label)!important;letter-spacing:.3em;text-transform:uppercase}
 
 /* hero */
-.hero{position:relative;padding:calc(98px + env(safe-area-inset-top)) 0 56px;overflow:hidden}
-@media(min-width:760px){.hero{min-height:min(100svh,940px);display:flex;align-items:center;padding-bottom:64px}}
-.hero-bg{position:absolute;inset:0;overflow:hidden}
-.hero-bg video{width:100%;height:100%;object-fit:cover;opacity:.55;filter:grayscale(.7) contrast(1.15)}
-.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(8,8,10,.74) 48%,rgba(8,8,10,.3) 100%),linear-gradient(0deg,var(--bg),transparent 50%)}
-.hero .wrap{position:relative;width:100%}
-.hero h1{font-size:clamp(46px,13.4vw,84px)}
-.hero h1 span{display:block}
-.hero h1 .l2{color:var(--accent);margin-top:.08em}
-@media(min-width:760px){.hero h1{font-size:clamp(62px,8.4vw,122px);white-space:nowrap}.hero h1 br{display:none}}
-.hero-row{display:grid;gap:40px}
-.hero .sub{color:#D6D3CB;margin-top:var(--gap-text);max-width:46ch}
-.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:var(--gap-cta)}
-.hero-cta .btn{flex:1 1 100%}
-@media(min-width:560px){.hero-cta .btn{flex:0 0 auto}}
-.micro{margin-top:16px;font:400 14px/1.6 var(--font);color:var(--ink-2)}
-.alt{margin-top:8px;font-size:15px}
-.alt a{display:inline-block;padding:10px 0;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:5px}
-.alt a:hover{color:var(--accent)}
-.hero-side{display:none}
-@media(min-width:1080px){
-  .hero-row{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px}
-  .hero-side{display:block;position:relative;min-height:320px;margin-top:30px}
-  .hero-side figure{position:absolute;width:70%;max-width:360px;border:1px solid var(--line-strong);background:#000;box-shadow:0 30px 60px -20px #000}
-  .hero-side img{width:100%}
-  .hero-side figure:nth-child(1){top:0;left:0;transform:rotate(-5deg)}
-  .hero-side figure:nth-child(2){top:92px;right:0;transform:rotate(3.5deg)}
-  .hero-side figcaption{position:absolute;right:0;bottom:-30px;white-space:nowrap}
-  .hero-side figure:nth-child(1) figcaption{display:none}
+.hero{padding:calc(var(--nav) + env(safe-area-inset-top)) 0 calc(var(--s3) + env(safe-area-inset-bottom))}
+.hero-in{display:flex;flex-direction:column}
+.lockup{display:flex;align-items:center;gap:10px;font:400 clamp(20px,2.4vw,32px)/1 var(--display);text-transform:uppercase;letter-spacing:.04em;margin-bottom:var(--s2)}
+.lockup b{font-weight:400;background:var(--orange);color:var(--black);padding:3px 8px 4px}
+.lockup span{font:600 13px/1 var(--label);letter-spacing:.3em;color:var(--grey);border-left:1px solid var(--line-2);padding-left:12px}
+h1{font-size:clamp(40px,13.1vw,96px);text-shadow:0 8px 40px rgba(0,0,0,.8)}
+@media(min-width:760px){h1{font-size:clamp(62px,8.4vw,128px);white-space:nowrap}}
+.hero-row{display:grid;gap:var(--s2);margin-top:var(--s2)}
+.hero-sub{font-size:16px;line-height:1.55;color:#D9D5CD;text-shadow:0 2px 14px #000}
+.hero-btns{display:grid;gap:10px}
+.hero-btns .btn{min-height:54px;width:100%}
+.hero-alt{display:block;margin-top:6px;padding:8px 0;font-size:14px;line-height:1.45;color:var(--grey);text-decoration:none;text-align:center}
+.hero-alt b{display:block;font-weight:500;color:var(--white);text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:4px}
+/* portrait: keep a clear field above the type for the coin */
+@media(max-width:759px){.hero-in{padding-top:max(150px,30svh)}.lockup{margin-bottom:12px}}
+@media(max-width:759px) and (max-height:720px){.hero-in{padding-top:max(110px,22svh)}.hero-act{order:-1}.lockup{margin-bottom:10px}.hero-sub{margin-top:var(--s1)}}
+@media(min-width:760px){
+  .hero{align-items:flex-end;padding-bottom:var(--s4)}
+  .hero-row{grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:var(--s4);margin-top:var(--s3)}
+  .hero-sub{font-size:clamp(17px,1.4vw,20px)}
+  .hero-btns{grid-template-columns:auto auto}
+  .hero-alt{text-align:left}
+  .hero-alt b{display:inline}
 }
 
-/* tape */
-.tape-wrap{overflow:hidden;padding:6px 0;margin:-6px 0;position:relative;z-index:2}
-.tape{background:var(--accent);color:var(--black);overflow:hidden;white-space:nowrap;padding:12px 0;transform:rotate(-1.4deg) scale(1.03);position:relative;z-index:2}
-.tape-track{display:inline-flex;animation:tape 34s linear infinite}
-.tape span{font:400 clamp(20px,2.6vw,34px)/1.1 var(--display);text-transform:uppercase;padding-right:28px}
-.tape span::after{content:"///";padding-left:28px;opacity:.55}
-@keyframes tape{to{transform:translateX(-50%)}}
+/* ── Ticker ── */
+.after{position:relative;z-index:2;background:var(--black)}
+.ticker{overflow:hidden;background:var(--orange);color:var(--black);white-space:nowrap}
+.ticker div{display:inline-flex;animation:tick 36s linear infinite}
+.ticker span{font:400 clamp(22px,3vw,40px)/1 var(--display);text-transform:uppercase;padding:16px 0 15px;display:inline-flex;align-items:center}
+.ticker span::after{content:"";width:34px;height:8px;margin:0 30px;background:var(--black);transform:skewX(-35deg)}
+@keyframes tick{to{transform:translateX(-50%)}}
 
-/* proof rail */
-.head-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px}
-.rail-btns{display:none;gap:8px}
-.rail-btns button{width:52px;height:52px;border:1px solid var(--line-strong);font-size:20px}
-.rail-btns button:hover{border-color:var(--accent);color:var(--accent)}
-@media(min-width:900px){.rail-btns{display:flex}}
-.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:var(--gap-block);padding:0 max(var(--pad),calc((100% - var(--max)) / 2)) 18px;scroll-padding-inline:max(var(--pad),calc((100% - var(--max)) / 2));scrollbar-width:none;overscroll-behavior-x:contain}
+/* ── Era reveal ── */
+.era{padding-bottom:0;background:radial-gradient(70% 40% at 80% 0,rgba(255,90,54,.16),transparent 70%)}
+.era-row{display:grid;gap:var(--s4);margin-top:var(--s4)}
+.era-row .lead{margin:0;font-size:clamp(20px,2.2vw,32px);color:var(--white);line-height:1.4}
+.index li{border-top:1px solid var(--line)}
+.index li:last-child{border-bottom:1px solid var(--line)}
+.index a{display:flex;align-items:baseline;gap:18px;padding:13px 0;font:600 clamp(20px,2vw,28px)/1.1 var(--label);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:padding .25s,color .25s}
+.index i{font-style:normal;font-size:14px;color:var(--orange)}
+.index a:hover{color:var(--orange);padding-left:12px}
+@media(min-width:900px){.era-row{grid-template-columns:1.1fr .9fr;align-items:start;gap:var(--s5)}}
+.film{margin-top:var(--s5);background:#000;overflow:hidden}
+.film video{width:100%;aspect-ratio:16/9;object-fit:cover}
+@media(min-width:1100px){.film video{max-height:90vh}}
+
+/* ── Chapters ── */
+.chapter{padding-block:var(--sec);position:relative}
+.ch-head{position:relative;margin-bottom:var(--s4)}
+.num{font:400 clamp(20px,2.4vw,30px)/1 var(--display);color:var(--orange);margin-bottom:var(--s2)}
+.num::after{content:" / 05";color:var(--dim)}
+.who{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:var(--s3);font:600 14px/1 var(--label);letter-spacing:.2em;text-transform:uppercase;color:var(--grey)}
+.who span{margin-right:4px}
+.who b{font-weight:600;padding:8px 11px 7px;border:1px solid var(--line-2);color:var(--white)}
+.who b.full{background:var(--orange);border-color:var(--orange);color:var(--black)}
+.who b.sep{border-style:dashed}
+.ch-intro{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s3)}
+.ch-intro .lead{margin:0}
+.arrows{display:none;gap:8px}
+.arrows button{width:58px;height:58px;border:1px solid var(--line-2);font-size:22px}
+.arrows button:hover{background:var(--orange);border-color:var(--orange);color:var(--black)}
+@media(min-width:900px){.arrows{display:flex}}
+
+@media(min-width:900px){.chapter:not(.community) .title .line{display:inline-block;margin-right:.22em}.title{font-size:clamp(72px,9.6vw,156px)}}
+/* 01 education: paper, editorial */
+.edu{background:var(--paper);color:var(--black)}
+.edu .num{color:#B03210}
+.edu .num::after{color:#8B877F}
+.edu .who{color:#55524C}
+.edu .who b.full{background:var(--black);border-color:var(--black);color:var(--white)}
+.modules li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px var(--s2);padding:var(--s3) 0;border-top:2px solid var(--black);position:relative;isolation:isolate}
+.modules li:last-child{border-bottom:2px solid var(--black)}
+.modules i{font:400 20px/1.3 var(--display);font-style:normal;color:#B03210}
+.modules h3{font:400 clamp(30px,6.4vw,92px)/.98 var(--display);text-transform:uppercase}
+.modules p{grid-column:2;color:#3E3C37}
+.modules li::before{content:"";position:absolute;inset:0 calc(-1 * var(--pad));background:var(--orange);transform:scaleY(0);transform-origin:bottom;transition:transform .3s cubic-bezier(.2,.7,.2,1);z-index:-1}
+@media(min-width:980px){.modules li{grid-template-columns:90px minmax(0,1.5fr) minmax(0,.8fr);align-items:center;gap:var(--s4)}.modules p{grid-column:3}}
+@media(hover:hover) and (min-width:980px){.modules li:hover::before{transform:scaleY(1)}.modules li:hover :is(i,p){color:var(--black)}}
+.edu .note{color:#55524C}
+
+/* 02 calls + media rails */
+.calls{background:var(--black)}
+.rail{display:flex;align-items:flex-start;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:var(--s4);padding:0 max(var(--pad),calc((100% - var(--max)) / 2));scroll-padding-inline:max(var(--pad),calc((100% - var(--max)) / 2));cursor:grab}
 .rail::-webkit-scrollbar{display:none}
-.shot{flex:0 0 min(86vw,540px);scroll-snap-align:start}
-.shot button{display:block;width:100%;position:relative;background:#000;border:1px solid var(--line);cursor:zoom-in}
-.shot button::after{content:"Tap to expand";position:absolute;right:0;bottom:0;background:var(--black);font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:8px 10px;color:var(--ink-2)}
-.shot button:hover{border-color:var(--accent)}
-.shot img{width:100%;aspect-ratio:8/4.6;object-fit:contain}
-.shot p{margin-top:12px;display:flex;justify-content:space-between;gap:12px;font:500 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2)}
-.shot p b{color:var(--accent);font-weight:500}
-.risk{border-left:3px solid var(--accent);padding:4px 0 4px 16px;max-width:70ch;font-size:14px;line-height:1.55;color:var(--ink-2);margin-top:24px}
+.rail.drag{cursor:grabbing;scroll-snap-type:none}
+.tile{flex:0 0 auto;scroll-snap-align:start}
+.tile button{display:block;position:relative;width:100%;overflow:hidden;background:#000;cursor:pointer;border:1px solid var(--line)}
+.tile img,.tile video{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.tile button:hover :is(img,video){transform:scale(1.05)}
+.tile figcaption{display:flex;flex-direction:column;gap:2px;margin-top:var(--s2)}
+.tile figcaption b{font:400 28px/1 var(--display);text-transform:uppercase}
+.tile figcaption span{font-size:14px;color:var(--grey)}
+.tile figcaption em{font:600 15px/1.4 var(--label);font-style:normal;letter-spacing:.18em;text-transform:uppercase;color:var(--orange)}
+.card{width:min(82vw,720px)}
+.card button{aspect-ratio:16/9}
+.reel .wide{width:min(82vw,760px)}
+.reel .tall{width:min(64vw,330px)}
+.reel .wide button{aspect-ratio:16/9;height:min(46.1vw,427px)}
+.reel .tall button{aspect-ratio:9/16;height:min(113.8vw,586px)}
+@media(min-width:900px){.reel .wide button{height:520px;width:924px;max-width:70vw}.reel .wide{width:auto}.reel .tall{width:auto}.reel .tall button{height:520px;width:293px}}
+.play{position:absolute;left:14px;bottom:14px;background:var(--orange);color:var(--black);font:600 15px/1 var(--label);letter-spacing:.2em;text-transform:uppercase;padding:11px 16px 10px}
+.play::before{content:"";display:inline-block;border-left:9px solid;border-block:6px solid transparent;margin-right:9px}
 
-/* video */
-.band,.watch{background:var(--bg2);border-block:1px solid var(--line)}
-.watch .wrap{display:grid;gap:36px}
-@media(min-width:1040px){.watch .wrap{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);grid-template-areas:"copy screen" "cta screen";grid-template-rows:1fr 1fr;gap:var(--gap-cta) 56px}.watch .wrap>div:first-child{grid-area:copy;align-self:end}.watch .screen{grid-area:screen;align-self:center}.watch .watch-cta{grid-area:cta;align-self:start}}
-.screen{position:relative;aspect-ratio:16/9;background:#000;border:1px solid var(--line-strong)}
-.screen video{width:100%;height:100%;object-fit:cover}
-.watch .btn{width:100%}
-@media(min-width:1040px){.watch .h2{font-size:clamp(52px,5.2vw,76px)}}
-@media(min-width:560px){.watch .btn{width:auto}}
-
-/* day inside: sticky stage with a step list */
-.day .wrap{display:grid;gap:40px;margin-top:0}
-@media(min-width:980px){.day .wrap{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:72px;align-items:start}}
-.stage{position:sticky;top:66px;z-index:3;background:var(--bg);padding:12px 0;align-self:start}
-@media(min-width:980px){.stage{top:108px;padding:0}}
-.stage-frame{position:relative;aspect-ratio:8/4.6;background:#000;border:1px solid var(--line-strong);overflow:hidden}
-.stage-panel{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:clamp(18px,4vw,40px);opacity:0;transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1);transform:translateY(14px);pointer-events:none}
-.stage-panel.on{opacity:1;transform:none}
-.stage-panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.stage-panel .big{font:400 clamp(34px,6vw,76px)/.95 var(--display);text-transform:uppercase}
-.stage-panel .big em{font-style:normal;color:var(--accent)}
-.stage-panel .tag{font:500 11px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);margin-bottom:12px}
-.stage-meter{display:flex;gap:4px;margin-top:10px}
-.stage-meter i{height:3px;flex:1;background:var(--line)}
-.stage-meter i.on{background:var(--accent)}
-.steps-list li{border-top:1px solid var(--line);padding:30px 0 34px;opacity:.38;transition:opacity .3s}
-.steps-list li.on{opacity:1}
-@media(min-width:980px){.steps-list li{min-height:26vh;padding:40px 0}}
-.steps-list .t{font:500 12px/1 var(--mono);letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
-.steps-list h3{font:400 clamp(32px,4vw,52px)/1 var(--display);text-transform:uppercase;margin:14px 0 10px}
-.steps-list p{color:var(--ink-2);max-width:46ch}
-
-/* breakdowns: paper, editorial */
-.plays{background:var(--paper);color:var(--black)}
-.plays .kicker{color:#B7321A}
-.plays .d em{color:#E64623}
-.plays .sub{color:#46443F}
-.case{display:grid;gap:28px;margin-top:var(--gap-block);border-top:3px solid var(--black);padding-top:28px}
-@media(min-width:980px){.case{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px}}
-.case button{display:block;background:#000;cursor:zoom-in;width:100%}
-.case img{width:100%;height:auto}
-.case dl{margin:0}
-.case dl div{padding:14px 0;border-bottom:1px solid rgba(8,8,10,.18)}
-.case dt{font:500 11px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#B7321A}
-.case dd{margin:4px 0 0;font-size:18px;line-height:1.45}
-.case h3{font:400 clamp(44px,6vw,84px)/.95 var(--display);text-transform:uppercase;margin-bottom:8px}
-.plays .note{margin-top:14px;font:400 12px/1.6 var(--mono);color:#5A574F}
-.ledger{margin-top:80px;border-top:3px solid var(--black)}
-.ledger li{border-bottom:1px solid rgba(8,8,10,.22)}
-.ledger button{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:16px;align-items:center;width:100%;text-align:left;padding:18px 0;cursor:zoom-in}
-@media(min-width:760px){.ledger button{grid-template-columns:200px minmax(0,.55fr) minmax(0,1fr) auto;gap:32px}}
-.ledger img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
-.ledger .n{font:400 clamp(24px,3vw,40px)/1 var(--display);text-transform:uppercase}
-.ledger .s{display:none;color:#46443F;font-size:15px;line-height:1.45}
-@media(min-width:760px){.ledger .s{display:block}}
-.ledger .x{font:400 clamp(30px,4.6vw,62px)/1 var(--display);color:#E64623;text-align:right}
-.ledger button:hover .n{color:#B7321A}
-
-/* curriculum */
-.learn ol{margin-top:var(--gap-block);border-top:1px solid var(--line-strong)}
-.learn li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:6px 18px;padding:28px 0;border-bottom:1px solid var(--line-strong);position:relative;isolation:isolate}
-@media(min-width:900px){.learn li{grid-template-columns:120px minmax(0,1fr) minmax(0,.85fr);gap:32px;align-items:baseline;padding:34px 0}}
-.learn li::before{content:"";position:absolute;inset:0 calc(-1 * var(--pad));background:var(--accent);transform:scaleY(0);transform-origin:bottom;transition:transform .28s cubic-bezier(.2,.7,.2,1);z-index:-1}
-.learn .n{font:500 13px/1 var(--mono);color:var(--accent)}
-.learn h3{font:400 clamp(34px,5.4vw,76px)/.95 var(--display);text-transform:uppercase}
-.learn p{grid-column:2;color:var(--ink-2)}
-@media(min-width:900px){.learn p{grid-column:3}}
-@media(hover:hover) and (min-width:900px){
-  .learn li:hover::before{transform:scaleY(1)}
-  .learn li:hover :is(h3,p,.n){color:var(--black)}
-}
-
-/* discord */
-.inside{background:var(--bg2);border-block:1px solid var(--line)}
-.inside-grid{display:grid;gap:56px;margin-top:var(--gap-block)}
-@media(min-width:980px){.inside-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:80px;align-items:start}}
-.channels li{border-top:1px solid var(--line);padding:22px 0}
-.channels li:last-child{border-bottom:1px solid var(--line)}
-.channels h3{font:500 clamp(22px,2.8vw,34px)/1.2 var(--mono);letter-spacing:-.02em}
-.channels h3::before{content:"#";color:var(--accent);margin-right:12px}
-.channels p{color:var(--ink-2);margin-top:6px}
-.founder img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;filter:contrast(1.08) saturate(.85)}
-.founder blockquote{margin-top:-44px;position:relative;margin-inline:16px 0;background:var(--accent);color:var(--black);padding:22px 24px;font:500 18px/1.45 var(--font)}
-.founder figcaption{margin-top:12px;font:500 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
-
-/* member videos */
-.voices-wrap{display:grid;gap:var(--gap-block)}
-.voices-grid{display:grid;grid-auto-flow:column;grid-auto-columns:min(76vw,340px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * var(--pad));padding:0 var(--pad) 8px;scroll-padding-inline:var(--pad);scrollbar-width:none;min-width:0}
-.voices-grid::-webkit-scrollbar{display:none}
-@media(min-width:700px){.voices-grid{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,340px));justify-content:start;gap:24px;overflow:visible;margin:0;padding:0}}
-@media(min-width:980px){.voices-wrap{grid-template-columns:minmax(0,1fr) auto;align-items:center}.voices-grid{grid-template-columns:repeat(2,clamp(220px,21vw,300px))}.voices-wrap .h2{font-size:clamp(46px,5.4vw,84px)}}
-.voice{scroll-snap-align:center}
-.voice video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000;border:1px solid var(--line-strong)}
-.voice figcaption{margin-top:12px;font:500 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
-
-/* offer: two plans, Full Access dominant and first in source order */
-.offer{background:var(--bg);border-top:1px solid var(--line)}
-.plans{display:grid;gap:16px;margin-top:var(--gap-block)}
-.plan{display:flex;flex-direction:column;padding:var(--card-pad);border:1px solid var(--line-strong);background:var(--bg2);scroll-margin-top:12px}
-.plan-full{border:2px solid var(--accent);background:radial-gradient(120% 60% at 0 0,rgba(255,90,54,.2),transparent 70%),var(--bg3);box-shadow:0 40px 90px -50px rgba(255,90,54,.55)}
-.plan-label{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:28px;font:500 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
-.plan-full .plan-label{color:var(--accent)}
-.plan-label b{background:var(--accent);color:var(--black);font-weight:500;padding:8px 10px}
-.price{font:400 clamp(84px,22vw,116px)/1 var(--display);margin-top:var(--gap-text)}
-.plan-full .price{font-size:clamp(128px,37vw,208px);color:var(--accent)}
-.term{font:500 13px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;margin-top:12px}
-.plan-intro{margin-top:var(--gap-cta);padding-top:var(--gap-cta);border-top:1px solid var(--line)}
-.plan-intro h3{font:400 clamp(32px,3.6vw,48px)/1.02 var(--display);text-transform:uppercase}
-.plan-intro p{color:var(--ink-2);margin-top:var(--gap-text);max-width:44ch}
-.plan-list{margin-top:var(--gap-cta);flex:1}
-.plan-list li{display:flex;gap:14px;padding:7px 0;line-height:1.45}
-.plan-list li::before{content:"+";color:var(--accent);font:400 20px/1.15 var(--display);width:10px;flex:0 0 10px}
-.plan-list .no li{color:var(--ink3)}
-.plan-list .no li::before{content:"\2013";color:var(--ink3)}
-.plan-not{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin:var(--gap-text) 0 8px;padding-top:var(--gap-text);border-top:1px solid var(--line)}
-.plan .btn{width:100%;margin-top:var(--gap-cta);padding-inline:12px}
-.plan-full .btn{font-size:16px}
-.plan-fine{font-size:14px;line-height:1.55;color:var(--ink-2);margin-top:16px;text-wrap:pretty}
-.get-note{margin-top:var(--gap-text);font-size:14px;color:var(--ink3);max-width:80ch}
+/* 03 community: full-bleed photo */
+.community{padding-top:0;background:var(--coal)}
+.full-photo{height:min(120vw,88svh);overflow:hidden;position:relative;margin-bottom:calc(-1 * clamp(60px,14vw,180px))}
+.full-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 26%;filter:contrast(1.1) saturate(.8)}
+.full-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,var(--coal))}
+.community .wrap{position:relative}
+.channels{display:grid;gap:0}
+.channels li{border-top:1px solid var(--line);padding:var(--s3) 0}
+.channels h3{font:600 clamp(28px,4vw,52px)/1.05 var(--label);letter-spacing:.02em}
+.channels h3::before{content:"#";color:var(--orange);margin-right:.28em}
+.channels p{color:var(--grey)}
 @media(min-width:900px){
-  .plans{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:repeat(5,auto);gap:0 24px}
-  .plan{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0}
-  .plan-price{display:flex;flex-direction:column}
-  .plan-price .price{margin-top:auto;padding-top:var(--gap-text)}
-  .plan-full .price{font-size:clamp(170px,17vw,240px)}
-  .price{font-size:clamp(110px,10vw,140px)}
+  .community{padding-top:var(--sec);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .full-photo{order:2;height:auto;margin:calc(-1 * var(--sec)) 0 calc(-1 * var(--sec));min-height:100%}
+  .full-photo img{position:absolute;inset:0}
+  .full-photo::after{background:linear-gradient(90deg,var(--coal),transparent 36%)}
+  .community .wrap{margin:0;width:100%;align-self:center;padding-right:var(--s4)}
+  .community .title{font-size:clamp(60px,8vw,132px)}
 }
 
-/* fit */
-.fit{display:grid;gap:44px;margin-top:var(--gap-block)}
-@media(min-width:860px){.fit{grid-template-columns:1.2fr .8fr;gap:80px}}
-.fit h3{font:500 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);margin-bottom:18px}
-.fit .yes h3{color:var(--accent)}
-.fit .yes li{font:400 clamp(28px,3.4vw,46px)/1.08 var(--display);text-transform:uppercase;padding:18px 0;border-top:1px solid var(--line)}
-.fit .no li{color:var(--ink3);text-decoration:line-through;text-decoration-color:rgba(255,90,54,.6);padding:14px 0;border-top:1px solid var(--line);font-size:19px}
+/* 04 workshops: industrial stencil list */
+.workshops{background:var(--steel);background-image:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),rgba(255,255,255,.05) calc(25% - 1px) 25%)}
+.skills{margin-bottom:var(--s4)}
+.skills li{font:400 clamp(30px,7vw,104px)/1.06 var(--display);text-transform:uppercase;color:transparent;-webkit-text-stroke:1px rgba(245,243,238,.75);transition:color .25s;padding:4px 0}
+.skills li:nth-child(even){text-align:right}
+.skills li:hover{color:var(--white)}
+@supports not (-webkit-text-stroke:1px black){.skills li{color:var(--white)}}
 
-/* faq */
-.faq-wrap{display:grid;gap:40px}
-@media(min-width:980px){.faq-wrap{grid-template-columns:.8fr 1.2fr;gap:72px}}
-.faq details{border-top:1px solid var(--line)}
-.faq details:last-child{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:23px 0;font-size:20px;font-weight:500;line-height:1.3}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";color:var(--accent);font:400 28px/.9 var(--display)}
-.faq details[open] summary::after{content:"\2212"}
-.faq details p{color:var(--ink-2);padding:0 36px 24px 0}
+/* 05 mindset: orange wall */
+.mind{background:var(--orange);color:var(--black)}
+.mind .num,.mind .num::after{color:var(--black)}
+.mind blockquote{font:600 clamp(26px,3.6vw,54px)/1.22 var(--text);letter-spacing:-.015em;max-width:22em;text-wrap:pretty}
+.by{font:600 15px/1 var(--label);letter-spacing:.24em;text-transform:uppercase;margin-top:var(--s3)}
+.habits{display:grid;gap:0;margin-top:var(--s5)}
+.habits li{font:600 clamp(22px,2.4vw,32px)/1.2 var(--label);text-transform:uppercase;letter-spacing:.08em;padding:var(--s2) 0;border-top:2px solid var(--black)}
+@media(min-width:800px){.habits{grid-template-columns:repeat(3,1fr);gap:var(--s3)}}
 
-/* final */
-.final{background:var(--accent);color:var(--black);overflow:hidden}
-.final .d{font-size:clamp(52px,11vw,176px)}
-.final p{font-size:19px;font-weight:500;margin-top:var(--gap-text);max-width:40ch}
-.final .btn{margin-top:var(--gap-cta);width:100%;min-height:68px;font-size:17px}
-@media(min-width:560px){.final .btn{width:auto;padding-inline:44px}}
-.final .micro{color:rgba(8,8,10,.8)}
+/* ── Trenches ── */
+.trenches{padding-block:var(--sec);background:var(--black)}
+.sec-head{margin-bottom:var(--s4)}
+.study{display:grid;gap:var(--s3)}
+.scope{position:sticky;top:var(--nav);z-index:3;background:var(--black);padding:10px 0 var(--s2);align-self:start}
+.scope-frame{position:relative;aspect-ratio:16/11;overflow:hidden;background:#000 linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px) 0 0/100% 34px;border:1px solid var(--line-2)}
+.pane{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:clamp(18px,4vw,48px);opacity:0;transform:scale(1.07);transition:opacity .45s,transform .7s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.pane.on{opacity:1;transform:none}
+.pane img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.tag{font:600 14px/1.3 var(--label);letter-spacing:.22em;text-transform:uppercase;color:var(--orange);margin-bottom:var(--s2)}
+.pane .big{font:400 clamp(36px,7vw,96px)/.94 var(--display);text-transform:uppercase}
+.pane .big em{font-style:normal;color:var(--orange)}
+.mult .big{font-size:clamp(70px,17vw,190px);font-variant-numeric:tabular-nums}
+.bar{height:10px;background:rgba(255,255,255,.1);margin-top:var(--s2)}
+.bar i{display:block;height:100%;width:100%;background:var(--orange);transform-origin:left}
+.ends{display:flex;justify-content:space-between;gap:12px;margin-top:8px;font:600 13px/1.3 var(--label);letter-spacing:.12em;text-transform:uppercase;color:var(--grey)}
+.pane .fine{margin-top:var(--s1);font-size:12px;color:var(--dim)}
+.meter{display:flex;gap:4px;margin-top:10px}
+.meter i{flex:1;height:3px;background:var(--line)}
+.meter i.on{background:var(--orange)}
+.open-card{margin-top:var(--s2);min-height:44px;font:600 15px/1 var(--label);letter-spacing:.2em;text-transform:uppercase;border-bottom:2px solid var(--orange)}
+.steps li{border-top:1px solid var(--line);padding:var(--s4) 0;opacity:.73;transition:opacity .35s,border-color .35s}
+.steps li:not(.on) .tag{color:var(--grey)}
+.steps li:not(.on) h3{color:var(--grey)}
+.steps li.on{opacity:1;border-top-color:var(--orange)}
+.steps h3{font:400 clamp(34px,4.2vw,60px)/.98 var(--display);text-transform:uppercase;margin-bottom:var(--s2);text-wrap:balance}
+.steps p:last-child{color:var(--grey);max-width:44ch}
+@media(min-width:980px){
+  .study{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:var(--s5)}
+  .scope{top:calc(var(--nav) + 40px);padding:0}
+  .steps li{min-height:52vh;display:flex;flex-direction:column;justify-content:center}
+}
+@media(max-width:979px) and (max-height:700px){.scope-frame{aspect-ratio:16/9}.open-card{display:none}}
+
+/* ── Inside gallery ── */
+.inside{background:var(--coal)}
+
+/* ── Pricing: two physical passes ── */
+.pricing{background:radial-gradient(60% 30% at 24% 30%,rgba(255,90,54,.14),transparent 70%),var(--black)}
+.plans{display:grid;gap:var(--s5)}
+.plan{display:flex;flex-direction:column;scroll-margin-top:calc(var(--nav) + 12px)}
+.pass{perspective:1100px;width:min(74%,400px);margin:0 auto var(--s3)}
+.pass img{width:100%;transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .9s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 40px 40px rgba(0,0,0,.7))}
+.js .pass:not(.in) img{--ry:-38deg;--rx:8deg}
+.calls-plan .pass{width:min(56%,320px)}
+.plan-body{display:flex;flex-direction:column;flex:1;border-top:2px solid var(--line-2);padding-top:var(--s3)}
+.full .plan-body{border-color:var(--orange)}
+.plan-name{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:30px;font:600 17px/1 var(--label);letter-spacing:.28em;text-transform:uppercase}
+.full .plan-name span{color:var(--orange)}
+.plan-name b{font-weight:600;font-size:13px;letter-spacing:.2em;background:var(--orange);color:var(--black);padding:8px 10px 7px}
+.price{font:400 clamp(96px,30vw,210px)/1 var(--display);margin-top:var(--s2);letter-spacing:-.005em}
+.full .price{color:var(--orange)}
+.calls-plan .price{font-size:clamp(80px,22vw,132px)}
+.term{font:600 19px/1.3 var(--label);letter-spacing:.2em;text-transform:uppercase;margin-top:var(--s1)}
+.plan h3{font:400 clamp(30px,3.4vw,46px)/1.04 var(--display);text-transform:uppercase;margin-top:var(--s4);margin-bottom:var(--s2)}
+.plan li{display:flex;gap:14px;padding:11px 0;border-top:1px solid var(--line);line-height:1.45}
+.plan li::before{content:"";flex:0 0 10px;height:4px;margin-top:10px;background:var(--orange);transform:skewX(-35deg)}
+.calls-plan .yes li::before{background:var(--white)}
+.not{font:600 14px/1 var(--label);letter-spacing:.24em;text-transform:uppercase;color:var(--dim);margin:var(--s3) 0 var(--s1)}
+.plan .no li{color:var(--dim);padding:7px 0;border:0}
+.plan .no li::before{background:var(--dim);height:1px}
+.plan-cta{margin-top:auto;padding-top:var(--s4)}
+.plan .btn{width:100%;min-height:66px;padding-inline:12px}
+.plan-fine{font-size:14px;color:var(--grey);margin-top:var(--s2);min-height:3.2em}
+.fineprint{font-size:13px;color:var(--dim);margin-top:var(--s4);max-width:86ch}
+@media(max-width:380px){.plan .btn{font-size:16px;letter-spacing:.08em}.plan .btn span{gap:7px}}
+@media(min-width:920px){
+  .plans{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:var(--s3) var(--s5)}
+  .plan{display:grid;grid-row:span 2;grid-template-rows:subgrid}
+  .pass,.calls-plan .pass{align-self:end;width:min(70%,400px)}
+  .calls-plan .pass{width:min(64%,310px)}
+}
+
+/* ── FAQ / final / footer ── */
+.faq{background:var(--coal)}
+.faq-grid{display:grid;gap:var(--s4)}
+@media(min-width:980px){.faq-grid{grid-template-columns:.8fr 1.2fr;gap:var(--s5)}}
+.qa details{border-top:1px solid var(--line)}
+.qa details:last-child{border-bottom:1px solid var(--line)}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-size:19px;font-weight:500;line-height:1.35}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";color:var(--orange);font:400 30px/.9 var(--display)}
+.qa details[open] summary::after{content:"\2212"}
+.qa details p{color:var(--grey);padding:0 34px var(--s3) 0}
+.tbc{display:inline-block;background:var(--orange);color:var(--black);padding:1px 8px;font-weight:600}
+.final{background:var(--orange);color:var(--black);overflow:hidden}
+.final .giant em{color:var(--black)}
+.final .giant{font-size:clamp(50px,8vw,132px)}
+@media(min-width:900px){.final .giant .line{display:inline-block;margin-right:.22em}.final .giant .line:nth-child(2)::after{content:"";display:block}}
+.final .btn{margin-top:var(--s4);width:100%;min-height:72px}
+.final p{margin-top:var(--s2);font-weight:500}
+@media(min-width:600px){.final .btn{width:auto;padding-inline:56px}}
 .final :focus-visible{outline-color:var(--black)}
-
-footer{padding:56px 0 calc(48px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
-.foot nav{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:14px;color:var(--ink-2)}
+footer{position:relative;z-index:2;background:var(--black);padding:var(--s5) 0 calc(var(--s4) + env(safe-area-inset-bottom))}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s3)}
+.foot nav{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:14px;color:var(--grey)}
 .foot nav a{text-decoration:none;padding:6px 0}
-.foot nav a:hover{color:var(--accent)}
-.legal{margin-top:28px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;line-height:1.75;color:var(--ink-2);max-width:86ch}
+.foot nav a:hover{color:var(--orange)}
+.legal{margin-top:var(--s3);padding-top:var(--s3);border-top:1px solid var(--line);font-size:13px;line-height:1.75;color:var(--grey);max-width:86ch}
 
-/* sticky join bar (small screens) */
-.sticky{position:fixed;inset:auto 0 0;z-index:44;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(8,8,10,.94);border-top:1px solid var(--line);transform:translateY(105%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.7,.2,1),visibility 0s .28s}
-.sticky.show{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.7,.2,1)}
-.sticky .btn{width:100%;min-height:54px}
+/* ── Sticky join (small screens) ── */
+.sticky{position:fixed;inset:auto 0 0;z-index:44;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(7,7,8,.95);border-top:1px solid var(--line);transform:translateY(105%);visibility:hidden;transition:transform .28s,visibility 0s .28s}
+.sticky.show{transform:none;visibility:visible;transition:transform .28s}
+.sticky .btn{width:100%;min-height:52px}
 @media(min-width:820px){.sticky{display:none}}
 
-/* lightbox */
-dialog.lb{border:0;padding:0;background:transparent;max-width:min(1200px,96vw);max-height:92vh;overflow:visible}
-dialog.lb::backdrop{background:rgba(0,0,0,.92)}
-.lb img{width:auto;max-width:96vw;max-height:80vh;margin:0 auto;touch-action:pinch-zoom}
-.lb .bar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:12px;color:var(--ink-2);font:500 12px/1.4 var(--mono)}
-.lb button{min-width:48px;min-height:48px;border:1px solid var(--line-strong);color:var(--ink)}
+/* ── Viewer ── */
+#viewer{width:100%;max-width:100%;height:100%;max-height:100%;margin:0;border:0;padding:calc(64px + env(safe-area-inset-top)) 14px calc(20px + env(safe-area-inset-bottom));background:rgba(4,4,5,.97)}
+#viewer[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s2)}
+#viewer [data-close],.promo-x{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;width:48px;height:48px;border:1px solid var(--line-2);background:var(--black);font-size:18px;z-index:2}
+.viewer-body{min-height:0;flex:0 1 auto;display:flex;justify-content:center;width:100%}
+.viewer-body img,.viewer-body video{max-width:100%;max-height:78vh;max-height:78dvh;width:auto;height:auto;touch-action:pinch-zoom}
+.viewer-body video[data-shape=wide]{width:min(100%,1280px);aspect-ratio:16/9}
+.viewer-body video[data-shape=tall]{height:78dvh;aspect-ratio:9/16}
+.viewer-cap{font:600 15px/1.4 var(--label);letter-spacing:.16em;text-transform:uppercase;color:var(--grey);text-align:center}
 
-/* support widget + dialog */
-.live-help{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom) + var(--sticky-h));z-index:43;height:46px;min-width:46px;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--bg3);border:1px solid var(--line-strong);font-size:14px;font-weight:500;transition:bottom .28s}
+/* ── Promotion dialog ── */
+#promo{padding:0;border:1px solid var(--line-2);background:var(--coal);width:min(940px,calc(100vw - 40px));max-height:min(660px,calc(100dvh - 40px));overflow:auto}
+#promo::backdrop{background:rgba(3,3,4,.82)}
+#promo[open]{display:grid;grid-template-columns:.85fr 1fr;animation:pop .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(30px)}}
+.promo-art{position:relative;background:#000;min-height:100%}
+.promo-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.promo-body{padding:40px 40px 28px;display:flex;flex-direction:column}
+.promo-kicker{font:600 14px/1.3 var(--label);letter-spacing:.26em;text-transform:uppercase;color:var(--grey)}
+.promo-body h2{font:400 clamp(48px,6vw,78px)/.92 var(--display);text-transform:uppercase;margin-top:10px}
+.promo-body h2 em{font-style:normal;color:var(--orange)}
+.promo-price{display:flex;align-items:baseline;gap:12px;margin-top:var(--s3)}
+.promo-price b{font:400 52px/1 var(--display)}
+.promo-price span{font:600 16px/1 var(--label);letter-spacing:.2em;text-transform:uppercase}
+.promo-copy{color:var(--grey);margin:var(--s2) 0 var(--s3);font-size:16px}
+.promo-body .btn{width:100%;min-height:56px;padding-inline:12px;flex:0 0 auto}
+.promo-body .btn+.btn{margin-top:10px}
+.promo-no{min-height:44px;margin-top:6px;font-size:14px;color:var(--grey);text-decoration:underline;text-underline-offset:4px}
+.promo-fine{font-size:12px;line-height:1.55;color:var(--dim);margin-top:8px}
+@media(max-width:699px){
+  #promo{margin:auto 0 0;width:100%;max-width:100%;max-height:calc(100dvh - 24px);border-width:2px 0 0;border-color:var(--orange)}
+  #promo[open]{display:block}
+  .promo-art{height:clamp(96px,17dvh,170px);min-height:0}
+  .promo-art::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,var(--coal))}
+  .promo-art img{object-position:50% 34%}
+  .promo-body{padding:0 var(--pad) calc(12px + env(safe-area-inset-bottom));margin-top:-18px;position:relative}
+  .promo-body h2{font-size:48px}
+  .promo-body h2 br{display:none}
+  .promo-price{margin-top:10px}
+  .promo-price b{font-size:44px}
+  .promo-copy{margin:8px 0 14px;font-size:15px}
+  .promo-x{top:10px}
+}
+@media(max-height:620px) and (max-width:699px){.promo-art{display:none}.promo-body{margin:0;padding-top:20px}}
+
+/* ── Support widget + dialog (markup and script carried over unchanged) ── */
+.live-help{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom) + var(--sticky-h));z-index:43;height:44px;min-width:44px;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--steel);border:1px solid var(--line-2);font-size:14px;font-weight:500;transition:bottom .28s,opacity .25s,visibility .25s}
 .live-help span{display:none}
 @media(min-width:900px){.live-help{padding:0 18px}.live-help span{display:inline}}
-.live-help:hover{border-color:var(--accent);color:var(--accent)}
+.live-help:hover{border-color:var(--orange);color:var(--orange)}
+.in-journey .live-help{opacity:0;visibility:hidden}
+/* the headline for the far side arrives only once the camera is through the zero */
+.js #beat-inside .beat-in{opacity:0;transition:opacity .45s}
+.js.through #beat-inside .beat-in{opacity:1}
 #help-modal{visibility:hidden}
 #help-modal.open{visibility:visible}
 #help-modal-backdrop{background:rgba(0,0,0,.72);opacity:0;transition:opacity .25s}
 #help-modal.open #help-modal-backdrop{opacity:1}
 #help-modal-panel{opacity:0;transform:translateY(12px);transition:opacity .25s,transform .25s}
 #help-modal.open #help-modal-panel{opacity:1;transform:none}
-.help-option:hover{border-color:var(--accent)!important}
-.help-option[aria-pressed="true"]{border-color:var(--accent)!important;background:var(--accent-soft)!important}
+.help-option:hover{border-color:var(--orange)!important}
+.help-option[aria-pressed="true"]{border-color:var(--orange)!important;background:var(--accent-soft)!important}
 .help-spinner{animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .tu-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:14px}
-.tu-btn-primary{background:var(--accent);color:var(--black)}
-.tu-btn-light{background:var(--ink);color:var(--black)}
+.tu-btn-primary{background:var(--orange);color:var(--black)}
+.tu-btn-light{background:var(--white);color:var(--black)}
 .tu-h4{font-size:20px;font-weight:600;line-height:1.3}
-.tu-body-sm{font-size:15px;line-height:1.55;color:var(--ink-2)}
-.tu-fine{font-size:12px;line-height:1.6;color:var(--ink3)}
-/* utilities used by the support dialog (replaces the Tailwind CDN) */
+.tu-body-sm{font-size:15px;line-height:1.55;color:var(--grey)}
+.tu-fine{font-size:12px;line-height:1.6;color:var(--dim)}
 .absolute{position:absolute}.relative{position:relative}.fixed{position:fixed}.inset-0{inset:0}.z-10{z-index:10}.z-\[70\]{z-index:70}
 .block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.flex-col{flex-direction:column}
 .items-center{align-items:center}.justify-center{justify-content:center}.text-center{text-align:center}.mx-auto{margin-inline:auto}.w-full{width:100%}.box-border{box-sizing:border-box}
-.font-bold{font-weight:700}.font-semibold{font-weight:600}.font-normal{font-weight:400}.font-mono{font-family:var(--mono)}.uppercase{text-transform:uppercase}.text-ink2{color:var(--ink-2)}
+.font-bold{font-weight:700}.font-semibold{font-weight:600}.font-normal{font-weight:400}.font-mono{font-family:var(--label)}.uppercase{text-transform:uppercase}.text-ink2{color:var(--grey)}
 .bg-transparent{background:transparent}.border-none{border:0}.cursor-pointer{cursor:pointer}.rounded-full{border-radius:999px}
 .disabled\:opacity-60:disabled{opacity:.6}
 .hidden{display:none!important}
 
-/* motion */
-.js [data-r]{opacity:0;transform:translateY(22px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+/* ── Motion ── */
+.js [data-r]{opacity:0;transform:translateY(30px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
 .js [data-r].in,.js.failsafe [data-r]{opacity:1;transform:none}
-@keyframes rise{from{opacity:0;transform:translateY(26px)}}
-.hero h1 span,.hero .sub,.hero-cta,.micro,.alt{animation:rise .6s cubic-bezier(.2,.7,.2,1) backwards}
-.hero h1 .l2{animation-delay:.1s}.hero .sub{animation-delay:.18s}.hero-cta{animation-delay:.24s}.hero .micro,.hero .alt{animation-delay:.3s}
+.js :is(.giant,.mega,.title) .line>span{transform:translateY(108%);transition:transform .9s cubic-bezier(.16,.9,.2,1);transition-delay:calc(var(--i) * 90ms)}
+.js :is(.giant,.mega,.title).in .line>span,.js.failsafe :is(.giant,.mega,.title) .line>span{transform:none}
+.js [data-zoom] :is(img,video){transform:scale(1.14);transition:transform 1.4s cubic-bezier(.16,.8,.2,1)}
+.js [data-zoom].in :is(img,video){transform:none}
+/* opening reveal: headline and call to action land within two and a half seconds, and are usable throughout */
+h1 .line>span{animation:mask .9s cubic-bezier(.16,.9,.2,1) backwards;animation-delay:calc(.3s + var(--i) * .14s)}
+.lockup{animation:rise .6s .15s backwards}
+.hero-row{animation:rise .6s .55s backwards}
+.hero-btns .btn-go{animation:ignite 1s 1.5s backwards}
+@keyframes mask{from{transform:translateY(110%)}}
+@keyframes rise{from{opacity:.01;transform:translateY(22px)}}
+@keyframes ignite{0%{filter:brightness(1)}45%{filter:brightness(1.35)}100%{filter:brightness(1)}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .js [data-r]{opacity:1;transform:none}
+  .js [data-r],.js :is(.giant,.mega,.title) .line>span,.js [data-zoom] :is(img,video){opacity:1;transform:none}
+  .js .pass:not(.in) img{--ry:0deg;--rx:0deg}
 }
-.final .micro{font-size:14px;margin-top:16px;font-weight:500}
-.final .d{font-size:clamp(50px,8.4vw,128px)}
-.micro{text-wrap:balance}
-.tbc{display:inline-block;background:var(--accent);color:var(--black);padding:1px 8px;font-weight:600}
-.final .micro{color:rgba(8,8,10,.85)}
-.plays .h2{font-size:clamp(46px,7vw,100px)}
-@media(max-width:979px){.founder{max-width:460px}}
-@media(min-width:980px){br.nw{display:none}.learn .h2{font-size:clamp(70px,7vw,100px)}}
 </style>
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to main content</a>
-<nav id="site-nav" aria-label="Main">
+
+<nav id="nav" aria-label="Main">
   <div class="nav-in">
-    <a href="#hero" class="brand">Trader <b>U</b></a>
-    <div class="nav-links"><a href="#proof">Proof</a><a href="#day">Inside</a><a href="#plays">The plays</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+    <a href="#hero" class="brand">Trader <b>U</b> <em>3.0</em></a>
+    <div class="nav-links"><a href="#era">3.0</a><a href="#trenches">The trenches</a><a href="#inside">Inside</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
     <div class="nav-right">
-      <a href="/checkout" class="btn btn-go" data-cta="nav">Join &mdash; $299</a>
-      <button id="hamburger-btn" class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+      <a href="/checkout" class="btn btn-go btn-sm" data-cta="nav" data-plan="full" data-value="299"><span>Join <i aria-hidden="true">&mdash;</i> <b>$299</b></span></a>
+      <button id="burger" class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
     </div>
   </div>
 </nav>
-<div id="mobile-menu" aria-hidden="true">
-  <div id="mobile-menu-backdrop"></div>
-  <div id="mobile-menu-panel">
-    <div class="mm-head"><span class="brand">Trader <b>U</b></span><button id="mobile-menu-close" type="button" class="mm-close" aria-label="Close menu">&#10005;</button></div>
-    <div class="mm-links"><a href="#proof" class="mobile-link">Proof</a><a href="#day" class="mobile-link">Inside</a><a href="#plays" class="mobile-link">The plays</a><a href="#pricing" class="mobile-link">Pricing</a><a href="#faq" class="mobile-link">FAQ</a>
-      <a href="/checkout" class="btn btn-go mobile-link-cta" data-cta="menu">Join Trader U &mdash; $299</a>
-    </div>
-  </div>
-</div>
+<dialog id="menu" aria-label="Menu">
+  <div class="menu-head"><span class="brand">Trader <b>U</b> <em>3.0</em></span><button type="button" data-close aria-label="Close menu">&#10005;</button></div>
+  <div class="menu-links"><a href="#era">3.0</a><a href="#trenches">The trenches</a><a href="#inside">Inside</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+  <a href="/checkout" class="btn btn-go" data-cta="menu" data-plan="full" data-value="299" data-magnet><span>Join Trader U <i aria-hidden="true">&mdash;</i> <b>$299</b></span></a>
+</dialog>
 
 <main id="main">
-<section id="hero" class="hero">
-  <div class="hero-bg" aria-hidden="true"><video id="hero-loop" muted loop playsinline preload="none" poster="/assets/img/hero-poster.jpg" data-src="/assets/video/hero-loop.mp4" tabindex="-1"></video></div>
-  <div class="wrap">
-      <p class="kicker">Trader U &mdash; Memecoin trading community</p>
-      <h1 class="d"><span class="l1">Everyone sees<br> the pump.</span> <span class="l2">Few understand<br> the coin.</span></h1>
-    <div class="hero-row">
-    <div>
-      <p class="sub">Learn how to spot emerging narratives, identify opportunities, manage risk and understand what actually makes a memecoin move.</p>
-      <div class="hero-cta"><a href="/checkout" class="btn btn-go" data-cta="hero">Join Trader U <span aria-hidden="true">&mdash;</span> <span class="p">$299</span></a></div>
-      <p class="micro">One-time payment. Instant access. No monthly fees.</p>
-      <p class="alt"><a href="#access-calls" data-track="calls_link">Or start today for $99 every two weeks.</a></p>
-    </div>
-    <div class="hero-side">
-      <figure><img src="/assets/img/call-cate.jpg" width="1200" height="675" decoding="async" alt="Phanes call card: $CATE called at 50.5K market cap, 1609X after 8d 1h"><figcaption class="fine">Historical token move, not member profit</figcaption></figure>
-      <figure><img src="/assets/img/call-scam.jpg" width="1200" height="675" decoding="async" alt="Phanes call card: $SCAM called at 42.4K market cap, 383X after 1d 3h"><figcaption class="fine">Historical token move, not member profit</figcaption></figure>
-    </div>
-    </div>
+<div id="journey">
+  <div class="stage" aria-hidden="true">
+    <div class="backdrop" id="backdrop"></div>
+    <canvas id="gl"></canvas>
+    <div class="vignette"></div>
   </div>
-</section>
 
-<div class="tape-wrap" aria-hidden="true"><div class="tape"><div class="tape-track"><span>Know what you&rsquo;re buying</span><span>Know why you&rsquo;re buying it</span><span>Know when you&rsquo;re getting out</span><span>Know what you&rsquo;re buying</span><span>Know why you&rsquo;re buying it</span><span>Know when you&rsquo;re getting out</span><span>Know what you&rsquo;re buying</span><span>Know why you&rsquo;re buying it</span><span>Know when you&rsquo;re getting out</span><span>Know what you&rsquo;re buying</span><span>Know why you&rsquo;re buying it</span><span>Know when you&rsquo;re getting out</span></div></div></div>
-
-<section id="proof" class="sec">
-  <div class="wrap head-row">
-    <div><p class="kicker">Real call cards</p><h2 class="d h2">Straight from<br><em>the trenches.</em></h2></div>
-    <div class="rail-btns"><button type="button" data-rail="-1" aria-label="Previous cards">&#8592;</button><button type="button" data-rail="1" aria-label="Next cards">&#8594;</button></div>
-  </div>
-  <div class="rail" id="rail" tabindex="0" aria-label="Call cards, scroll sideways"><figure class="shot"><button type="button" data-full="/assets/img/call-scam.jpg" data-cap="$SCAM &middot; called at 42.4K &middot; 383X token move after 1d 3h" aria-label="Expand $SCAM call card"><img src="/assets/img/call-scam.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Phanes call card: $SCAM called at 42.4K market cap, 383X after 1d 3h"></button><p><span>$SCAM &middot; called at 42.4K</span><b>383X move</b></p></figure><figure class="shot"><button type="button" data-full="/assets/img/call-cate.jpg" data-cap="$CATE &middot; called at 50.5K &middot; 1609X token move after 8d 1h" aria-label="Expand $CATE call card"><img src="/assets/img/call-cate.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Phanes call card: $CATE called at 50.5K market cap, 1609X after 8d 1h"></button><p><span>$CATE &middot; called at 50.5K</span><b>1609X move</b></p></figure><figure class="shot"><button type="button" data-full="/assets/img/call-jimothy.jpg" data-cap="$JIMOTHY &middot; called at 79.9K &middot; 573X token move after 18d 7h" aria-label="Expand $JIMOTHY call card"><img src="/assets/img/call-jimothy.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Phanes call card: $JIMOTHY called at 79.9K market cap, 573X after 18d 7h"></button><p><span>$JIMOTHY &middot; called at 79.9K</span><b>573X move</b></p></figure><figure class="shot"><button type="button" data-full="/assets/img/call-bop.jpg" data-cap="$BOP &middot; called at 40.9K &middot; 116X token move after 12d 9h" aria-label="Expand $BOP call card"><img src="/assets/img/call-bop.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Phanes call card: $BOP called at 40.9K market cap, 116X after 12d 9h"></button><p><span>$BOP &middot; called at 40.9K</span><b>116X move</b></p></figure><figure class="shot"><button type="button" data-full="/assets/img/call-sharkdog.jpg" data-cap="$SHARKDOG &middot; called at 12.5K &middot; 95X token move after 9d 6h" aria-label="Expand $SHARKDOG call card"><img src="/assets/img/call-sharkdog.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Phanes call card: $SHARKDOG called at 12.5K market cap, 95X after 9d 6h"></button><p><span>$SHARKDOG &middot; called at 12.5K</span><b>95X move</b></p></figure><figure class="shot"><button type="button" data-full="/assets/img/call-burnie.jpg" data-cap="$BURNIE &middot; called at 345.8K &middot; 68.4X token move after 25d 17h" aria-label="Expand $BURNIE call card"><img src="/assets/img/call-burnie.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Phanes call card: $BURNIE called at 345.8K market cap, 68.4X after 25d 17h"></button><p><span>$BURNIE &middot; called at 345.8K</span><b>68.4X move</b></p></figure><figure class="shot"><button type="button" data-full="/assets/img/call-musk.jpg" data-cap="$MUSK &middot; called at 35.3K &middot; 18.4X token move after 11h 36m" aria-label="Expand $MUSK call card"><img src="/assets/img/call-musk.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Phanes call card: $MUSK called at 35.3K market cap, 18.4X after 11h 36m"></button><p><span>$MUSK &middot; called at 35.3K</span><b>18.4X move</b></p></figure></div>
-  <div class="wrap"><p class="risk">Each multiple is how far the token moved after the call, as tracked by Phanes. These are historical moves, not what any member made. Most memecoins lose value.</p></div>
-</section>
-
-<section id="watch" class="sec watch">
-  <div class="wrap">
-    <div data-r>
-      <p class="kicker">Intro &mdash; 23 seconds</p>
-      <h2 class="d h2">Press play.<br><em>Lock in.</em></h2>
-      <p class="sub">Lessons, student chat, help when you are stuck, and a community talking about the market.</p>
-    </div>
-    <div class="screen" data-r>
-      <video controls playsinline preload="none" poster="/assets/traderu-homepage-cut-poster.jpg" data-video="intro" aria-label="Trader U introduction video">
-        <source src="/assets/traderu-homepage-cut.mp4" type="video/mp4">
-        <track kind="captions" src="/assets/traderu-homepage-cut.en.vtt" srclang="en" label="English" default>
-      </video>
-    </div>
-    <div class="watch-cta"><a href="/checkout" class="btn btn-go" data-cta="video">Join Trader U <span aria-hidden="true">&mdash;</span> <span class="p">$299</span></a></div>
-  </div>
-</section>
-
-<section id="day" class="sec day">
-  <div class="wrap">
-    <div class="stage">
-      <p class="kicker">One real call, start to finish</p>
-      <h2 class="d" style="font-size:clamp(40px,6vw,84px);margin-bottom:22px">A day inside <em>Trader U</em></h2>
-      <div class="stage-frame" aria-hidden="true"><div class="stage-panel on"><p class="tag">Narrative</p><p class="big">$SCAM<br><em>is catching on</em></p></div><div class="stage-panel"><p class="tag">The call</p><p class="big">Called at<br><em>42.4K</em></p></div><div class="stage-panel"><p class="tag">Confirmation</p><p class="big">Volume up.<br><em>Wallets in.</em></p></div><div class="stage-panel"><p class="tag">Risk</p><p class="big">Decide the size.<br><em>Then buy.</em></p></div><div class="stage-panel"><img src="/assets/img/call-scam.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Phanes call card: $SCAM called at 42.4K market cap, 383X after 1d 3h"></div><div class="stage-panel"><p class="tag">Review</p><p class="big">Why in?<br>Why then?<br><em>When out?</em></p></div></div>
-      <div class="stage-meter" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
-    </div>
-    <ol class="steps-list"><li class=on data-step="0"><span class="t">01 / The narrative</span><h3>A joke starts to stick</h3><p>The ironic &ldquo;scam&rdquo; story begins pulling attention. Before the chart, there is the narrative.</p></li><li data-step="1"><span class="t">02 / The call</span><h3>Posted while it&rsquo;s small</h3><p>$SCAM is called at a 42.4K market cap.</p></li><li data-step="2"><span class="t">03 / The check</span><h3>Is anyone acting on it?</h3><p>Volume goes up and tracked wallets start buying. A story is one thing. Money moving is another.</p></li><li data-step="3"><span class="t">04 / The risk</span><h3>Size it before you buy</h3><p>Small cap, violent swings. The amount gets decided for that up front, not in the middle of a red candle.</p></li><li data-step="4"><span class="t">05 / The move</span><h3>383X on the card</h3><p>1 day and 3 hours after the call. That is how far the token moved. It is not what any member made.</p></li><li data-step="5"><span class="t">06 / The breakdown</span><h3>Now pull it apart</h3><p>What showed up early. What confirmed it. Where you would get out. That is what you take to the next one.</p></li><li class="on" style="opacity:1"><a href="/checkout" class="btn btn-go" data-cta="day">Join Trader U <span aria-hidden="true">&mdash;</span> <span class="p">$299</span></a></li></ol>
-  </div>
-</section>
-
-<section id="plays" class="sec plays">
-  <div class="wrap">
-    <p class="kicker">Historical breakdowns</p>
-    <h2 class="d h2" data-r>Everyone screenshots the win.<br><em>We break down the trade.</em></h2>
-    <div class="case" data-r>
-      <div><button type="button" data-full="/assets/img/call-burnie.jpg" data-cap="$BURNIE &middot; called at 345.8K &middot; 68.4X token move after 25d 17h" aria-label="Expand $BURNIE call card"><img src="/assets/img/call-burnie.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Phanes call card: $BURNIE called at 345.8K market cap, 68.4X after 25d 17h"></button>
-        <p class="note">Card shows the token&rsquo;s move since the call. It is not a member&rsquo;s return.</p></div>
-      <div>
-        <h3>$BURNIE</h3>
-        <dl>
-          <div><dt>The entry</dt><dd>In early, planned as a longer hold.</dd></div>
-          <div><dt>The narrative</dt><dd>Token burns started getting attention.</dd></div>
-          <div><dt>The confirmation</dt><dd>Liquidity grew without an instant pump and dump.</dd></div>
-          <div><dt>The risk</dt><dd>Sized to sit through normal pullbacks.</dd></div>
-        </dl>
+  <section class="beat hero" id="hero" data-beat>
+    <div class="wrap hero-in">
+      <p class="lockup">Trader U <b>3.0</b><span>The next era</span></p>
+      <h1><span class="line"><span style="--i:0">Everyone sees <br class="m">the pump.</span></span><span class="line"><span style="--i:1"><em>Few understand <br class="m">the coin.</em></span></span></h1>
+      <div class="hero-row">
+        <p class="hero-sub">The next era of Trader U is here.<br>Learn the game. Study the market.<br>Get inside the community.</p>
+        <div class="hero-act">
+          <div class="hero-btns"><a href="/checkout" class="btn btn-go" data-cta="hero" data-plan="full" data-value="299" data-magnet><span>Join Trader U <i aria-hidden="true">&mdash;</i> <b>$299</b></span></a><a href="#beat-engrave" class="btn btn-line" data-track="see_inside" data-magnet><span>Explore 3.0 <i aria-hidden="true">&darr;</i></span></a></div>
+          <a class="hero-alt" href="#access-calls" data-track="calls_link">Just want the calls? <b>Start for $99.99 every 14 days.</b></a>
+        </div>
       </div>
     </div>
-    <ul class="ledger"><li data-r><button type="button" data-full="/assets/img/call-cate.jpg" data-cap="$CATE &middot; called at 50.5K &middot; 1609X token move after 8d 1h" aria-label="Expand $CATE call card"><img src="/assets/img/call-cate.jpg" width="1200" height="675" loading="lazy" decoding="async" alt=""><span class="n">Cate</span><span class="s">Doge&rsquo;s owners rescued a cat named Cate. The internet did the rest.</span><span class="x">1609X</span></button></li><li data-r><button type="button" data-full="/assets/img/call-jimothy.jpg" data-cap="$JIMOTHY &middot; called at 79.9K &middot; 573X token move after 18d 7h" aria-label="Expand $JIMOTHY call card"><img src="/assets/img/call-jimothy.jpg" width="1200" height="675" loading="lazy" decoding="async" alt=""><span class="n">Jimothy</span><span class="s">A raccoon from the Seattle area goes viral. So does the coin.</span><span class="x">573X</span></button></li><li data-r><button type="button" data-full="/assets/img/call-bop.jpg" data-cap="$BOP &middot; called at 40.9K &middot; 116X token move after 12d 9h" aria-label="Expand $BOP call card"><img src="/assets/img/call-bop.jpg" width="1200" height="675" loading="lazy" decoding="async" alt=""><span class="n">Bear On Pole</span><span class="s">A bear gets stuck on a utility pole in Arizona. Story becomes ticker.</span><span class="x">116X</span></button></li><li data-r><button type="button" data-full="/assets/img/call-sharkdog.jpg" data-cap="$SHARKDOG &middot; called at 12.5K &middot; 95X token move after 9d 6h" aria-label="Expand $SHARKDOG call card"><img src="/assets/img/call-sharkdog.jpg" width="1200" height="675" loading="lazy" decoding="async" alt=""><span class="n">Shark Dog</span><span class="s">A dog in a shark costume, chilling on the water.</span><span class="x">95X</span></button></li><li data-r><button type="button" data-full="/assets/img/call-musk.jpg" data-cap="$MUSK &middot; called at 35.3K &middot; 18.4X token move after 11h 36m" aria-label="Expand $MUSK call card"><img src="/assets/img/call-musk.jpg" width="1200" height="675" loading="lazy" decoding="async" alt=""><span class="n">Musk</span><span class="s">Called at 35.3K. 11 hours, 36 minutes later, the card read 18.4X.</span><span class="x">18.4X</span></button></li></ul>
-    <p class="note">Multiples are historical token moves since each call, per Phanes. Not member returns, and not a sign of what the next coin will do.</p>
-  </div>
-</section>
+  </section>
 
-<section id="learn" class="sec learn">
-  <div class="wrap">
-    <p class="kicker">What you learn</p>
-    <h2 class="d h2" data-r>Stop trading off<br><em>somebody<br class="nw"> else&rsquo;s screenshot.</em></h2>
-    <p class="sub">Never traded? You start at wallet setup and work up from there.</p>
-    <ol><li data-r><span class="n">01</span><h3>Find the narrative</h3><p>Spot what the internet is about to care about, and where to look for it first.</p></li><li data-r><span class="n">02</span><h3>Track smart money</h3><p>Wallet tracking: who is buying, how early, and what that does not tell you.</p></li><li data-r><span class="n">03</span><h3>Read the market</h3><p>Market cap, liquidity, volume, price moves. You have seen the charts. Now read them.</p></li><li data-r><span class="n">04</span><h3>Buy with a plan</h3><p>Entries, timing and FOMO. Know what you are buying and why.</p></li><li data-r><span class="n">05</span><h3>Know your exit</h3><p>Taking profits, cutting losses, sizing. Decide how you get out before you get in.</p></li><li data-r><span class="n">06</span><h3>Sharpen the edge</h3><p>Wallets, terminals, Dexscreener, a trading journal. Review every trade.</p></li></ol>
-  </div>
-</section>
+  <section class="beat" id="beat-engrave" data-beat>
+    <div class="wrap beat-in">
+      <h2 class="mega"><span class="line"><span style="--i:0">Know what</span></span><span class="line"><span style="--i:1"><em>you&rsquo;re buying.</em></span></span></h2>
+      <p>Narratives, wallets, market cap, liquidity. You learn what is underneath the ticker.</p>
+    </div>
+  </section>
+  <section class="beat right" data-beat>
+    <div class="wrap beat-in">
+      <h2 class="mega"><span class="line"><span style="--i:0">Know when</span></span><span class="line"><span style="--i:1"><em>you&rsquo;re getting out.</em></span></span></h2>
+      <p>Entries are easy to post. Sizing, profit taking and cutting losses are the part you study.</p>
+    </div>
+  </section>
+  <section class="beat center zero" data-beat>
+    <div class="wrap beat-in">
+      <p class="eyebrow">Trader U <b>3.0</b></p>
+      <p class="hint">Keep scrolling. Go through the zero.</p>
+    </div>
+  </section>
+  <section class="beat tall" id="beat-inside" data-beat>
+    <div class="wrap beat-in">
+      <h2 class="mega"><span class="line"><span style="--i:0">This is the</span></span><span class="line"><span style="--i:1"><em>other side.</em></span></span></h2>
+      <p>Call cards, member videos and the people behind them.</p>
+    </div>
+  </section>
+</div>
 
-<section id="discord" class="sec inside">
+<div class="after">
+<div class="ticker" aria-hidden="true"><div><span>Trader U 3.0</span><span>Everyone sees the pump</span><span>Few understand the coin</span><span>Trader U 3.0</span><span>Everyone sees the pump</span><span>Few understand the coin</span><span>Trader U 3.0</span><span>Everyone sees the pump</span><span>Few understand the coin</span><span>Trader U 3.0</span><span>Everyone sees the pump</span><span>Few understand the coin</span></div></div>
+
+<section id="era" class="sec era">
   <div class="wrap">
-    <p class="kicker">Inside the Discord</p>
-    <h2 class="d h2" data-r>Your group chat talks about trading.<br><em>Ours studies it.</em></h2>
-    <div class="inside-grid">
-      <div>
-        <ul class="channels">
-          <li data-r><h3>lessons</h3><p>The core material, in order. Yours for life.</p></li>
-          <li data-r><h3>student-chat</h3><p>Ideas, questions and people who are locked in.</p></li>
-          <li data-r><h3>student-help</h3><p>Stuck on a lesson or a setup? Ask.</p></li>
-          <li data-r><h3>market-discussion</h3><p>What is moving, what people are seeing and why it matters.</p></li>
-        </ul>
-        <p class="sub">Nobody trades for you. Every decision is yours.</p>
-      </div>
-      <figure class="founder" data-r>
-        <img src="/assets/img/founder.jpg" width="900" height="1200" loading="lazy" decoding="async" alt="Chepeex, founder of Trader U">
-        <blockquote>&ldquo;The market doesn&rsquo;t care how smart you are. It rewards the people who have a process.&rdquo;</blockquote>
-        <figcaption>Chepeex &mdash; Founder, Trader U</figcaption>
-      </figure>
+    <p class="eyebrow" data-r>Trader U <b>3.0</b></p>
+    <h2 class="giant"><span class="line"><span style="--i:0">Welcome to</span></span><span class="line"><span style="--i:1"><em>the next era.</em></span></span></h2>
+    <div class="era-row" data-r>
+      <p class="lead">You watched the charts.<br>You saw the screenshots.<br>Now see what happens behind the scenes.</p>
+      <ol class="index"><li><a href="#ch-edu"><i>01</i>The education</a></li><li><a href="#ch-calls"><i>02</i>The calls</a></li><li><a href="#ch-community"><i>03</i>The community</a></li><li><a href="#ch-workshops"><i>04</i>The workshops</a></li><li><a href="#ch-mind"><i>05</i>The mindset</a></li></ol>
     </div>
   </div>
+  <figure class="film" data-zoom>
+    <video controls playsinline preload="none" data-poster="/assets/traderu-homepage-cut-poster.jpg" data-video="intro" aria-label="Trader U introduction film, 23 seconds">
+      <source src="/assets/traderu-homepage-cut.mp4" type="video/mp4">
+      <track kind="captions" src="/assets/traderu-homepage-cut.en.vtt" srclang="en" label="English" default>
+    </video>
+  </figure>
 </section>
 
-<section id="voices" class="sec">
-  <div class="wrap voices-wrap">
-    <div><p class="kicker">Members, in their own words</p><h2 class="d h2" data-r>The community<br><em>speaks for itself.</em></h2><p class="risk">These are individual experiences, not typical results. Trading memecoins is high risk and you can lose what you put in.</p></div>
-  <div class="voices-grid" aria-label="Member videos">
-    <figure class="voice">
-      <video controls playsinline preload="none" poster="/assets/img/member-1.jpg" data-video="member_1" aria-label="Video from Indira, a Trader U member">
-        <source src="/assets/video/member-1.mp4" type="video/mp4"><track kind="captions" src="/assets/video/member-1.vtt" srclang="en" label="English">
-      </video>
-      <figcaption>Indira &mdash; Raleigh, NC</figcaption>
-    </figure>
-    <figure class="voice">
-      <video controls playsinline preload="none" poster="/assets/img/member-2.jpg" data-video="member_2" aria-label="Video from a Trader U member">
-        <source src="/assets/video/member-2.mp4" type="video/mp4"><track kind="captions" src="/assets/video/member-2.vtt" srclang="en" label="English">
-      </video>
-      <figcaption>Trader U member</figcaption>
-    </figure>
-  </div>
-  </div>
-</section>
-
-<section id="pricing" class="sec offer">
+<section id="ch-edu" class="chapter edu">
   <div class="wrap">
-    <p class="kicker">Membership</p>
-    <h2 class="d h2">Choose your<br><em>access.</em></h2>
-    <p class="sub">Whether you&rsquo;re here for the calls or ready to learn the entire game, there&rsquo;s a place for you inside Trader U.</p>
+    <header class="ch-head"><p class="num" aria-hidden="true">01</p><h2 class="title"><span class="line"><span style="--i:0">The</span></span><span class="line"><span style="--i:1">education.</span></span></h2><p class="who"><span>Included in</span><b class="full">Full Access</b></p></header>
+    <ol class="modules"><li data-r><i>01</i><h3>Find the narrative</h3><p>Spot what the internet is about to care about, and where to look for it first.</p></li><li data-r><i>02</i><h3>Track smart money</h3><p>Wallet tracking: who is buying, how early, and what that does not tell you.</p></li><li data-r><i>03</i><h3>Read the market</h3><p>Market cap, liquidity, volume, price moves. You have seen the charts. Now read them.</p></li><li data-r><i>04</i><h3>Buy with a plan</h3><p>Entries, timing and FOMO. Know what you are buying and why.</p></li><li data-r><i>05</i><h3>Know your exit</h3><p>Taking profits, cutting losses, sizing. Decide how you get out before you get in.</p></li><li data-r><i>06</i><h3>Sharpen the edge</h3><p>Wallets, terminals, Dexscreener, a trading journal. Review every trade.</p></li></ol>
+    <p class="note">Never traded? The course starts at wallet setup and builds up from there.</p>
+  </div>
+</section>
+
+<section id="ch-calls" class="chapter calls">
+  <div class="wrap">
+    <header class="ch-head"><p class="num" aria-hidden="true">02</p><h2 class="title"><span class="line"><span style="--i:0">The</span></span><span class="line"><span style="--i:1"><em>calls.</em></span></span></h2><p class="who"><span>Included in</span><b class="full">Full Access</b><b class="calls">Calls Only</b></p></header>
+    <div class="ch-intro"><p class="lead">Trade callouts in the designated calls channels. These are cards from past calls.</p>
+      <div class="arrows"><button type="button" data-scroll="rail" data-dir="-1" aria-label="Previous cards">&larr;</button><button type="button" data-scroll="rail" data-dir="1" aria-label="Next cards">&rarr;</button></div></div>
+  </div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Past call cards, scroll sideways"><figure class="tile card"><button type="button" data-view="/assets/img/call-scam.jpg" data-cap="$SCAM &middot; called at 42.4K &middot; 383X token move after 1d 3h" aria-label="Open $SCAM call card"><img src="/assets/img/call-scam.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Phanes call card: $SCAM called at 42.4K market cap, 383X after 1d 3h"></button><figcaption><b>$SCAM</b><span>The ironic &ldquo;scam&rdquo; story started getting attention.</span><em>383X token move</em></figcaption></figure><figure class="tile card"><button type="button" data-view="/assets/img/call-cate.jpg" data-cap="$CATE &middot; called at 50.5K &middot; 1609X token move after 8d 1h" aria-label="Open $CATE call card"><img src="/assets/img/call-cate.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Phanes call card: $CATE called at 50.5K market cap, 1609X after 8d 1h"></button><figcaption><b>$CATE</b><span>Doge&rsquo;s owners rescued a cat named Cate. The internet did the rest.</span><em>1609X token move</em></figcaption></figure><figure class="tile card"><button type="button" data-view="/assets/img/call-jimothy.jpg" data-cap="$JIMOTHY &middot; called at 79.9K &middot; 573X token move after 18d 7h" aria-label="Open $JIMOTHY call card"><img src="/assets/img/call-jimothy.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Phanes call card: $JIMOTHY called at 79.9K market cap, 573X after 18d 7h"></button><figcaption><b>$JIMOTHY</b><span>A raccoon from the Seattle area goes viral. So does the coin.</span><em>573X token move</em></figcaption></figure><figure class="tile card"><button type="button" data-view="/assets/img/call-bop.jpg" data-cap="$BOP &middot; called at 40.9K &middot; 116X token move after 12d 9h" aria-label="Open $BOP call card"><img src="/assets/img/call-bop.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Phanes call card: $BOP called at 40.9K market cap, 116X after 12d 9h"></button><figcaption><b>$BOP</b><span>A bear gets stuck on a utility pole in Arizona.</span><em>116X token move</em></figcaption></figure><figure class="tile card"><button type="button" data-view="/assets/img/call-sharkdog.jpg" data-cap="$SHARKDOG &middot; called at 12.5K &middot; 95X token move after 9d 6h" aria-label="Open $SHARKDOG call card"><img src="/assets/img/call-sharkdog.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Phanes call card: $SHARKDOG called at 12.5K market cap, 95X after 9d 6h"></button><figcaption><b>$SHARKDOG</b><span>A dog in a shark costume, chilling on the water.</span><em>95X token move</em></figcaption></figure><figure class="tile card"><button type="button" data-view="/assets/img/call-burnie.jpg" data-cap="$BURNIE &middot; called at 345.8K &middot; 68.4X token move after 25d 17h" aria-label="Open $BURNIE call card"><img src="/assets/img/call-burnie.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Phanes call card: $BURNIE called at 345.8K market cap, 68.4X after 25d 17h"></button><figcaption><b>$BURNIE</b><span>Token burns started getting attention.</span><em>68.4X token move</em></figcaption></figure><figure class="tile card"><button type="button" data-view="/assets/img/call-musk.jpg" data-cap="$MUSK &middot; called at 35.3K &middot; 18.4X token move after 11h 36m" aria-label="Open $MUSK call card"><img src="/assets/img/call-musk.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Phanes call card: $MUSK called at 35.3K market cap, 18.4X after 11h 36m"></button><figcaption><b>$MUSK</b><span>Called at 35.3K. 11 hours 36 minutes later the card read 18.4X.</span><em>18.4X token move</em></figcaption></figure></div>
+  <div class="wrap"><p class="risk">Each multiple is how far the token moved after the call, as tracked by Phanes. Historical moves, not member profit, and not a sign of what comes next. Most memecoins lose value.</p></div>
+</section>
+
+<section id="ch-community" class="chapter community">
+  <figure class="full-photo" data-zoom><img src="/assets/img/founder.jpg" width="900" height="1200" loading="lazy" decoding="async" alt="Chepeex, founder of Trader U, at a gas station at night"></figure>
+  <div class="wrap">
+    <header class="ch-head"><p class="num" aria-hidden="true">03</p><h2 class="title"><span class="line"><span style="--i:0">The</span></span><span class="line"><span style="--i:1"><em>community.</em></span></span></h2><p class="who"><span>Included in</span><b class="full">Full Access</b></p></header>
+    <ul class="channels">
+      <li data-r><h3>lessons</h3><p>The core material, in order.</p></li>
+      <li data-r><h3>student-chat</h3><p>Ideas, questions and people who are locked in.</p></li>
+      <li data-r><h3>student-help</h3><p>Stuck on a lesson or a setup? Ask.</p></li>
+      <li data-r><h3>market-discussion</h3><p>What is moving, what people are seeing and why it matters.</p></li>
+    </ul>
+    <p class="note">Nobody trades for you. Every decision is yours.</p>
+  </div>
+</section>
+
+<section id="ch-workshops" class="chapter workshops">
+  <div class="wrap">
+    <header class="ch-head"><p class="num" aria-hidden="true">04</p><h2 class="title"><span class="line"><span style="--i:0">The</span></span><span class="line"><span style="--i:1">workshops.</span></span></h2><p class="who"><span>Sold separately</span><b class="sep">Not part of either membership</b></p></header>
+    <ul class="skills"><li data-r>Better entries</li><li data-r>Risk + position sizing</li><li data-r>Taking profit</li><li data-r>Finding coins early</li><li data-r>Reading memecoin charts</li><li data-r>Your daily routine</li></ul>
+    <div class="ch-intro"><p class="lead">Short live sessions, about 30 minutes, two to three a month, with live Q&amp;A. A separate product from both memberships.</p><a class="btn btn-line" href="/workshops/" data-magnet><span>See workshops <span class="arr" aria-hidden="true">&rarr;</span></span></a></div>
+  </div>
+</section>
+
+<section id="ch-mind" class="chapter mind">
+  <div class="wrap">
+    <header class="ch-head"><p class="num" aria-hidden="true">05</p><h2 class="title"><span class="line"><span style="--i:0">The</span></span><span class="line"><span style="--i:1">mindset.</span></span></h2></header>
+    <blockquote data-r>&ldquo;People bought memecoins they did not understand. They followed calls and jumped in late. They had no place to ask questions or watch how experienced traders think. Trader U is that place.&rdquo;</blockquote>
+    <p class="by">Chepeex &mdash; Founder, Trader U</p>
+    <ul class="habits"><li>Keep a journal.</li><li>Review every trade.</li><li>Pick your exit first.</li></ul>
+  </div>
+</section>
+
+<section id="trenches" class="trenches">
+  <div class="wrap">
+    <header class="sec-head"><p class="eyebrow">Inside the trenches</p><h2 class="giant"><span class="line"><span style="--i:0">Before it was</span></span><span class="line"><span style="--i:1"><em>trending.</em></span></span></h2><p class="lead">One past call, $SCAM, from the story to the card.</p></header>
+    <div class="study">
+      <div class="scope">
+        <div class="scope-frame" aria-hidden="true">
+          <div class="pane on"><p class="tag">Narrative</p><p class="big">&ldquo;Scam&rdquo;<br><em>catches on</em></p></div>
+          <div class="pane"><img src="/assets/img/call-scam.jpg" alt="" width="1200" height="675" loading="lazy"></div>
+          <div class="pane"><p class="tag">Confirmation</p><p class="big">Volume up.<br><em>Wallets in.</em></p></div>
+          <div class="pane mult"><p class="tag">Token move since the call</p><p class="big"><em id="count">383X</em></p><div class="bar"><i id="bar"></i></div><p class="ends"><span>Called: 42.4K market cap</span><span>Card: 1d 3h later</span></p><p class="fine">Two recorded points. No price path is drawn between them.</p></div>
+          <div class="pane"><p class="tag">Risk</p><p class="big">Size it<br><em>first.</em></p></div>
+          <div class="pane"><p class="tag">Review</p><p class="big">Why in?<br>Why then?<br><em>When out?</em></p></div>
+        </div>
+        <div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <button type="button" class="open-card" data-view="/assets/img/call-scam.jpg" data-cap="$SCAM &middot; called at 42.4K &middot; 383X token move after 1d 3h">Open the original card <span class="arr" aria-hidden="true">&rarr;</span></button>
+      </div>
+      <ol class="steps"><li data-step="0" class="on"><p class="tag">01 &middot; What caught attention</p><h3>A joke starts to stick</h3><p>The ironic &ldquo;scam&rdquo; story began pulling attention. Before the chart, there is the narrative.</p></li><li data-step="1"><p class="tag">02 &middot; The call</p><h3>Posted while it&rsquo;s small</h3><p>The card records the call at a 42.4K market cap, posted by AVOID.CHRIS.</p></li><li data-step="2"><p class="tag">03 &middot; The check</p><h3>Is anyone acting on it?</h3><p>Volume went up and tracked wallets began buying. A story is one thing. Money moving is another.</p></li><li data-step="3"><p class="tag">04 &middot; What happened</p><h3>383X in 1 day 3 hours</h3><p>That is how far the token moved after the call, as the card reads it. It is not what any member made.</p></li><li data-step="4"><p class="tag">05 &middot; The risk</p><h3>Small cap, violent swings</h3><p>The amount used was sized for a small, risky coin. It could just as easily have gone to zero.</p></li><li data-step="5"><p class="tag">06 &middot; The lesson</p><h3>Decide before you buy</h3><p>Why am I in, how much can I lose, and where do I get out? Most memecoins lose value.</p></li></ol>
+    </div>
+    <p class="risk">A historical example, chosen because it moved. It is not a typical result or an expected outcome.</p>
+  </div>
+</section>
+
+<section id="inside" class="sec inside">
+  <div class="wrap">
+    <header class="sec-head"><h2 class="giant small"><span class="line"><span style="--i:0">This is what&rsquo;s</span></span><span class="line"><span style="--i:1">happening</span></span><span class="line"><span style="--i:2"><em>inside Trader U.</em></span></span></h2></header>
+    <div class="ch-intro"><p class="lead">Member videos, past call cards and the founder. Tap anything to open it full screen.</p>
+      <div class="arrows"><button type="button" data-scroll="reel" data-dir="-1" aria-label="Previous">&larr;</button><button type="button" data-scroll="reel" data-dir="1" aria-label="Next">&rarr;</button></div></div>
+  </div>
+  <div class="rail reel" id="reel" tabindex="0" aria-label="Trader U media, scroll sideways">
+    <figure class="tile tall"><button type="button" data-view="/assets/video/member-1.mp4" data-captions="/assets/video/member-1.vtt" data-id="member_1" data-cap="Indira, Raleigh, NC"><video muted loop playsinline preload="none" data-poster="/assets/img/member-1.jpg" data-preview="/assets/video/member-1.mp4" tabindex="-1"></video><span class="play">Play</span></button><figcaption><b>Indira</b><span>Raleigh, NC</span></figcaption></figure>
+    <figure class="tile wide"><button type="button" data-view="/assets/traderu-homepage-cut.mp4" data-captions="/assets/traderu-homepage-cut.en.vtt" data-id="intro" data-cap="Trader U introduction film"><video muted loop playsinline preload="none" data-poster="/assets/traderu-homepage-cut-poster.jpg" data-preview="/assets/traderu-homepage-cut.mp4" tabindex="-1"></video><span class="play">Play</span></button><figcaption><b>The film</b><span>23 seconds</span></figcaption></figure>
+    <figure class="tile tall"><button type="button" data-view="/assets/video/member-2.mp4" data-captions="/assets/video/member-2.vtt" data-id="member_2" data-cap="Trader U member"><video muted loop playsinline preload="none" data-poster="/assets/img/member-2.jpg" data-preview="/assets/video/member-2.mp4" tabindex="-1"></video><span class="play">Play</span></button><figcaption><b>Member video</b><span>In their own words</span></figcaption></figure>
+    <figure class="tile wide"><button type="button" data-view="/assets/img/call-cate.jpg" data-cap="$CATE &middot; called at 50.5K &middot; 1609X token move after 8d 1h" aria-label="Open $CATE call card"><img src="/assets/img/call-cate.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Phanes call card: $CATE called at 50.5K market cap, 1609X after 8d 1h"></button><figcaption><b>$CATE</b><span>Past call &middot; 1609X token move</span></figcaption></figure><figure class="tile wide"><button type="button" data-view="/assets/img/call-jimothy.jpg" data-cap="$JIMOTHY &middot; called at 79.9K &middot; 573X token move after 18d 7h" aria-label="Open $JIMOTHY call card"><img src="/assets/img/call-jimothy.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Phanes call card: $JIMOTHY called at 79.9K market cap, 573X after 18d 7h"></button><figcaption><b>$JIMOTHY</b><span>Past call &middot; 573X token move</span></figcaption></figure><figure class="tile wide"><button type="button" data-view="/assets/img/call-burnie.jpg" data-cap="$BURNIE &middot; called at 345.8K &middot; 68.4X token move after 25d 17h" aria-label="Open $BURNIE call card"><img src="/assets/img/call-burnie.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Phanes call card: $BURNIE called at 345.8K market cap, 68.4X after 25d 17h"></button><figcaption><b>$BURNIE</b><span>Past call &middot; 68.4X token move</span></figcaption></figure>
+    <figure class="tile tall"><button type="button" data-view="/assets/img/founder.jpg" data-cap="Chepeex, founder of Trader U" aria-label="Open photo of the founder"><img src="/assets/img/founder.jpg" width="900" height="1200" loading="lazy" decoding="async" alt="Chepeex, founder of Trader U"></button><figcaption><b>Chepeex</b><span>Founder</span></figcaption></figure>
+  </div>
+  <div class="wrap"><p class="risk">Member videos are individual experiences, not typical results. Trading memecoins is high risk and you can lose what you put in.</p></div>
+</section>
+
+<section id="pricing" class="sec pricing">
+  <div class="wrap">
+    <header class="sec-head"><p class="eyebrow">Membership</p><h2 class="giant"><span class="line"><span style="--i:0">Choose your</span></span><span class="line"><span style="--i:1"><em>access.</em></span></span></h2><p class="lead">Whether you&rsquo;re here for the calls or ready to learn the entire game, there&rsquo;s a place for you inside Trader U.</p></header>
     <div class="plans">
-      <article class="plan plan-full" aria-labelledby="plan-full-h">
-        <div class="plan-price">
-          <p class="plan-label"><span>Full Access</span><b>Best value</b></p>
+      <article class="plan full" aria-labelledby="p-full">
+        <div class="pass" data-tilt><img src="/assets/fx/pass-full.webp" width="720" height="960" loading="lazy" decoding="async" alt="Black titanium Full Access pass with orange detailing"></div>
+        <div class="plan-body">
+          <p class="plan-name" id="p-full"><span>Full Access</span><b>Primary offer</b></p>
           <p class="price">$299</p>
           <p class="term">One-time payment</p>
+          <h3>Learn the entire game.</h3>
+          <ul class="yes"><li>Everything in Calls Only</li><li>Full trading course</li><li>Private Discord community</li><li>Memecoin research strategies</li><li>Wallet tracking education</li><li>Risk management</li><li>Entry and exit strategies</li><li>Educational resources</li><li>Lifetime access to core lessons</li></ul>
+          <div class="plan-cta"><a href="/checkout" class="btn btn-go" data-cta="pricing" data-plan="full" data-value="299" data-magnet><span>Join Trader U 3.0 <i aria-hidden="true">&mdash;</i> <b>$299</b></span></a>
+          <p class="plan-fine">One payment. No recurring membership fees.</p></div>
         </div>
-        <div class="plan-intro">
-          <h3 id="plan-full-h">Learn the entire game.</h3>
-          <p>Go beyond the calls. Learn how to find opportunities, understand narratives and develop your own trading strategy.</p>
-        </div>
-        <div class="plan-list"><ul class="yes"><li>Everything in Calls Only</li><li>Full trading course</li><li>Private Discord community</li><li>Memecoin research strategies</li><li>Wallet tracking education</li><li>Risk management</li><li>Entry and exit strategies</li><li>Educational resources</li><li>Lifetime access to core lessons</li></ul></div>
-        <a href="/checkout" class="btn btn-go" data-cta="pricing" data-plan="full" data-value="299">Get Full Access <span aria-hidden="true">&mdash;</span> <span class="p">$299</span></a>
-        <p class="plan-fine">One payment. No recurring membership fees.</p>
       </article>
-      <article class="plan plan-calls" id="access-calls" aria-labelledby="plan-calls-h">
-        <div class="plan-price">
-          <p class="plan-label"><span>Calls Only</span></p>
-          <p class="price">$99</p>
-          <p class="term">Every 2 weeks</p>
-        </div>
-        <div class="plan-intro">
-          <h3 id="plan-calls-h">Get in the trenches.</h3>
-          <p>Get access to community trade callouts and follow what traders are watching.</p>
-        </div>
-        <div class="plan-list">
-          <ul class="yes"><li>Trade callouts</li><li>Access to designated calls channels</li></ul>
-          <p class="plan-not">Does not include</p>
+      <article class="plan calls-plan" id="access-calls" aria-labelledby="p-calls">
+        <div class="pass" data-tilt><img src="/assets/fx/pass-calls.webp" width="720" height="960" loading="lazy" decoding="async" alt="Brushed steel Calls Only pass with white detailing"></div>
+        <div class="plan-body">
+          <p class="plan-name" id="p-calls"><span>Calls Only</span></p>
+          <p class="price">$99.99</p>
+          <p class="term">Billed every 14 days</p>
+          <h3>Get in the trenches.</h3>
+          <ul class="yes"><li>Access to the designated calls channels only</li></ul>
+          <p class="not">Not included</p>
           <ul class="no"><li>Full trading course</li><li>Full community access</li><li>Educational resources</li></ul>
+          <div class="plan-cta"><a href="/checkout/calls" class="btn btn-line" data-cta="pricing_calls" data-plan="calls" data-value="99.99" data-magnet><span>Start today <i aria-hidden="true">&mdash;</i> <b>$99.99</b></span></a>
+          <p class="plan-fine">Recurring subscription: $99.99 billed every 14 days. Not an installment plan toward Full Access.</p></div>
         </div>
-        <a href="/checkout/calls" class="btn btn-line" data-cta="pricing_calls" data-plan="calls" data-value="99">Start today <span aria-hidden="true">&mdash;</span> <span class="p">$99</span></a>
-        <p class="plan-fine">Recurring payment: $99 every 14 days until cancelled. Does not automatically convert into full membership.</p>
       </article>
     </div>
-    <p class="get-note">Taxes and fees that apply are added at checkout. Trade callouts are not financial advice, and you can lose what you put in. Workshops and 1-on-1 mentorship are separate products and are not included in either membership.</p>
+    <p class="fineprint">Taxes and fees that apply are added at checkout. Calls are not financial advice, and you can lose what you put in. Workshops and 1-on-1 mentorship are separate products and are not included in either membership.</p>
   </div>
 </section>
 
-<section id="fit" class="sec band">
-  <div class="wrap">
-    <h2 class="d h2" data-r>Built for the ones<br><em>who want to know why.</em></h2>
-    <div class="fit">
-      <div class="yes"><h3>This is you</h3><ul>
-        <li>New, and done guessing</li><li>Tired of buying the top</li><li>Want a crew watching with you</li><li>Ready to put in the reps</li>
-      </ul></div>
-      <div class="no"><h3>Not for you</h3><ul>
-        <li>You want guaranteed wins</li><li>You want someone to trade for you</li><li>You won&rsquo;t study</li><li>You would risk money you need</li>
-      </ul></div>
-    </div>
-  </div>
-</section>
-
-<section id="faq" class="sec">
-  <div class="wrap faq-wrap">
-    <div><p class="kicker">FAQ</p><h2 class="d h2">Before<br><em>you join.</em></h2><p class="sub">Something else? Hit Live Help and the team will reply by email.</p></div>
-    <div class="faq"><details class="faq-item"><summary>What is Trader U?</summary><p>A memecoin trading community with step-by-step education. You learn how to find narratives, read the market, plan entries and exits and manage risk, alongside other members.</p></details><details class="faq-item"><summary>What is the difference between Calls Only and Full Access?</summary><p>Calls Only gives you trade callouts and the designated calls channels. It does not include the trading course, full community access or educational resources. Full Access includes everything in Calls Only, plus the full trading course, the private Discord community, educational resources and lifetime access to the core lessons.</p></details><details class="faq-item"><summary>How am I billed?</summary><p>Calls Only is a recurring payment of $99 every 14 days. Full Access is a single payment of $299 with no recurring membership fees. Taxes and fees that apply are added at checkout.</p></details><details class="faq-item"><summary>Does Calls Only turn into Full Access?</summary><p>No. Calls Only does not automatically convert into full membership.</p></details><details class="faq-item"><summary>How do I cancel Calls Only?</summary><p><span class="tbc">To be confirmed before launch:</span> how to cancel, when cancellation takes effect and what happens to channel access.</p></details><details class="faq-item"><summary>I have never traded. Can I join?</summary><p>Yes. With Full Access you start with wallet setup and how the market works, then build up to narratives, entries, exits and risk.</p></details><details class="faq-item"><summary>Is this a signals group?</summary><p>Trader U shares community trade callouts, and Calls Only is built around them. They show what traders are watching. They are not financial advice, instructions or copy trading. You decide what to do, and you can lose money. Full Access teaches you how to research ideas and make your own decisions.</p></details><details class="faq-item"><summary>What happens after I pay?</summary><p>You get access to what your membership includes. Full Access covers the lessons and community. Calls Only covers the designated calls channels.</p></details><details class="faq-item"><summary>Are workshops or mentorship included?</summary><p>No. Workshops and 1-on-1 mentorship are separate products.</p></details><details class="faq-item"><summary>What is the refund policy?</summary><p>All purchases are final and non-refundable because members receive immediate access to the curriculum, tools, community, and digital resources. Trading results are never guaranteed.</p></details></div>
+<section id="faq" class="sec faq">
+  <div class="wrap faq-grid">
+    <header><p class="eyebrow">FAQ</p><h2 class="giant small"><span class="line"><span style="--i:0">Before</span></span><span class="line"><span style="--i:1"><em>you join.</em></span></span></h2><p class="lead">Something else? Hit Live Help and the team will reply by email.</p></header>
+    <div class="qa"><details class="faq-item"><summary>What is Trader U 3.0?</summary><p>The next era of Trader U: a memecoin trading community with step-by-step education. Full Access covers the course and the community. Calls Only covers the designated calls channels.</p></details><details class="faq-item"><summary>What is the difference between Full Access and Calls Only?</summary><p>Full Access is one payment of $299. It includes the full trading course, the private Discord community, the calls channels, educational resources and lifetime access to the core lessons. Calls Only is a $99.99 recurring subscription that gives access to the designated calls channels only.</p></details><details class="faq-item"><summary>How am I billed?</summary><p>Full Access is a single payment of $299 with no recurring membership fees. Calls Only is billed $99.99 every 14 days. Taxes and fees that apply are added at checkout.</p></details><details class="faq-item"><summary>Is $99.99 a payment toward Full Access?</summary><p>No. Calls Only is a separate subscription. It is not an installment plan and it does not turn into Full Access.</p></details><details class="faq-item"><summary>How do I cancel Calls Only?</summary><p><span class="tbc">To be confirmed before launch:</span> how to cancel, when cancellation takes effect and what happens to channel access.</p></details><details class="faq-item"><summary>I have never traded. Can I join?</summary><p>Yes. With Full Access you start with wallet setup and how the market works, then build up to narratives, entries, exits and risk.</p></details><details class="faq-item"><summary>Are the calls financial advice?</summary><p>No. They show what traders are watching. They are not advice, instructions or copy trading. You decide what to do, and you can lose money.</p></details><details class="faq-item"><summary>Are workshops or mentorship included?</summary><p>No. Workshops and 1-on-1 mentorship are separate products.</p></details><details class="faq-item"><summary>What is the refund policy?</summary><p>All purchases are final and non-refundable because members receive immediate access to the curriculum, tools, community, and digital resources. Trading results are never guaranteed.</p></details></div>
   </div>
 </section>
 
 <section id="join" class="sec final">
   <div class="wrap">
-    <h2 class="d" data-r>You&rsquo;ve seen the charts.<br>Now learn to read them.</h2>
-    <p>The market moves fast. Get around people who are locked in.</p>
-    <a href="/checkout" class="btn btn-ink" data-cta="final">Join Trader U <span aria-hidden="true">&mdash;</span> <span class="p">$299</span></a>
-    <p class="micro">Full Access is a one-time payment. No recurring membership fees.</p>
+    <h2 class="giant"><span class="line"><span style="--i:0">You&rsquo;ve seen</span></span><span class="line"><span style="--i:1">the charts.</span></span><span class="line"><span style="--i:2">Now learn</span></span><span class="line"><span style="--i:3">to read them.</span></span></h2>
+    <a href="/checkout" class="btn btn-ink" data-cta="final" data-plan="full" data-value="299" data-magnet><span>Join Trader U 3.0 <i aria-hidden="true">&mdash;</i> <b>$299</b></span></a>
+    <p>Full Access is a one-time payment. No recurring membership fees.</p>
   </div>
 </section>
+</div>
 </main>
 
 <footer>
   <div class="wrap">
-    <div class="foot"><span class="brand">Trader <b>U</b></span>
+    <div class="foot"><span class="brand">Trader <b>U</b> <em>3.0</em></span>
       <nav aria-label="Legal"><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a><a href="refund.html">Refund Policy</a><a href="eula.html">EULA</a></nav></div>
     <p class="legal">© 2026 Trader U. Memecoin trading involves significant risk. Most memecoins lose value, and you may lose all capital used in a trade. Past performance is not indicative of future results. Trader U provides educational content and does not provide financial, investment, legal, or tax advice. Never trade more than you can afford to lose.</p>
   </div>
 </footer>
 
-<div class="sticky" id="sticky"><a href="/checkout" class="btn btn-go" data-cta="sticky">Join Trader U <span aria-hidden="true">&mdash;</span> <span class="p">$299</span></a></div>
+<div class="sticky" id="sticky"><a href="/checkout" class="btn btn-go" data-cta="sticky" data-plan="full" data-value="299" data-magnet><span>Join Trader U <i aria-hidden="true">&mdash;</i> <b>$299</b></span></a></div>
 
 <button id="live-help-btn" type="button" aria-haspopup="dialog" aria-controls="help-modal" aria-label="Live Help" class="live-help">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Live Help</span>
 </button>
 
-<dialog class="lb" id="lightbox" aria-label="Expanded call card">
-  <img alt="">
-  <div class="bar"><span></span><button type="button" data-close aria-label="Close">&#10005;</button></div>
+<dialog id="viewer" aria-label="Full screen viewer">
+  <button type="button" data-close aria-label="Close">&#10005;</button>
+  <div class="viewer-body"></div>
+  <p class="viewer-cap"></p>
+</dialog>
+
+<dialog id="promo" aria-labelledby="promo-h">
+  <button type="button" class="promo-x" data-close aria-label="Close">&#10005;</button>
+  <div class="promo-art"><img data-src="/assets/fx/promo.jpg" alt="" width="900" height="1100"></div>
+  <div class="promo-body">
+    <p class="promo-kicker">Not ready to go all in?</p>
+    <h2 id="promo-h">Get the <br><em>calls.</em></h2>
+    <p class="promo-price"><b>$99.99</b><span>Every 14 days</span></p>
+    <p class="promo-copy">Get access to the Trader U calls channels with a recurring membership.</p>
+    <a href="/checkout/calls" class="btn btn-go" data-cta="popup" data-plan="calls" data-value="99.99" data-magnet><span>Start today <i aria-hidden="true">&mdash;</i> <b>$99.99</b></span></a>
+    <a href="#pricing" class="btn btn-line" data-close data-track="popup_view_full"><span>View Full Access <i aria-hidden="true">&mdash;</i> <b>$299</b></span></a>
+    <button type="button" class="promo-no" data-close>No thanks</button>
+    <p class="promo-fine">$99.99 is billed every 14 days. Calls channels only. Not an installment plan toward the $299 membership.</p>
+  </div>
 </dialog>
 
 <div id="help-modal" class="fixed inset-0 z-[70]">
@@ -754,41 +867,6 @@ dialog.lb::backdrop{background:rgba(0,0,0,.92)}
 </div>
 
 <script>
-  // Nav solid-on-scroll
-  const nav = document.getElementById('site-nav');
-  function updateNav() {
-    if (window.scrollY > 40) nav.classList.add('nav-solid');
-    else nav.classList.remove('nav-solid');
-  }
-  updateNav();
-  window.addEventListener('scroll', updateNav, { passive: true });
-
-  // Mobile menu
-  const mobileMenu = document.getElementById('mobile-menu');
-  const hamburgerBtn = document.getElementById('hamburger-btn');
-  const closeBtn = document.getElementById('mobile-menu-close');
-  const mobileLinks = document.querySelectorAll('.mobile-link');
-
-  function openMenu() {
-    mobileMenu.classList.add('open');
-    mobileMenu.setAttribute('aria-hidden', 'false');
-    hamburgerBtn.setAttribute('aria-expanded', 'true');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeMenu() {
-    mobileMenu.classList.remove('open');
-    mobileMenu.setAttribute('aria-hidden', 'true');
-    hamburgerBtn.setAttribute('aria-expanded', 'false');
-    document.body.style.overflow = '';
-  }
-  hamburgerBtn.addEventListener('click', openMenu);
-  closeBtn.addEventListener('click', closeMenu);
-  document.getElementById('mobile-menu-backdrop').addEventListener('click', closeMenu);
-  mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && mobileMenu.classList.contains('open')) closeMenu();
-  });
-
   // FAQ: keep only one panel open at a time
   document.querySelectorAll('details.faq-item').forEach(item => {
     item.addEventListener('toggle', () => {
@@ -952,13 +1030,17 @@ dialog.lb::backdrop{background:rgba(0,0,0,.92)}
 <script>
 (function () {
   var doc = document.documentElement;
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
+  var store = {
+    get: function (s, k) { try { return window[s].getItem(k); } catch (e) { return null; } },
+    set: function (s, k, v) { try { window[s].setItem(k, v); } catch (e) {} }
+  };
 
-  /* ── Conversion events ──
-     One push per action to window.dataLayer (GTM / GA4) and to Cloudflare Zaraz when present.
-     No collector is installed by this file. */
+  /* ── Conversion events: one push per action to dataLayer (GTM / GA4) and Cloudflare Zaraz when present ── */
   window.dataLayer = window.dataLayer || [];
   function track(name, props) {
     var data = props || {};
@@ -969,10 +1051,10 @@ dialog.lb::backdrop{background:rgba(0,0,0,.92)}
   document.addEventListener('click', function (e) {
     var cta = e.target.closest('[data-cta]');
     if (cta) {
-      var now = Date.now();
-      var plan = cta.dataset.plan || 'full';
+      var now = Date.now(), plan = cta.dataset.plan || 'full';
       if (now - (lastCheckout[plan] || 0) > 1500) track('checkout_initiated', { cta_location: cta.dataset.cta, plan: plan, value: Number(cta.dataset.value || 299), currency: 'USD' });
       lastCheckout[plan] = now;
+      store.set('sessionStorage', 'u3-checkout', '1');
       return;
     }
     var other = e.target.closest('[data-track]');
@@ -985,96 +1067,342 @@ dialog.lb::backdrop{background:rgba(0,0,0,.92)}
       if (d.open && !d.dataset.seen) { d.dataset.seen = '1'; track('faq_open', { question: $('summary', d).textContent }); }
     });
   });
-  $$('video[data-video]').forEach(function (v) {
+  function watch(v, id) {
     var seen = {};
-    function once(key, name, extra) { if (!seen[key]) { seen[key] = 1; track(name, Object.assign({ video: v.dataset.video }, extra)); } }
-    v.addEventListener('play', function () {
-      once('play', 'video_play');
-      $$('video[data-video]').forEach(function (o) { if (o !== v) o.pause(); });
-    });
+    function once(key, name, extra) { if (!seen[key]) { seen[key] = 1; track(name, Object.assign({ video: id }, extra)); } }
+    v.addEventListener('play', function () { once('play', 'video_play'); });
     v.addEventListener('timeupdate', function () {
       if (!v.duration) return;
       var p = v.currentTime / v.duration;
       [25, 50, 75].forEach(function (m) { if (p * 100 >= m) once(m, 'video_progress', { percent: m }); });
     });
     v.addEventListener('ended', function () { once('end', 'video_complete'); });
-  });
+  }
+  /* posters load as their video nears the screen */
+  var posterIO = 'IntersectionObserver' in window && new IntersectionObserver(function (es) {
+    es.forEach(function (en) { if (en.isIntersecting) { en.target.poster = en.target.dataset.poster; posterIO.unobserve(en.target); } });
+  }, { rootMargin: '600px' });
+  $$('video[data-poster]').forEach(function (v) { if (posterIO) posterIO.observe(v); else v.poster = v.dataset.poster; });
+  $$('video[data-video]').forEach(function (v) { watch(v, v.dataset.video); });
 
-  /* ── Hero background loop: skipped for reduced motion and data saver ── */
-  var loop = $('#hero-loop');
-  var saver = navigator.connection && navigator.connection.saveData;
-  if (!reduce && !saver) {
-    loop.src = loop.dataset.src;
-    loop.muted = true;
-    var p = loop.play();
-    if (p && p.catch) p.catch(function () {});
+  /* ── 3D journey ── */
+  var journey = $('#journey'), canvas = $('#gl'), backdrop = $('#backdrop'), beats = $$('[data-beat]');
+  var portraitQ = window.matchMedia('(max-aspect-ratio: 9/10)');
+  var scene = null, mode = 'poster', chapter = 0, target = 0, px = 0, py = 0, tx = 0, ty = 0;
+  var visible = true, raf = 0, odd = false, live = 'high', introStart = 0, ratio = 1, frames = 0, slow = 0, last = 0, size = '';
+  var tops = [];
+  function measure() {
+    tops = beats.map(function (b) { return b.offsetTop; });
+    tops.push(tops[tops.length - 1] + beats[beats.length - 1].offsetHeight);
+  }
+  function chapterAt() {
+    var y = window.scrollY - journey.offsetTop, i = 0;
+    while (i < beats.length - 1 && y >= tops[i + 1]) i++;
+    return i + clamp((y - tops[i]) / (tops[i + 1] - tops[i]), 0, 1);
+  }
+  function orientation() { return portraitQ.matches ? 'm' : 'd'; }
+  function still(name) { return 'url(/assets/fx/' + name + '-' + orientation() + '.jpg)'; }
+  var stillShown = '';
+  /* Low-power and unsupported devices get stills and a short loop rendered from the same scene. */
+  function fallbackChapter(c) {
+    var name = c < 0.55 ? 'hero' : c < 1.55 ? 'engrave' : c < 2.55 ? 'edge' : c < 3.75 ? 'three' : 'inside';
+    var key = name + orientation();
+    if (key === stillShown) return;
+    stillShown = key;
+    backdrop.style.backgroundImage = still(name);
+    var v = $('video', backdrop);
+    if (v) v.style.display = name === 'hero' ? '' : 'none';
+  }
+  function useFallback(why) {
+    mode = why === 'reduced' ? 'poster' : 'video';
+    doc.dataset.render = mode;
+    journey.classList.remove('live');
+    if (scene) { try { scene.dispose(); } catch (e) {} scene = null; }
+    stillShown = '';
+    fallbackChapter(chapterAt());
+    if (mode === 'video' && !$('video', backdrop)) {
+      var v = document.createElement('video');
+      v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
+      v.src = '/assets/fx/loop-' + orientation() + '.mp4';
+      backdrop.appendChild(v);
+      var p = v.play(); if (p && p.catch) p.catch(function () { v.remove(); });
+    }
+  }
+  function pickTier() {
+    var q = /[?&]render=(high|standard|low|none)/.exec(location.search);
+    if (q) return q[1];
+    var saver = navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ''));
+    if (saver || (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2)) return 'low';
+    var test = document.createElement('canvas'), gl = null;
+    try { gl = test.getContext('webgl2', { failIfMajorPerformanceCaveat: true }); } catch (e) {}
+    if (!gl) return 'none';
+    var lose = gl.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext();
+    return !fine || window.innerWidth < 900 ? 'standard' : 'high';
+  }
+  function sizeScene(tier) {
+    if (!scene) return;
+    var w = canvas.clientWidth, h = canvas.clientHeight;
+    /* portrait: the coin sits in the open field between the navigation and the headline block */
+    var box = null;
+    if (portraitQ.matches) {
+      var lockup = $('.lockup').getBoundingClientRect().top + window.scrollY - journey.offsetTop;
+      box = { top: $('#nav').offsetHeight + 4, bottom: Math.max(lockup - 6, 170) };
+    }
+    var key = [w, h, ratio, box && box.bottom].join();
+    if (key === size) return;
+    size = key;
+    scene.resize(w, h, ratio, box);
+  }
+  function loop(now) {
+    raf = 0;
+    if (!scene || !visible || document.hidden) return;
+    /* phones drop to 30 frames a second once the camera has settled, to save heat and battery */
+    var settled = live === 'standard' && Math.abs(target - chapter) < 0.002 && now - introStart > 3000;
+    if (settled && (odd = !odd)) { raf = requestAnimationFrame(loop); return; }
+    var dt = last ? Math.min(now - last, 100) : 16; last = now;
+    var k = 1 - Math.pow(0.0016, dt / 1000);
+    chapter += (target - chapter) * k; px += (tx - px) * k; py += (ty - py) * k;
+    var intro = introStart < 0 ? 10 : (now - introStart) / 1000;
+    scene.frame({ chapter: chapter, time: now / 1000, intro: intro, px: px, py: py });
+    /* adaptive quality: lower the resolution first, give up on real time only if that is not enough */
+    if (intro > 1.2 && !settled) {
+      frames++; slow += dt;
+      if (frames === 45) {
+        var avg = slow / frames; frames = 0; slow = 0;
+        if (avg > 24 && ratio > 1) { ratio = Math.max(1, ratio - 0.25); size = ''; sizeScene(); }
+        else if (avg > 55 && !/render=/.test(location.search)) { useFallback('slow'); return; }
+      }
+    }
+    raf = requestAnimationFrame(loop);
+  }
+  function wake() { if (scene && visible && !raf && !document.hidden) { last = 0; raf = requestAnimationFrame(loop); } }
+
+  function boot() {
+    measure();
+    target = chapter = chapterAt();
+    if (reduce) { useFallback('reduced'); return; }
+    var tier = pickTier();
+    if (tier === 'none' || tier === 'low') { useFallback(tier); return; }
+    var started = performance.now();
+    var late = setTimeout(function () { if (!scene) fallbackChapter(chapterAt()); }, 1800);
+    /* let the headline paint before the 3D code starts working */
+    new Promise(function (go) { requestAnimationFrame(function () { setTimeout(go, 0); }); }).then(function () {
+      return import('/assets/js/scene.js');
+    }).then(function (m) {
+      return m.createScene({ canvas: canvas, tier: tier });
+    }).then(function (s) {
+      clearTimeout(late);
+      live = tier; scene = s; mode = 'live'; doc.dataset.render = tier;
+      ratio = Math.min(window.devicePixelRatio || 1, tier === 'high' ? 2 : 1.5);
+      sizeScene();
+      /* play the reveal only if the scene arrived quickly and the visitor is still at the top */
+      introStart = performance.now() - started < 2200 && window.scrollY < 80 ? performance.now() : -1;
+      scene.frame({ chapter: chapter, time: performance.now() / 1000, intro: introStart < 0 ? 10 : 0 });
+      journey.classList.add('live');
+      canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); useFallback('lost'); });
+      wake();
+    }).catch(function () { clearTimeout(late); useFallback('error'); });
   }
 
-  /* ── Reveal on scroll ── */
-  clearTimeout(window.__rv);
-  var items = $$('[data-r]');
+  if (fine) window.addEventListener('pointermove', function (e) {
+    tx = e.clientX / window.innerWidth - 0.5; ty = e.clientY / window.innerHeight - 0.5;
+  }, { passive: true });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
+    visible = es[0].isIntersecting; wake();
+  }).observe(journey);
+  document.addEventListener('visibilitychange', wake);
+
+  /* ── Reveals ── */
+  clearTimeout(window.__safe);
+  var reveals = $$('[data-r], .giant, .mega, .title, [data-zoom], .pass');
   if ('IntersectionObserver' in window && !reduce) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    items.forEach(function (el) { io.observe(el); });
-  } else items.forEach(function (el) { el.classList.add('in'); });
+    }, { rootMargin: '0px 0px -6% 0px' });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else reveals.forEach(function (el) { el.classList.add('in'); });
 
-  /* ── Day inside: the stage follows the step you are reading ── */
-  var steps = $$('.steps-list li[data-step]'), panels = $$('.stage-panel'), meter = $$('.stage-meter i');
-  var current = 0, ticking = false;
+  /* ── Call study: the frame follows the step being read ── */
+  var steps = $$('.steps li'), panes = $$('.pane'), ticks = $$('.meter i'), count = $('#count'), bar = $('#bar');
+  var current = -1, counting = 0;
+  function runCount() {
+    cancelAnimationFrame(counting);
+    if (reduce) { count.textContent = '383X'; bar.style.transform = 'none'; return; }
+    var from = performance.now();
+    (function tickUp(now) {
+      var t = clamp(((now || from) - from) / 1400, 0, 1), e = 1 - Math.pow(1 - t, 3), v = Math.round(1 + 382 * e);
+      count.textContent = v + 'X'; bar.style.transform = 'scaleX(' + Math.max(1 / 383, v / 383) + ')';
+      if (t < 1) counting = requestAnimationFrame(tickUp);
+    })(from);
+  }
   function setStep(n) {
     if (n === current) return;
     current = n;
     steps.forEach(function (s, i) { s.classList.toggle('on', i === n); });
-    panels.forEach(function (s, i) { s.classList.toggle('on', i === n); });
-    meter.forEach(function (s, i) { s.classList.toggle('on', i <= n); });
-    if (n === steps.length - 1 && !doc.dataset.dayDone) { doc.dataset.dayDone = '1'; track('walkthrough_complete'); }
+    panes.forEach(function (s, i) { s.classList.toggle('on', i === n); });
+    ticks.forEach(function (s, i) { s.classList.toggle('on', i <= n); });
+    if (n === 3) runCount();
+    if (n === steps.length - 1 && !doc.dataset.studyDone) { doc.dataset.studyDone = '1'; track('walkthrough_complete'); }
   }
-  function onScroll() {
-    ticking = false;
-    var stage = $('.stage').getBoundingClientRect();
-    var line = window.innerWidth >= 980 ? window.innerHeight * 0.55 : Math.min(stage.bottom + 90, window.innerHeight * 0.8);
-    var n = 0;
+
+  /* ── Scroll state ── */
+  var nav = $('#nav'), sticky = $('#sticky'), heroBtns = $('.hero-btns'), scope = $('.scope');
+  var hideSticky = [$('#pricing'), $('#join'), $('footer')];
+  var scrolledAt = 0;
+  function update() {
+    var vh = window.innerHeight;
+    target = chapterAt();
+    var jr = journey.getBoundingClientRect();
+    doc.classList.toggle('in-journey', jr.bottom > vh * 0.5 && window.innerWidth < 760);
+    doc.classList.toggle('through', target > 3.96);
+    if (mode !== 'live') fallbackChapter(target); else wake();
+    nav.classList.toggle('solid', window.scrollY > journey.offsetTop + journey.offsetHeight - 260);
+    var sb = scope.getBoundingClientRect(), line = window.innerWidth >= 980 ? vh * 0.55 : Math.min(sb.bottom + 80, vh * 0.82), n = 0;
     steps.forEach(function (s, i) { if (s.getBoundingClientRect().top < line) n = i; });
     setStep(n);
-  }
-
-  /* ── Sticky join bar (small screens) ── */
-  var sticky = $('#sticky'), heroCta = $('.hero-cta'), hideOn = [$('#pricing'), $('#join'), $('footer')];
-  function stickyUpdate() {
-    var vh = window.innerHeight;
-    var past = heroCta.getBoundingClientRect().bottom < 0;
-    var covered = hideOn.some(function (el) { var r = el.getBoundingClientRect(); return r.top < vh * 0.7 && r.bottom > 0; });
+    var past = heroBtns.getBoundingClientRect().bottom < 0;
+    var covered = hideSticky.some(function (el) { var r = el.getBoundingClientRect(); return r.top < vh * 0.75 && r.bottom > 0; });
     var show = past && !covered && window.innerWidth < 820;
     sticky.classList.toggle('show', show);
+    doc.classList.toggle('at-hero', !past && window.innerWidth < 760);
     doc.style.setProperty('--sticky-h', show ? (sticky.offsetHeight - 6) + 'px' : '0px');
   }
-  function frame() { onScroll(); stickyUpdate(); }
-  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
-  window.addEventListener('resize', frame);
-  frame();
-
-  /* ── Card rail ── */
-  var rail = $('#rail');
-  $$('[data-rail]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      rail.scrollBy({ left: +b.dataset.rail * ($('.shot', rail).offsetWidth + 14), behavior: reduce ? 'auto' : 'smooth' });
-    });
+  var queued = false;
+  window.addEventListener('scroll', function () {
+    scrolledAt = Date.now();
+    if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; update(); }); }
+  }, { passive: true });
+  var resizeTimer = 0;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () { measure(); sizeScene(); if (mode !== 'live') { stillShown = ''; } update(); }, 120);
   });
 
-  /* ── Lightbox ── */
-  var lb = $('#lightbox'), lbImg = $('img', lb), lbCap = $('.bar span', lb);
-  $$('[data-full]').forEach(function (b) {
+  /* ── Galleries: native swipe everywhere, drag and arrows with a mouse ── */
+  $$('[data-scroll]').forEach(function (b) {
     b.addEventListener('click', function () {
-      lbImg.src = b.dataset.full;
-      lbImg.alt = b.dataset.cap;
-      lbCap.textContent = b.dataset.cap;
-      if (lb.showModal) lb.showModal(); else window.location.href = b.dataset.full;
-      track('proof_expand', { card: b.dataset.full.split('/').pop().replace('.jpg', '') });
+      var rail = $('#' + b.dataset.scroll);
+      rail.scrollBy({ left: Number(b.dataset.dir) * Math.min(rail.clientWidth * 0.7, 780), behavior: reduce ? 'auto' : 'smooth' });
     });
   });
-  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.closest('[data-close]')) lb.close(); });
+  if (fine) $$('.rail').forEach(function (rail) {
+    var x = 0, start = 0, down = false, moved = false;
+    rail.addEventListener('pointerdown', function (e) { if (e.button) return; down = true; moved = false; x = e.clientX; start = rail.scrollLeft; });
+    window.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      if (Math.abs(e.clientX - x) > 6) { moved = true; rail.classList.add('drag'); }
+      if (moved) rail.scrollLeft = start - (e.clientX - x);
+    });
+    window.addEventListener('pointerup', function () { down = false; rail.classList.remove('drag'); });
+    rail.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  });
+  /* hover previews on desktop only */
+  if (fine && !reduce) $$('[data-preview]').forEach(function (v) {
+    var b = v.closest('button');
+    b.addEventListener('pointerenter', function () { if (!v.src) v.src = v.dataset.preview; var p = v.play(); if (p && p.catch) p.catch(function () {}); });
+    b.addEventListener('pointerleave', function () { v.pause(); });
+  });
+
+  /* ── Dialogs ── */
+  function open(d) {
+    if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+    doc.style.overflow = 'hidden';
+  }
+  $$('dialog').forEach(function (d) {
+    d.addEventListener('close', function () { doc.style.overflow = ''; });
+    d.addEventListener('click', function (e) {
+      if (e.target.closest('[data-close]') || (e.target === d && d.id !== 'menu')) d.close();
+    });
+  });
+  var viewer = $('#viewer'), body = $('.viewer-body', viewer), cap = $('.viewer-cap', viewer);
+  $$('[data-view]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var src = b.dataset.view, el;
+      $$('video').forEach(function (v) { if (!v.closest('.backdrop')) v.pause(); });
+      if (/\.mp4$/.test(src)) {
+        el = document.createElement('video');
+        el.controls = true; el.playsInline = true; el.setAttribute('playsinline', ''); el.src = src;
+        el.dataset.shape = /member/.test(src) ? 'tall' : 'wide';
+        var t = document.createElement('track');
+        t.kind = 'captions'; t.srclang = 'en'; t.label = 'English'; t.default = true; t.src = b.dataset.captions;
+        el.appendChild(t);
+        watch(el, b.dataset.id);
+      } else {
+        el = document.createElement('img');
+        el.src = src; el.alt = b.dataset.cap;
+        track('proof_expand', { card: src.split('/').pop().replace('.jpg', '') });
+      }
+      body.textContent = ''; body.appendChild(el);
+      cap.textContent = b.dataset.cap;
+      open(viewer);
+      if (el.play) { var p = el.play(); if (p && p.catch) p.catch(function () {}); }
+    });
+  });
+  viewer.addEventListener('close', function () { body.textContent = ''; });
+  var menu = $('#menu'), burger = $('#burger');
+  burger.addEventListener('click', function () { open(menu); burger.setAttribute('aria-expanded', 'true'); });
+  menu.addEventListener('close', function () { burger.setAttribute('aria-expanded', 'false'); });
+  $$('a', menu).forEach(function (a) { a.addEventListener('click', function () { menu.close(); }); });
+  $$('video[data-video]').forEach(function (v) {
+    v.addEventListener('play', function () { $$('video[data-video]').forEach(function (o) { if (o !== v) o.pause(); }); });
+  });
+
+  /* ── Pointer details on desktop ── */
+  if (fine && !reduce) {
+    $$('[data-magnet]').forEach(function (b) {
+      b.addEventListener('pointermove', function (e) {
+        var r = b.getBoundingClientRect();
+        b.style.setProperty('--mx', ((e.clientX - r.left - r.width / 2) * 0.12).toFixed(1) + 'px');
+        b.style.setProperty('--my', ((e.clientY - r.top - r.height / 2) * 0.22).toFixed(1) + 'px');
+      });
+      b.addEventListener('pointerleave', function () { b.style.setProperty('--mx', '0px'); b.style.setProperty('--my', '0px'); });
+    });
+    $$('[data-tilt]').forEach(function (p) {
+      var img = $('img', p);
+      p.addEventListener('pointermove', function (e) {
+        var r = p.getBoundingClientRect();
+        img.style.setProperty('--ry', (((e.clientX - r.left) / r.width - 0.5) * 22).toFixed(1) + 'deg');
+        img.style.setProperty('--rx', ((0.5 - (e.clientY - r.top) / r.height) * 14).toFixed(1) + 'deg');
+      });
+      p.addEventListener('pointerleave', function () { img.style.removeProperty('--ry'); img.style.removeProperty('--rx'); });
+    });
+  }
+
+  /* ── Calls offer dialog ──
+     After 15 seconds or once the visitor is well into the page. Never over a video, another dialog,
+     the signature transition, the pricing section or after a checkout click. Dismissal lasts 7 days. */
+  var promo = $('#promo'), born = Date.now(), engaged = false, promoShown = false;
+  function dismissed() { return Number(store.get('localStorage', 'u3-promo-until') || 0) > Date.now(); }
+  function busy() {
+    if (document.hidden || $('dialog[open]') || $('#help-modal.open')) return true;
+    if (store.get('sessionStorage', 'u3-checkout')) return true;
+    if ($$('video').some(function (v) { return !v.paused && !v.muted; })) return true;
+    var y = window.scrollY, end = journey.offsetTop + journey.offsetHeight - window.innerHeight;
+    if (y > 80 && y < end) return true;
+    var r = $('#pricing').getBoundingClientRect();
+    if (r.top < window.innerHeight && r.bottom > 0) return true;
+    var a = document.activeElement;
+    return !!a && /INPUT|TEXTAREA|SELECT/.test(a.tagName);
+  }
+  function maybePromo() {
+    if (promoShown || dismissed()) return;
+    var age = Date.now() - born;
+    if (window.scrollY > (document.body.scrollHeight - window.innerHeight) * 0.45) engaged = true;
+    if (age < 4000 || (age < 15000 && !engaged) || Date.now() - scrolledAt < 1200 || busy()) return;
+    promoShown = true;
+    var img = $('img', promo); if (!img.src) img.src = img.dataset.src;
+    open(promo);
+    track('popup_view');
+  }
+  promo.addEventListener('close', function () {
+    store.set('localStorage', 'u3-promo-until', String(Date.now() + 7 * 864e5));
+    track('popup_dismiss');
+  });
+  if (!/[?&]nopromo/.test(location.search)) setInterval(maybePromo, 1000);
+
+  update();
+  boot();
+  window.addEventListener('load', function () { measure(); sizeScene(); update(); });
 })();
 </script>
 </body>

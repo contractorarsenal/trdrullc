@@ -15,3 +15,6 @@ trdrullc
 
 # Local review screenshots, never published
 review
+
+# Page sources and build tooling, never published
+site-src
