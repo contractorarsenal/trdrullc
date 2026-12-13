@@ -1,0 +1,28 @@
+# Starter Access automation. A separate Worker with its own database, so nothing here can affect
+# the website or the Full Access checkout. Deploy by hand from this folder: npx wrangler deploy
+# Setup steps: ../docs/LAUNCH-CHECKLIST.md
+name = "traderu-starter"
+main = "src/index.js"
+compatibility_date = "2026-07-29"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "traderu-starter"
+database_id = "REPLACE_WITH_DATABASE_ID"
+
+[vars]
+# "true" reads from Whop and Discord and logs what it would change, but changes nothing in Discord.
+DRY_RUN = "true"
+WHOP_API_VERSION = "2026-12-09-3"
+WHOP_ACCOUNT_ID = ""            # biz_...
+STARTER_PLAN_IDS = "plan_9wT9gL0CbnDAb" # comma separated if there is ever more than one
+DISCORD_GUILD_ID = ""
+STARTER_ROLE_ID = ""            # calls channels and student questions
+LESSON_ROLE_IDS = ""            # lesson 1 first, comma separated
+PROTECTED_ROLE_IDS = ""         # Full Access and staff roles. The Worker refuses to run if this is empty.
+
+# Secrets, never written in this file:  npx wrangler secret put NAME
+#   WHOP_API_KEY  WHOP_WEBHOOK_SECRET  DISCORD_BOT_TOKEN

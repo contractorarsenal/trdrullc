@@ -1,0 +1,138 @@
+<script>
+  // FAQ: keep only one panel open at a time
+  document.querySelectorAll('details.faq-item').forEach(item => {
+    item.addEventListener('toggle', () => {
+      if (item.open) {
+        document.querySelectorAll('details.faq-item').forEach(other => {
+          if (other !== item) other.open = false;
+        });
+      }
+    });
+  });
+
+  // ─── SUPPORT FORM ───
+  (function () {
+    const $ = (id) => document.getElementById(id);
+    const modal = $('help-modal'), panel = $('help-modal-panel'), closeBtn = $('help-modal-close');
+    const form = $('help-form'), success = $('help-success'), errorMsg = $('help-error');
+    const button = $('help-submit-btn'), spinner = $('help-spinner'), label = $('help-submit-label');
+    let lastFocused = null, sending = false, sentKey = '';
+
+    // "@Name", "name" and a pasted profile link all become "@name"
+    function handle(value) {
+      const name = value.trim().replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i, '').replace(/[/?#].*$/, '').replace(/^@+/, '');
+      return /^(?!.*\.\.)[A-Za-z0-9._]{1,30}$/.test(name) ? '@' + name.toLowerCase() : '';
+    }
+    const fields = [
+      ['help-name', (v) => v.length >= 2, 'Enter your full name.'],
+      ['help-email', (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v), 'Enter a valid email address, like you@example.com.'],
+      ['help-instagram', (v) => !!handle(v), 'Enter your Instagram username: letters, numbers, periods and underscores.'],
+      ['help-message', (v) => v.length >= 2, 'Write a short message.'],
+    ];
+    function check(id, ok, text) {
+      const input = $(id), err = $(id + '-error');
+      const good = ok(input.value.trim());
+      input.setAttribute('aria-invalid', String(!good));
+      err.textContent = good ? '' : text;
+      err.classList.toggle('hidden', good);
+      return good;
+    }
+    fields.forEach(([id, ok, text]) => $(id).addEventListener('input', () => { if ($(id).getAttribute('aria-invalid') === 'true') check(id, ok, text); }));
+
+    function open(topic) {
+      lastFocused = document.activeElement;
+      if (topic) {
+        success.classList.add('hidden');
+        form.classList.remove('hidden');
+      }
+      $('help-topic').value = topic || '';
+      $('help-subject').value = topic ? 'Trader U Support: ' + topic : 'New Trader U Support Message';
+      $('help-topic-note').textContent = topic ? 'About: ' + topic : '';
+      $('help-topic-note').classList.toggle('hidden', !topic);
+      modal.classList.add('open');
+      panel.setAttribute('tabindex', '-1');
+      document.body.style.overflow = 'hidden';
+      // on a touch screen, don't throw the keyboard up before the form has been seen
+      const typeNow = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      window.setTimeout(() => (success.classList.contains('hidden') ? (typeNow ? $('help-name') : panel) : $('help-done-btn')).focus({ preventScroll: true }), 30);
+      document.addEventListener('keydown', keys);
+    }
+    function close() {
+      if (sending) return;
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+      document.removeEventListener('keydown', keys);
+      if (lastFocused) lastFocused.focus({ preventScroll: true });
+    }
+    function keys(e) {
+      if (e.key === 'Escape') return close();
+      if (e.key !== 'Tab') return;
+      const list = Array.from(panel.querySelectorAll('button:not([disabled]), input:not([type=hidden]), textarea, a[href]')).filter((el) => el.offsetParent !== null);
+      const first = list[0], last = list[list.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+    document.addEventListener('click', (e) => {
+      const trigger = e.target.closest('.js-open-help, #live-help-btn');
+      if (!trigger) return;
+      e.preventDefault();
+      open(trigger.dataset.topic);
+    });
+    closeBtn.addEventListener('click', close);
+    $('help-modal-backdrop').addEventListener('click', close);
+    $('help-done-btn').addEventListener('click', () => {
+      close();
+      window.setTimeout(() => {
+        success.classList.add('hidden');
+        form.classList.remove('hidden');
+      }, 300);
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (sending) return;
+      errorMsg.classList.add('hidden');
+      const bad = fields.filter(([id, ok, text]) => !check(id, ok, text));
+      if (bad.length) { $(bad[0][0]).focus(); return; }
+      const data = new FormData(form);
+      ['name', 'email', 'message'].forEach((k) => data.set(k, data.get(k).trim()));
+      data.set('instagram_username', handle(data.get('instagram_username')));
+      data.set('page_url', window.location.href);
+      const key = [data.get('email'), data.get('message')].join('|');
+      const done = () => {
+        form.classList.add('hidden');
+        success.classList.remove('hidden');
+        form.reset();
+        window.setTimeout(() => $('help-done-btn').focus({ preventScroll: true }), 10);
+      };
+      if (key === sentKey) return done(); // the same message is never sent twice
+
+      sending = true;
+      button.disabled = true;
+      spinner.classList.remove('hidden');
+      label.textContent = 'Sending...';
+      const stop = new AbortController(), timer = window.setTimeout(() => stop.abort(), 20000);
+      try {
+        const post = (url) => fetch(url, { method: 'POST', headers: { Accept: 'application/json' }, body: data, signal: stop.signal });
+        // our own server checks and sends it; until that is switched on, it goes straight to the form service
+        let response = await post('/api/support');
+        if ([404, 405, 501].includes(response.status)) response = await post(form.action);
+        const result = await response.json();
+        if (!response.ok || !result.success) throw new Error('rejected');
+        sentKey = key;
+        done();
+      } catch (err) {
+        errorMsg.classList.remove('hidden');
+      } finally {
+        window.clearTimeout(timer);
+        sending = false;
+        button.disabled = false;
+        spinner.classList.add('hidden');
+        label.textContent = 'Send message';
+      }
+    });
+
+    if (location.hash === '#support') open();
+    if (location.hash === '#support-free-class') open('Free class redemption');
+  })();
+</script>
