@@ -1,9 +1,9 @@
 // Cloudflare Worker entry point for traderullc.
 //
 // Serves the static site through the ASSETS binding and handles /checkout
-// server-side (see wrangler.toml: run_worker_first routes only /checkout
-// through this fetch handler, everything else is served directly from
-// static assets).
+// server-side. wrangler.toml run_worker_first lists the only paths that come
+// through this fetch handler (checkout, support, video); everything else is
+// served directly from static assets.
 //
 // /checkout is an uncached 302 redirect. Eligible GET visits rotate across the
 // regular checkout (CHECKOUT_URL below) and the affiliate checkout
@@ -11,8 +11,7 @@
 // browsers, HEAD/OPTIONS, prefetch, and any missing config or D1 failure use
 // the regular checkout. There is no instruction page.
 //
-// The whole route is held closed unless the FULL_CHECKOUT_OPEN var is "true",
-// so nobody can reach a checkout showing an outdated price.
+// The whole route is held closed unless the FULL_CHECKOUT_OPEN var is "true".
 
 import { handleSupport } from "./support.js";
 
@@ -97,7 +96,7 @@ async function handleCheckoutGet(request, env) {
 }
 
 // /checkout/calls is the separate $99.99 every-two-weeks Starter Access subscription. Its Whop URL
-// comes from the CHECKOUT_URL_CALLS secret. It never rotates, never touches the
+// comes from the CHECKOUT_URL_CALLS var. It never rotates, never touches the
 // D1 counter, and never falls back to a one-time checkout: with no valid URL of
 // its own, or unless STARTER_CHECKOUT_OPEN is "true", it answers 503.
 function callsDestination(env) {
@@ -170,6 +169,28 @@ async function handleCheckout(request, env, onGet = handleCheckoutGet) {
   }
 }
 
+// iPhone Safari only plays video from a server that answers byte-range requests, and static
+// assets answer every request with the whole file, so ranges are cut here.
+async function handleVideo(request, env) {
+  const res = await env.ASSETS.fetch(request);
+  if (request.method !== "GET" || res.status !== 200) return res;
+  const range = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get("Range") || "");
+  const headers = new Headers(res.headers);
+  headers.set("Accept-Ranges", "bytes");
+  if (!range || !(range[1] || range[2])) return new Response(res.body, { status: 200, headers });
+
+  const body = await res.arrayBuffer();
+  const size = body.byteLength;
+  const start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
+  const end = range[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
+  if (start >= size || start > end) {
+    return new Response(null, { status: 416, headers: { "Content-Range": `bytes */${size}` } });
+  }
+  headers.set("Content-Range", `bytes ${start}-${end}/${size}`);
+  headers.set("Content-Length", String(end - start + 1));
+  return new Response(body.slice(start, end + 1), { status: 206, headers });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -184,6 +205,10 @@ export default {
 
     if (url.pathname === "/api/support") {
       return handleSupport(request, env);
+    }
+
+    if (url.pathname.startsWith("/assets/video/")) {
+      return handleVideo(request, env);
     }
 
     return env.ASSETS.fetch(request);

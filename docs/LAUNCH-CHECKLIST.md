@@ -4,19 +4,17 @@ Work top to bottom. Full Access can launch on its own (parts A, C1, C4 and F1). 
 
 **Never paste a key, token or secret into a chat, email or file.** Where one is needed you type it straight into your own terminal.
 
-## A. Decide these first (they block the Full Access launch)
+## A. Open decisions (see LAUNCH-STATUS.md)
 
-- [ ] **The price buyers actually see.** The site says $299. The regular checkout shows **$299.99 + $15.00 service fee + tax = $348.22** (tax varies by location).
-  - Recommended: in Whop, open **Checkout links**, open the Full Trading System link, change the price to **299.00**, and check whether the service fee and tax can be included in the price.
-  - If you keep $299.99, tell me and I will change the site to match.
-- [ ] **The affiliate checkout price.** Open your affiliate checkout link in a private window and confirm it shows the same price. I cannot see that link.
-- [ ] **Workshop price.** The workshops page says **$149.99**; its checkout shows **$97.99** + fee. Which is right?
+- [ ] **Price buyers see.** Site: $299. Checkout: $299.99 + $15.00 service fee + tax ($348.22 in the test location).
+- [ ] **Affiliate checkout price.** Open your affiliate checkout link in a private window and compare.
+- [ ] **Workshop price.** Page: $149.99. Checkout: $97.99 + $4.90 fee.
 
-## B. Already done (built and tested on your preview, not deployed)
+## B. Already done 
 
 - [x] Website redesign, mobile redesign, 3D cards and coin, FAQ, pricing, popup
 - [x] Support form with four required fields
-- [x] Separate on/off switches for Full Access and Starter checkout (both currently off)
+- [x] Separate on/off switches for Full Access and Starter checkout (Full Access on, Starter off)
 - [x] Server-side support email (off until part E)
 - [x] `/free-class` redemption page and `/starter-welcome` setup page
 - [x] Starter automation (`automation/` folder), tested against stand-in Whop and Discord services. Not yet run against your accounts.
@@ -32,25 +30,13 @@ Work top to bottom. Full Access can launch on its own (parts A, C1, C4 and F1). 
 
 To end the promotion later: tell me (I set `freeClassBonus: false`), and clear that redirect.
 
-### C2. Starter: create the product and the two keys
-1. **Dashboard > Products**: create a new product named **Trader U Starter Access**. Keep it separate from Full Access.
-2. Go to `https://whop.com/dashboard/developer` > **Account API Keys** > **Create**. Make a key named **setup** with custom permissions: `plan:create`, `developer:manage_webhook`. Delete it after part C4.
-3. Create a second key named **starter-automation** with only: `member:basic:read`, `member:email:read`, `payment:basic:read`, `plan:basic:read`, `access_pass:basic:read`, `webhook_receive:payments`, `webhook_receive:memberships`, `webhook_receive:refunds`, `webhook_receive:disputes`.
+### C2. Starter: the two keys
+The product and the $99.99 every-14-days plan exist (`plan_9wT9gL0CbnDAb`). Checkout showed $99.99 + $5.00 service fee + tax.
+1. Go to `https://whop.com/dashboard/developer` > **Account API Keys** > **Create**. Make a key named **setup** with custom permission `developer:manage_webhook`. Delete it after part C4.
+2. Create a second key named **starter-automation** with only: `member:basic:read`, `member:email:read`, `payment:basic:read`, `plan:basic:read`, `access_pass:basic:read`, `webhook_receive:payments`, `webhook_receive:memberships`, `webhook_receive:refunds`, `webhook_receive:disputes`.
 
-### C3. Starter: create the $99.99 every-14-days plan
-First try **Checkout links > + Create checkout link > Recurring** on the Starter product: price **99.99**, billing period **14 days**, initial fee **0**. If the dashboard only offers weekly, monthly or yearly, run this in Terminal (your account id is the `biz_...` in the dashboard's address bar; the product id starts `prod_`):
-
-```sh
-read -s "KEY?Paste the setup key, then press Enter: "; echo
-curl -X POST https://api.whop.com/api/v1/variants \
-  -H "Authorization: Bearer $KEY" -H "Api-Version-Date: 2026-12-09-3" -H "Content-Type: application/json" \
-  -d '{"account_id":"biz_XXXX","product_id":"prod_XXXX","billing_type":"renewal","billing_period":14,"renewal_price":99.99,"initial_price":0,"currency":"usd"}'
-```
-Note the `id` (`plan_...`) and `purchase_url` in the reply.
-
-- [ ] Open the purchase link and confirm it shows **$99.99 due today** and renewal every 14 days.
-- [ ] Set **Redirect after checkout** on it to `https://traderuinsider.com/starter-welcome/`.
-- [ ] Do **not** attach this product to Whop's own Discord app (see D6).
+### C3. Starter: do not share the purchase link yet
+Anyone who buys through Whop before part G2 passes gets no automatic Discord access. Keep the plan unlisted in your Whop store until then.
 
 ### C4. Starter: connect the webhook (after part F2 has given you the automation's address)
 ```sh
@@ -116,10 +102,8 @@ Until then the form works through Web3Forms. Menu names in Cloudflare may differ
 
 ## F. Deploy (nothing happens until you approve)
 
-### F1. Website (Full Access)
-1. Finish part A.
-2. Tell me to open Full Access. I set `FULL_CHECKOUT_OPEN = "true"`. **If the site is deployed while it is "false", Full Access sales stop.**
-3. Approve the deploy. I merge into `main` and push; Cloudflare publishes it.
+### F1. Website
+Merged into `main`, which Cloudflare publishes automatically.
 
 ### F2. Starter automation (I can run these with you)
 In Terminal, inside the `automation` folder:
@@ -131,13 +115,12 @@ In Terminal, inside the `automation` folder:
 6. `npx wrangler secret put WHOP_API_KEY` (the starter-automation key), then `WHOP_WEBHOOK_SECRET`, then `DISCORD_BOT_TOKEN`.
 
 ### F3. Open Starter sales (only after G2 passes)
-1. From the project folder: `npx wrangler secret put CHECKOUT_URL_CALLS` and paste the Starter purchase link.
-2. Tell me. I set `starterFulfillmentVerified: true`, your invite link, and `STARTER_CHECKOUT_OPEN = "true"`, rebuild, and deploy after your approval.
+Send me your invite link and confirm the test passed. I set `starterFulfillmentVerified: true`, the invite link and `STARTER_CHECKOUT_OPEN = "true"`, rebuild, and deploy after your approval. The purchase link is already in `wrangler.toml`; do not also add it as a secret.
 
 ## What to send me (none of these are secret)
 
 - [ ] Price answer and workshop price (A)
-- [ ] Whop account id `biz_...`, Starter plan id `plan_...`
+- [ ] Whop account id `biz_...`
 - [ ] Discord server ID, `Starter Access` role ID, lesson role IDs in order, Full Access and staff role IDs
 - [ ] Discord invite link
 - [ ] The lesson list in order
