@@ -5,13 +5,24 @@ compatibility_date = "2026-07-29"
 [assets]
 directory = "."
 binding = "ASSETS"
-run_worker_first = ["/checkout", "/checkout/calls"]
+run_worker_first = ["/checkout", "/checkout/calls", "/api/support"]
 
 # Full Access checkout stays closed until the Whop checkouts behind /checkout are
 # confirmed to charge $299. Set to "true" only after checking both of them.
 # While it is not "true", /checkout shows a "not open yet" page and charges nothing.
+#
+# Starter Access has its own switch, independent of Full Access. It also needs the
+# CHECKOUT_URL_CALLS secret. After changing it, run `npm run build` in site-src so the
+# buttons on the page change too.
 [vars]
 FULL_CHECKOUT_OPEN = "false"
+STARTER_CHECKOUT_OPEN = "false"
+
+# Server-side support email. Uncomment once the domain is set up for sending and the support inbox is
+# verified (docs/LAUNCH-CHECKLIST.md), then set the SUPPORT_FROM and SUPPORT_TO secrets.
+# Until then the form sends through Web3Forms.
+# [[send_email]]
+# name = "SUPPORT_EMAIL"
 
 [[d1_databases]]
 binding = "CHECKOUT_DB"

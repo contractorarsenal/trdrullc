@@ -18,3 +18,7 @@ review
 
 # Page sources and build tooling, never published
 site-src
+
+# Membership automation is its own Worker; docs are internal
+automation
+docs

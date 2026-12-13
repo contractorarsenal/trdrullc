@@ -38,31 +38,34 @@ export async function createScene({ canvas, tier = 'high' }) {
   const cards = new Group(); cards.add(full, starter); scene.add(cards);
 
   let W = 1, H = 1, dist = 16;
-  function resize(w, h, dpr) {
+  /* compact: phones, where the pair fills more of its area and fans out to use the width */
+  let compact = false;
+  function resize(w, h, dpr, phone) {
+    compact = !!phone;
     W = Math.max(1, w); H = Math.max(1, h);
     renderer.setPixelRatio(dpr); renderer.setSize(W, H, false);
     camera.aspect = W / H; camera.updateProjectionMatrix();
-    const perUnit = Math.min(W / NEED_W, H / NEED_H);
+    const perUnit = Math.min(W / (compact ? 5.8 : NEED_W), H / (compact ? 5.65 : NEED_H));
     dist = H / (2 * Math.tan((camera.fov * Math.PI) / 360) * perUnit);
   }
 
   function frame({ intro = 10, time = 0, scroll = 0, px = 0, py = 0 } = {}) {
     // 0 to 1.9s: ease back from slightly close, never cropping the cards. 0.9 to 2.1s: the silver card comes out from behind.
     const pull = span(intro, 0.2, 1.9), out = span(intro, 0.9, 2.1);
-    renderer.toneMappingExposure = mix(0.45, 1.1, span(intro, 0, 0.9));
+    renderer.toneMappingExposure = mix(0.45, compact ? 1.22 : 1.1, span(intro, 0, 0.9));
 
     // the pair is centred as a group: Full Access in front and left, Starter behind and right
-    full.position.set(mix(0, -0.55, out), Math.sin(time * 0.9) * 0.06 * pull - 0.08, 0.35);
+    full.position.set(mix(0, compact ? -0.66 : -0.55, out), Math.sin(time * 0.9) * 0.06 * pull - 0.08, 0.35);
     full.rotation.set(
       0.04 + Math.sin(time * 0.6) * 0.015 * pull + py * 0.14,
-      mix(-0.8, -0.3, pull) + Math.sin(time * 0.5) * 0.06 * pull + px * 0.3 + scroll * 0.45,
+      mix(compact ? -0.55 : -0.8, -0.3, pull) + Math.sin(time * 0.5) * 0.06 * pull + px * 0.3 + scroll * 0.45,
       0.035,
     );
-    starter.position.set(mix(0, 0.82, out), mix(-0.08, 0.28, out) + Math.sin(time * 0.8 + 1.7) * 0.07 * pull, mix(-0.6, -0.95, out));
+    starter.position.set(mix(0, compact ? 1.02 : 0.82, out), mix(-0.08, compact ? 0.2 : 0.28, out) + Math.sin(time * 0.8 + 1.7) * 0.07 * pull, mix(-0.6, -0.95, out));
     starter.rotation.set(
       0.03 + py * 0.09,
       mix(-0.3, -0.36, out) + Math.sin(time * 0.45 + 1) * 0.06 * pull + px * 0.22 + scroll * 0.3,
-      mix(0.035, -0.09, out),
+      mix(0.035, compact ? -0.16 : -0.09, out),
     );
 
     const along = clamp(intro / 1.8), ang = mix(2.7, 0.2, ease(along));
@@ -71,7 +74,7 @@ export async function createScene({ canvas, tier = 'high' }) {
     scene.environmentRotation.set(0, px * 0.35 + scroll * 0.9 + Math.sin(time * 0.25) * 0.12, 0);
 
     const tx = mix(0.1, 0, pull), ty = 0;
-    camera.position.set(tx, ty, mix(dist * 0.97, dist, pull));
+    camera.position.set(tx, ty, mix(dist * (compact ? 1 : 0.97), dist, pull));
     camera.lookAt(tx, ty, 0);
     renderer.render(scene, camera);
   }

@@ -15,10 +15,13 @@ await build({ entryPoints: [src + 'scene/main.js'], bundle: true, format: 'esm',
 const PRICE = { full: '$299', calls: '$99.99' };
 const FREE = config.freeClassBonus;
 const bonus = (html) => (FREE ? html : '');
-/* shown beside lesson unlocking until a paid renewal has been proven to unlock the next lesson */
-const SOON = config.starterLessonsVerified ? '' : ' <span class="soon">Lesson unlocks not live yet</span>';
+/* Starter sales follow the Worker's own switch, so the page never offers a checkout that is closed */
+const STARTER_OPEN = (process.env.STARTER_OPEN || /^\s*STARTER_CHECKOUT_OPEN\s*=\s*"(\w+)"/m.exec(readFileSync(root + 'wrangler.toml', 'utf8'))?.[1]) === 'true';
+if (STARTER_OPEN && !process.env.STARTER_OPEN && !(config.starterFulfillmentVerified && config.discordInvite)) throw new Error('STARTER_CHECKOUT_OPEN is "true" but config.mjs still needs starterFulfillmentVerified: true (after a tested renewal) and discordInvite.');
 const starter = (loc, cls = 'btn btn-line') =>
-  `<a href="/checkout/calls" class="${cls}" data-cta="${loc}" data-plan="calls" data-value="99.99" data-magnet><span>Start today <i aria-hidden="true">&mdash;</i> <b>$99.99</b></span></a>`;
+  STARTER_OPEN
+    ? `<a href="/checkout/calls" class="${cls}" data-cta="${loc}" data-plan="calls" data-value="99.99" data-magnet><span>Start today <i aria-hidden="true">&mdash;</i> <b>$99.99</b></span></a>`
+    : `<span class="btn btn-line btn-wait"><span>Opening soon</span></span>`;
 const support = (topic, label = 'Contact Support') => `<a href="#support" class="js-open-help" data-topic="${topic}">${label}</a>`;
 const join = (loc, label = 'Join Trader U', cls = 'btn btn-go') =>
   `<a href="/checkout" class="${cls}" data-cta="${loc}" data-plan="full" data-value="299" data-magnet><span>${label} <i aria-hidden="true">&mdash;</i> <b>${PRICE.full}</b></span></a>`;
@@ -53,10 +56,10 @@ const GET = [
 
 const FAQ = [
   ['What is Trader U 3.0?', 'Trader U is a private trading community where you can learn how to research memecoins, read charts, manage risk and understand when to enter and exit trades.'],
-  ['What&rsquo;s the difference between Starter and Full Access?', `Starter Access includes calls, student questions and a new lesson every two weeks as your membership renews.${SOON}</p><p>Full Access unlocks the complete course immediately, along with our entire private community and additional resources.`],
+  ['What&rsquo;s the difference between Starter and Full Access?', `Starter Access includes calls, student questions and a new lesson every two weeks as your membership renews.</p><p>Full Access unlocks the complete course immediately, along with our entire private community and additional resources.`],
   ['Does Full Access include the calls channels?', 'Yes. When you purchase Full Access, you also get access to our calls channels at no additional cost.'],
   ['How am I billed?', 'Full Access is a one-time payment of $299.</p><p>Starter Access is a recurring subscription of $99.99 every 14 days until canceled.'],
-  ['How do lessons work with Starter Access?', `Your first lesson unlocks when you join. Every two weeks, your next lesson unlocks when your membership renews.${SOON}`],
+  ['How do lessons work with Starter Access?', `Your first lesson unlocks when you join. Every two weeks, your next lesson unlocks when your membership renews.`],
   ['Do my Starter payments go toward Full Access?', 'No. Starter Access is a separate recurring membership. Payments do not count toward Full Access.'],
   ['Can I cancel my Starter membership?', `Yes. Simply message our support team and we&rsquo;ll cancel your membership for you.</p><p>${support('Cancel Starter Access')}`],
   ['I&rsquo;ve never traded before. Can I still join?', 'Absolutely. Trader U is beginner-friendly. We walk you through the fundamentals so you can start learning even if you&rsquo;ve never traded before.'],
@@ -125,6 +128,7 @@ ${read('styles.css')}</style>
   <div class="menu-head"><span class="brand">${brandMark}</span><button type="button" data-close aria-label="Close menu">&#10005;</button></div>
   <div class="menu-links">${NAV.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</div>
   ${join('menu')}
+  <a class="menu-support js-open-help" href="#support">Contact Support</a>
   <a class="btn btn-line menu-starter" href="#access-calls" data-close data-track="calls_link"><span>Starter Access <i aria-hidden="true">&mdash;</i> <b>$99.99</b></span></a>
 </dialog>
 
@@ -138,8 +142,9 @@ ${read('styles.css')}</style>
     </div>
     <div class="hero-copy">
       <p class="lockup">Trader U <b>3.0</b></p>
+      <p class="kicker">Memecoin course &middot; Calls &middot; Community</p>
       <h1>${lines('Know what', 'you&rsquo;re buying.', '<em>Know when</em>', '<em>to get out.</em>')}</h1>
-      <p class="hero-sub">Learn how to find memecoins, research them, manage your risk and build your own trading strategy alongside the Trader U community.</p>
+      <p class="hero-sub"><span class="wide-only">Learn how to find memecoins, research them, manage your risk and build your own trading strategy alongside the Trader U community.</span><span class="phone-only">Learn to research memecoins, manage risk and plan your exit, alongside other traders.</span></p>
       <div class="hero-act">
         <div class="hero-btns">
           <div>${join('hero')}<p class="hero-term">One-time payment.${bonus(' <span class="bonus">Free class included, limited time</span>')}</p></div>
@@ -188,7 +193,7 @@ ${read('styles.css')}</style>
           <p class="price">$99.99</p>
           <p class="term">Every 14 days</p>
           <p class="pitch">Learn progressively.</p>
-          <ul class="yes"><li><span>Access to our calls channels</span></li><li><span>Progressive access to course lessons</span></li><li><span>A new lesson every two weeks${SOON}</span></li><li><span>Access to student questions and support</span></li></ul>
+          <ul class="yes"><li><span>Access to our calls channels</span></li><li><span>Progressive access to course lessons</span></li><li><span>A new lesson every two weeks</span></li><li><span>Access to student questions and support</span></li></ul>
           <ul class="no" aria-label="Not included"><li>No full Discord community, general chat, Yap or giveaways</li></ul>
           <div class="plan-cta">${starter('pricing_calls')}
           <p class="plan-fine">Unlock a new lesson every two weeks as your membership renews. $99.99 recurs every 14 days until canceled. To cancel, ${support('Cancel Starter Access', 'message our team')}.</p></div>
@@ -196,11 +201,11 @@ ${read('styles.css')}</style>
       </article>
     </div>
     <table class="compare">
-      <caption>Side by side</caption>
+      <caption><span class="wide-only">Side by side</span><span class="phone-only">What&rsquo;s different</span></caption>
       <thead><tr><th scope="col"><span class="sr">What you get</span></th><th scope="col">Starter</th><th scope="col">Full Access</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Calls channels</th><td>Yes</td><td>Yes</td></tr>
-        <tr><th scope="row">Student questions and support</th><td>Yes</td><td>Yes</td></tr>
+        <tr class="same"><th scope="row">Calls channels</th><td>Yes</td><td>Yes</td></tr>
+        <tr class="same"><th scope="row">Student questions and support</th><td>Yes</td><td>Yes</td></tr>
         <tr><th scope="row">Course lessons</th><td>One every 2 weeks</td><td>All at once</td></tr>
         <tr><th scope="row">Full community, general chat, Yap, giveaways</th><td class="none">No</td><td>Yes</td></tr>
         ${bonus('<tr><th scope="row">Free class (limited time)</th><td class="none">No</td><td>Yes</td></tr>')}
@@ -280,12 +285,12 @@ ${read('styles.css')}</style>
 <footer>
   <div class="wrap">
     <div class="foot"><span class="brand">${brandMark}</span>
-      <nav aria-label="Legal"><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a><a href="refund.html">Refund Policy</a><a href="eula.html">EULA</a></nav></div>
+      <nav aria-label="Legal"><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a><a href="refund.html">Refund Policy</a><a href="eula.html">EULA</a><a href="#support" class="js-open-help foot-support">Contact Support</a></nav></div>
     <p class="legal">${read('partials/legal.html')}</p>
   </div>
 </footer>
 
-<div class="sticky" id="sticky">${join('sticky')}</div>
+<div class="sticky" id="sticky"><a href="/checkout" class="btn btn-go" data-cta="sticky" data-plan="full" data-value="299"><span>Join Trader U</span><span><b>$299</b> <i aria-hidden="true">&rarr;</i></span></a></div>
 
 <button id="live-help-btn" type="button" aria-haspopup="dialog" aria-controls="help-modal" aria-label="Contact Support" class="live-help">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Contact Support</span>
@@ -297,13 +302,13 @@ ${read('styles.css')}</style>
   <p class="viewer-cap"></p>
 </dialog>
 
-<dialog id="promo" aria-labelledby="promo-h">
+<dialog id="promo" aria-labelledby="promo-h"${STARTER_OPEN ? '' : ' data-off'}>
   <button type="button" class="promo-x" data-close aria-label="Close">&#10005;</button>
   <div class="promo-art"><img data-src="/assets/fx/pass-calls.webp" alt="Silver Starter Access card" width="720" height="960"></div>
   <div class="promo-body">
     <h2 id="promo-h">Start with <em>Trader U.</em></h2>
     <p class="promo-price"><b>$99.99</b><span>Every 14 days</span></p>
-    <p class="promo-copy">Get access to our calls, ask questions and unlock new lessons as you go.${SOON}</p>
+    <p class="promo-copy">Get access to our calls, ask questions and unlock new lessons as you go.</p>
     ${starter('popup', 'btn btn-go')}
     <a href="#pricing" class="btn btn-line" data-close data-track="popup_view_full"><span>Get Full Access <i aria-hidden="true">&mdash;</i> <b>$299</b></span></a>
     <p class="promo-fine">$99.99 recurs every 14 days until canceled. To cancel, message our team.</p>
@@ -317,4 +322,37 @@ ${read('app.js')}</script>
 </html>
 `;
 writeFileSync(root + 'index.html', page);
+
+/* plain standalone pages buyers land on after paying */
+const notePage = (title, body) => `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#070708"><title>${title} | Trader U</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Anton;src:url(/assets/fonts/anton-400.woff2) format('woff2');font-display:swap}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;background:radial-gradient(60% 45% at 50% 25%,#23130f,#070708 70%);color:#F5F3EE;font:17px/1.6 system-ui,sans-serif}
+main{padding:32px 22px;max-width:460px}
+h1{font:400 40px/1.02 Anton,'Arial Narrow',sans-serif;text-transform:uppercase;margin:0 0 14px}
+p,li{color:#C4C0B8}li{margin-bottom:8px}
+a{display:block;padding:16px;margin-top:12px;text-align:center;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:14px;text-decoration:none;color:#F5F3EE;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+a.go{background:#FF5A36;color:#070708;box-shadow:none}
+</style></head>
+<body><main>
+${body}
+<a href="/">Back to the home page</a>
+</main></body></html>
+`;
+writeFileSync(root + 'free-class/index.html', notePage(FREE ? 'Claim your free class' : 'Free class offer ended', FREE ? `<h1>Claim your free class</h1>
+<p>Your Full Access purchase comes with one free class.</p>
+<ol><li>Tap the button below.</li><li>Enter the same email you used at checkout, and your Instagram username.</li><li>Send the message. Our team will check your purchase and reply by email with your class details.</li></ol>
+<a class="go" href="/#support-free-class">Claim my free class</a>` : `<h1>This offer has ended</h1>
+<p>The free class offer is no longer available. If you joined while it was running, send us a message with the email you used at checkout.</p>
+<a class="go" href="/#support-free-class">Contact support</a>`));
+writeFileSync(root + 'starter-welcome/index.html', notePage('Set up Starter Access', `<h1>Set up your access</h1>
+<p>Two steps and your calls, student questions and first lesson appear in Discord.</p>
+<ol><li>Connect your Discord account to Whop. Use the same Whop account you just paid with.</li><li>Join the Trader U Discord server with that Discord account.</li></ol>
+<p>Your access is added within a few minutes of doing both.</p>
+<a class="go" href="https://whop.com/@me/settings/external-accounts/" target="_blank" rel="noopener">1. Connect Discord</a>
+${config.discordInvite ? `<a class="go" href="${config.discordInvite}" target="_blank" rel="noopener">2. Join the server</a>` : ''}
+<a href="/#support">Contact support</a>`));
 console.log('index.html', page.length);

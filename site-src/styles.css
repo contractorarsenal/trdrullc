@@ -82,7 +82,7 @@ h1 em,.giant em{font-style:normal;color:var(--orange)}
 .burger{width:44px;height:44px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:7px;margin-right:-6px}
 .burger span{width:26px;height:2px;background:var(--white)}
 .burger span+span{width:18px}
-@media(max-width:359px){.nav-in{gap:8px}.nav-right{gap:2px}.nav-right .btn{padding:0 9px;font-size:14px;letter-spacing:.06em}.nav-right .btn span{gap:6px}.nav-right .btn i{display:none}.brand{font-size:19px;gap:4px}.brand em{font-size:14px}.burger{width:40px}}
+@media(max-width:359px){.nav-in{gap:8px}.nav-right{gap:2px}.nav-right .btn{padding:0 9px;font-size:14px;letter-spacing:.06em}.nav-right .btn span{gap:6px}.nav-right .btn i{display:none}.brand{font-size:19px;gap:4px}.brand em{font-size:14px}.nav-right .btn{padding:0 8px}}
 @media(min-width:1040px){.nav-links{display:flex}.burger{display:none}}
 dialog{color:var(--white)}
 #menu{width:100%;max-width:100%;height:100%;max-height:100%;margin:0;border:0;padding:env(safe-area-inset-top) var(--pad) calc(24px + env(safe-area-inset-bottom));background:var(--black)}
@@ -229,7 +229,9 @@ h1{font-size:clamp(34px,10.6vw,60px)}
 .pitch{font-size:17px;font-weight:600;margin-top:12px}
 .bonus-box{margin-top:12px;padding:12px 14px;border:1px solid var(--orange);background:rgba(255,90,54,.1);font-size:15px;line-height:1.45}
 .bonus-box b{display:block;font:600 13px/1.4 var(--label);letter-spacing:.22em;text-transform:uppercase;color:var(--orange)}
-.soon{display:inline-block;font:600 11px/1.4 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--orange);border:1px solid rgba(255,90,54,.6);padding:0 6px;margin-left:4px;vertical-align:1px}
+.btn-wait{cursor:default;color:var(--grey)}
+.btn-wait:hover{background:transparent}
+.btn-wait::after{display:none}
 .panel-bonus{margin-top:10px;color:var(--orange);font-weight:600;font-size:15px}
 .plan-fine a,.qa details p a{color:var(--white);text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:3px}
 .compare{width:100%;max-width:860px;margin:var(--s4) auto 0;border-collapse:collapse;font-size:14px;line-height:1.4}
@@ -386,7 +388,8 @@ footer{background:var(--black);padding:var(--s5) 0 calc(var(--s4) + env(safe-are
 /* ── Sticky join (small screens) ── */
 .sticky{position:fixed;inset:auto 0 0;z-index:44;padding:8px 14px calc(8px + env(safe-area-inset-bottom));background:rgba(7,7,8,.95);border-top:1px solid var(--line);transform:translateY(105%);visibility:hidden;transition:transform .28s,visibility 0s .28s}
 .sticky.show{transform:none;visibility:visible;transition:transform .28s}
-.sticky .btn{width:100%;min-height:48px}
+.sticky .btn{width:100%;min-height:50px;padding:0 18px}
+.sticky .btn{justify-content:space-between}
 @media(min-width:820px){.sticky{display:none}}
 
 /* ── Viewer ── */
@@ -416,16 +419,132 @@ footer{background:var(--black);padding:var(--s5) 0 calc(var(--s4) + env(safe-are
 .promo-fine{font-size:12px;line-height:1.6;color:var(--grey);margin-top:12px}
 @media(max-width:699px){
   #promo{margin:auto 0 0;width:100%;max-width:100%;max-height:calc(100dvh - 24px);border-width:2px 0 0;border-color:var(--orange)}
-  #promo[open]{display:block}
-  .promo-art{height:clamp(130px,24dvh,200px);padding:10px}
+  #promo[open]{display:block;animation:sheet .45s cubic-bezier(.2,.85,.2,1)}
+  #promo::before{content:"";position:absolute;z-index:3;top:8px;left:50%;width:44px;height:4px;margin-left:-22px;border-radius:4px;background:var(--line-2)}
+  #promo{overscroll-behavior:contain;border-radius:18px 18px 0 0;transition:transform .2s}
+  .promo-art{height:clamp(130px,24dvh,200px);padding:18px 10px 8px;touch-action:none}
   .promo-art img{height:100%;width:auto}
   .promo-body{padding:14px var(--pad) calc(14px + env(safe-area-inset-bottom))}
   .promo-body h2{font-size:38px}
   .promo-price{margin-top:8px}
   .promo-price b{font-size:40px}
-  .promo-copy{margin:6px 0 12px;font-size:15px}
+  .promo-copy{margin:6px 0 12px;font-size:16px}
+  .promo-fine{font-size:13px}
+}
+@keyframes sheet{from{transform:translateY(100%)}}
+@media(max-width:599px){
+  /* the support form is a bottom sheet that stays above the keyboard */
+  #help-modal>.fixed{align-items:flex-end!important;padding:0!important;height:var(--vvh,100%);top:var(--vvt,0);bottom:auto}
+  #help-modal-panel{max-width:none!important;max-height:calc(var(--vvh,100dvh) - 12px)!important;border-radius:18px 18px 0 0!important;border-width:2px 0 0!important;border-color:var(--orange)!important;overscroll-behavior:contain;padding-bottom:env(safe-area-inset-bottom);transform:translateY(100%)}
+  #help-modal.open #help-modal-panel{transform:none}
+  .field label{font-size:14px}
+  .field .hint,.field .err,.tu-fine{font-size:13px}
 }
 @media(max-height:620px) and (max-width:699px){.promo-art{display:none}.promo-body{padding-top:24px}}
+
+/* ── Phones ──
+   Everything below is for touch and narrow screens. Desktop keeps the rules above. */
+.kicker,.phone-only,.menu-support{display:none}
+@media(min-width:900px){.foot nav .foot-support{display:none}}
+html{-webkit-tap-highlight-color:transparent}
+.wrap{padding-inline:max(var(--pad),env(safe-area-inset-left)) max(var(--pad),env(safe-area-inset-right))}
+
+@media(hover:none){
+  .btn:hover::after{left:-60%}
+  .btn-go:hover{background:var(--orange)}
+  .btn-line:hover{box-shadow:inset 0 0 0 1px var(--line-2);color:var(--white)}
+  .btn-wait:hover{color:var(--grey)}
+  .card button:hover img,.example button:hover img{transform:none}
+  .rail-controls button:hover:not([aria-pressed=true]){background:transparent;border-color:var(--line-2);color:var(--white)}
+  .tabs button,.card button,summary,.sound,.controls button{transition:transform .12s}
+  .tabs button:active,.card button:active,.sound:active,.controls button:active,.rail-controls button:active{transform:scale(.96)}
+  summary:active{opacity:.65}
+  .hero-art{touch-action:pan-y}
+}
+
+@media(max-width:899px){
+  .live-help{display:none}
+  .menu-support{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:6px;font:600 15px/1 var(--label);letter-spacing:.2em;text-transform:uppercase;color:var(--grey)}
+  .nav-in .brand{min-height:44px}
+  .nav-right .btn-sm{min-height:44px}
+  .foot nav{gap:0 24px}
+  .foot nav a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0}
+  p a.js-open-help,.qa details p a,.risk a{padding-block:13px}
+  .qa details[open] p{animation:fade .3s}
+}
+
+@media(max-width:599px){
+  :root{--sec:44px;--s4:32px;--s5:44px}
+  .wide-only{display:none}
+  .phone-only{display:inline}
+
+  /* what it is, the cards, the headline, the price and the button: all on the first screen */
+  .hero{padding-bottom:28px}
+  .hero-art{height:clamp(150px,calc(100svh - 394px),380px);margin:2px 0 10px}
+  .lockup{display:none}
+  .stage{inset:-6px -16px;-webkit-mask-image:none;mask-image:none}
+  .nav-right .btn{display:none} /* the hero button and the bottom bar already sell; the header stays quiet */
+  .burger{margin-right:-6px}
+  .kicker{position:relative;display:block;font:600 14px/1.3 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin-bottom:8px}
+  h1{font-size:clamp(34px,10.4vw,46px)}
+  .hero-copy{display:flex;flex-direction:column}
+  .hero-act{order:0;margin-top:14px}
+  .hero-sub{order:1;font-size:16px;margin-top:14px}
+  .hero-act{display:contents}
+  .hero-btns{margin-top:14px;display:flex;flex-direction:column;gap:0}
+  .hero-btns,.hero-btns>div{display:contents}
+  .hero-btns>div>.btn{margin-top:14px;min-height:56px;flex:0 0 auto}
+  .hero-term{font-size:14px;margin-top:10px}
+  .hero-term .bonus{display:block;border:0;padding:0;margin:2px auto 0;font-size:13px;letter-spacing:.1em}
+  .hero-sub{order:1;text-align:center;max-width:none}
+  .hero-btns>.btn{order:2;margin-top:14px;min-height:48px}
+  .hero-alt{order:3;font-size:15px;margin-top:6px;padding:12px 0}
+  .hero-art img{height:min(94cqh,66cqw)}
+  .art-full{transform:translate(-68%,-48%)}
+  .art-calls{transform:translate(-22%,-52%) rotate(8deg) scale(.92)}
+
+  /* pricing: price and button first, the card as a thumbnail beside them */
+  .pricing .giant{font-size:clamp(34px,10vw,46px)}
+  .plan{position:relative;padding:20px 18px}
+  .plan.full{border-width:2px}
+  .pass,.calls-plan .pass{position:absolute;top:52px;right:8px;width:96px;height:132px;margin:0;pointer-events:none}
+  .plan-top{justify-content:flex-start;min-height:0}
+  .price{font-size:76px;margin-top:12px}
+  .calls-plan .price{font-size:56px}
+  .term{font-size:16px}
+  .full .plan-cta{order:1;margin-top:0;padding-top:14px}
+  .calls-plan .plan-cta{order:3;padding-top:16px}
+  .plan ul{order:2;margin-top:16px}
+  .plan ul.no{margin-top:0}
+  .plan li{padding:8px 0}
+  .plan .btn{min-height:56px}
+  .plan-fine{font-size:14px;margin-top:10px}
+  .bonus-box{font-size:16px}
+  .compare{font-size:15px;table-layout:fixed}
+  .compare tr.same{display:none}
+  .compare th,.compare td{padding:10px 6px 10px 0}
+  .compare tbody th{width:auto}
+  .compare thead th{font-size:13px;letter-spacing:.1em}
+  .fineprint{font-size:14px;color:var(--grey)}
+
+  .example{display:none} /* the same card opens the carousel above */
+  .flow li{padding:10px 0;font-size:17px}
+  .how{margin-top:32px}
+  .card figcaption span{font-size:14px}
+  .note,.risk{font-size:15px}
+  .photo{aspect-ratio:1/1}
+  .hear{margin-top:36px}
+  .member{flex-basis:min(68vw,300px)}
+  .cue{font-size:14px}
+  .qa summary{font-size:17px;padding:16px 0;min-height:56px;align-items:center}
+  .qa details p{font-size:16px;padding-right:0}
+  .final{padding-block:40px}
+  .coin{width:150px}
+  .legal{font-size:14px}
+  footer{padding-top:36px}
+}
+@media(max-width:359px){.pass,.calls-plan .pass{width:74px;height:104px;right:6px}.price{font-size:66px}.calls-plan .price{font-size:48px}.plan{padding-inline:14px}.kicker{font-size:13px;letter-spacing:.1em}}
+@media(max-width:599px) and (max-height:600px){.hero-art{height:clamp(132px,calc(100svh - 388px),200px)}h1{font-size:clamp(30px,9.2vw,40px)}}
 
 /* ── Motion ── */
 .js .giant .line>span{transform:translateY(108%);transition:transform .7s cubic-bezier(.16,.9,.2,1);transition-delay:calc(var(--i) * 80ms)}

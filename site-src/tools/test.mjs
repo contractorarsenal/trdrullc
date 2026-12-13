@@ -126,9 +126,12 @@ check('failure shows an error and keeps the message', await c.ev(`!document.getE
 check('Contact Support link carries the cancellation topic', await c.ev(`__sent.at(-1).help_topic`) === 'Cancel Starter Access' && /Cancel Starter/.test(await c.ev(`__sent.at(-1).subject`)));
 await c.ev(`document.getElementById('help-modal-close').click()`);
 await c.ev(`document.addEventListener('click',e=>{if(e.target.closest('a[href^="/checkout"]'))e.preventDefault()},true)`);
-for (const s of ['.hero .btn-go', '.plan.full .btn', '.calls-plan .btn']) await c.ev(`document.querySelector('${s}').click()`);
+// Starter is on sale only when its switch was on at build time; both states are checked
+const starterOpen = await c.ev(`!!document.querySelector('.calls-plan a.btn')`);
+console.log(`     Starter checkout on the page: ${starterOpen ? 'open' : 'not open'}`);
+for (const s of ['.hero .btn-go', '.plan.full .btn', ...(starterOpen ? ['.calls-plan a.btn'] : [])]) await c.ev(`document.querySelector('${s}').click()`);
 const ev = await c.ev(`JSON.stringify(window.dataLayer.filter(e=>e.event==='checkout_initiated').map(e=>[e.cta_location,e.plan,e.value]))`);
-check('checkout events carry plan and value', ev === '[["hero","full",299],["pricing_calls","calls",99.99]]', ev + ' (second $299 click within 1.5s is de-duplicated)');
+check('checkout events carry plan and value', ev === (starterOpen ? '[["hero","full",299],["pricing_calls","calls",99.99]]' : '[["hero","full",299]]'), ev + ' (second $299 click within 1.5s is de-duplicated)');
 const links = await c.ev(`JSON.stringify([...document.querySelectorAll('a[href^="/checkout"]')].map(a=>[a.dataset.cta,a.getAttribute('href'),a.target]))`);
 check('each checkout link matches its plan', JSON.parse(links).every(([k, h, t]) => !t && h === (['pricing_calls', 'popup'].includes(k) ? '/checkout/calls' : '/checkout')), links);
 check('no stale prices', await c.ev(`(()=>{const t=document.body.innerText+document.getElementById('promo').textContent;return !/\\$99(?!\\.99)|\\$499|\\$697|15% off|100X code/i.test(t)})()`));
@@ -156,10 +159,17 @@ await c.ev(`scrollTo({top:0,behavior:'instant'})`); await sleep(500);
 await c.send('Input.synthesizeScrollGesture', { x: 195, y: 300, yDistance: -500, gestureSourceType: 'touch', speed: 1200 }); await sleep(900);
 check('touch scroll is never trapped on the cards', await c.ev('scrollY') > 350);
 
+check('no development notes on the page', await c.ev(`!/not live|to be confirmed|not yet built|TODO|webhook/i.test(document.body.innerText+document.getElementById('promo').textContent)`));
+if (!starterOpen) check('closed Starter has no checkout link anywhere', await c.ev(`!document.querySelector('a[href="/checkout/calls"]')`));
+
 // ── calls offer dialog ──
 const openP = () => c.ev(`document.getElementById('promo').open`);
 const clear = () => c.ev(`localStorage.clear();sessionStorage.clear()`);
 const deep = (p) => c.ev(`scrollTo({top:(document.documentElement.scrollHeight-innerHeight)*${p},behavior:'instant'})`);
+if (!starterOpen) {
+  await c.size(390, 844); await c.go(U, 800); await clear(); await fresh('', 2000); await deep(0.85); await sleep(17000);
+  check('popup never offers Starter while it is closed', !(await openP()));
+} else {
 for (const [w, h] of [[1440, 900], [390, 844], [320, 568]]) {
   await c.size(w, h); await c.go(U, 800); await clear(); await fresh('', 2000);
   await deep(0.85); await sleep(4000);
@@ -188,7 +198,8 @@ await c.ev(`document.querySelector('[data-video=intro]').closest('.player').quer
 check('popup waits while a video plays', !(await openP()) && await c.ev(`!document.querySelector('[data-video=intro]').paused`));
 await clear(); await fresh('', 1500); await c.ev(`sessionStorage.setItem('u3-checkout','1')`); await sleep(7500); await leave(); await sleep(400);
 check('popup never after a checkout click', !(await openP()));
-check('no script errors', !c.errors.filter((e) => !/favicon|404/.test(e)).length, c.errors.slice(0, 4));
+}
+check('no script errors', !c.errors.filter((e) => !/favicon|404|501/.test(e)).length, c.errors.slice(0, 4));
 
 // ── fallbacks ──
 const still = () => c.ev(`(()=>{const a=document.querySelector('.hero-art'),i=a.querySelector('.art-full');return {mode:document.documentElement.dataset.render,shown:getComputedStyle(a).opacity,drawn:!!i.naturalWidth&&i.getBoundingClientRect().height>100,live:document.getElementById('hero').classList.contains('live'),scene:performance.getEntriesByType('resource').some(r=>r.name.includes('scene.js'))}})()`);

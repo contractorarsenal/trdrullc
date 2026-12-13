@@ -1,4 +1,5 @@
-// Records a scripted visit to the local preview: node tools/record.mjs <width> <height> <dpr> <out.mp4>
+// Records a scripted visit to the local preview: node tools/record.mjs <width> <height> <dpr> <out.mp4> [hero]
+// "hero" records only the opening and a sideways drag across the cards.
 import { writeFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -20,7 +21,11 @@ await c.go('about:blank', 300);
 await c.send('Page.startScreencast', { format: 'jpeg', quality: 86, maxWidth: W * DPR, maxHeight: H * DPR });
 await c.send('Page.navigate', { url: 'http://127.0.0.1:8790/?nopromo' });
 await sleep(4300);
-await c.ev(`(async()=>{
+if (process.argv[6] === 'hero') {
+  const y = Math.round(await c.ev(`document.getElementById('art').getBoundingClientRect().top+document.getElementById('art').offsetHeight/2`));
+  for (const dx of [150, -300, 150]) await c.send('Input.synthesizeScrollGesture', { x: W / 2, y, xDistance: dx, yDistance: 0, gestureSourceType: 'touch', speed: 220 });
+  await sleep(1500);
+} else await c.ev(`(async()=>{
   const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
   const move=(to,ms)=>new Promise(res=>{const from=scrollY,t0=performance.now();const f=n=>{const t=Math.min(1,(n-t0)/ms);scrollTo({top:from+(to-from)*ease(t),behavior:'instant'});t<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)});
   const hold=ms=>new Promise(r=>setTimeout(r,ms));
@@ -39,7 +44,7 @@ await c.ev(`(async()=>{
   if(innerWidth<700){$('.videos').scrollBy({left:320,behavior:'smooth'});await hold(1800)}
   await go('#faq',0,1100,1000);
   await go('#join',innerHeight*.2,1000,900);
-  const p=$('#promo'),i=p.querySelector('img');i.src=i.dataset.src;p.showModal();await hold(2600);
+  const p=$('#promo'),i=p.querySelector('img');if(!p.hasAttribute('data-off')){i.src=i.dataset.src;p.showModal();await hold(2600)}
 })()`);
 await c.send('Page.stopScreencast');
 const list = frames.map((f, i) => `file '${f.file}'\nduration ${Math.max(0.001, (frames[i + 1]?.t ?? f.t + 0.04) - f.t).toFixed(4)}`).join('\n') + `\nfile '${frames.at(-1).file}'\n`;

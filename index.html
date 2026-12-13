@@ -103,7 +103,7 @@ h1 em,.giant em{font-style:normal;color:var(--orange)}
 .burger{width:44px;height:44px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:7px;margin-right:-6px}
 .burger span{width:26px;height:2px;background:var(--white)}
 .burger span+span{width:18px}
-@media(max-width:359px){.nav-in{gap:8px}.nav-right{gap:2px}.nav-right .btn{padding:0 9px;font-size:14px;letter-spacing:.06em}.nav-right .btn span{gap:6px}.nav-right .btn i{display:none}.brand{font-size:19px;gap:4px}.brand em{font-size:14px}.burger{width:40px}}
+@media(max-width:359px){.nav-in{gap:8px}.nav-right{gap:2px}.nav-right .btn{padding:0 9px;font-size:14px;letter-spacing:.06em}.nav-right .btn span{gap:6px}.nav-right .btn i{display:none}.brand{font-size:19px;gap:4px}.brand em{font-size:14px}.nav-right .btn{padding:0 8px}}
 @media(min-width:1040px){.nav-links{display:flex}.burger{display:none}}
 dialog{color:var(--white)}
 #menu{width:100%;max-width:100%;height:100%;max-height:100%;margin:0;border:0;padding:env(safe-area-inset-top) var(--pad) calc(24px + env(safe-area-inset-bottom));background:var(--black)}
@@ -250,7 +250,9 @@ h1{font-size:clamp(34px,10.6vw,60px)}
 .pitch{font-size:17px;font-weight:600;margin-top:12px}
 .bonus-box{margin-top:12px;padding:12px 14px;border:1px solid var(--orange);background:rgba(255,90,54,.1);font-size:15px;line-height:1.45}
 .bonus-box b{display:block;font:600 13px/1.4 var(--label);letter-spacing:.22em;text-transform:uppercase;color:var(--orange)}
-.soon{display:inline-block;font:600 11px/1.4 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--orange);border:1px solid rgba(255,90,54,.6);padding:0 6px;margin-left:4px;vertical-align:1px}
+.btn-wait{cursor:default;color:var(--grey)}
+.btn-wait:hover{background:transparent}
+.btn-wait::after{display:none}
 .panel-bonus{margin-top:10px;color:var(--orange);font-weight:600;font-size:15px}
 .plan-fine a,.qa details p a{color:var(--white);text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:3px}
 .compare{width:100%;max-width:860px;margin:var(--s4) auto 0;border-collapse:collapse;font-size:14px;line-height:1.4}
@@ -407,7 +409,8 @@ footer{background:var(--black);padding:var(--s5) 0 calc(var(--s4) + env(safe-are
 /* ── Sticky join (small screens) ── */
 .sticky{position:fixed;inset:auto 0 0;z-index:44;padding:8px 14px calc(8px + env(safe-area-inset-bottom));background:rgba(7,7,8,.95);border-top:1px solid var(--line);transform:translateY(105%);visibility:hidden;transition:transform .28s,visibility 0s .28s}
 .sticky.show{transform:none;visibility:visible;transition:transform .28s}
-.sticky .btn{width:100%;min-height:48px}
+.sticky .btn{width:100%;min-height:50px;padding:0 18px}
+.sticky .btn{justify-content:space-between}
 @media(min-width:820px){.sticky{display:none}}
 
 /* ── Viewer ── */
@@ -437,16 +440,132 @@ footer{background:var(--black);padding:var(--s5) 0 calc(var(--s4) + env(safe-are
 .promo-fine{font-size:12px;line-height:1.6;color:var(--grey);margin-top:12px}
 @media(max-width:699px){
   #promo{margin:auto 0 0;width:100%;max-width:100%;max-height:calc(100dvh - 24px);border-width:2px 0 0;border-color:var(--orange)}
-  #promo[open]{display:block}
-  .promo-art{height:clamp(130px,24dvh,200px);padding:10px}
+  #promo[open]{display:block;animation:sheet .45s cubic-bezier(.2,.85,.2,1)}
+  #promo::before{content:"";position:absolute;z-index:3;top:8px;left:50%;width:44px;height:4px;margin-left:-22px;border-radius:4px;background:var(--line-2)}
+  #promo{overscroll-behavior:contain;border-radius:18px 18px 0 0;transition:transform .2s}
+  .promo-art{height:clamp(130px,24dvh,200px);padding:18px 10px 8px;touch-action:none}
   .promo-art img{height:100%;width:auto}
   .promo-body{padding:14px var(--pad) calc(14px + env(safe-area-inset-bottom))}
   .promo-body h2{font-size:38px}
   .promo-price{margin-top:8px}
   .promo-price b{font-size:40px}
-  .promo-copy{margin:6px 0 12px;font-size:15px}
+  .promo-copy{margin:6px 0 12px;font-size:16px}
+  .promo-fine{font-size:13px}
+}
+@keyframes sheet{from{transform:translateY(100%)}}
+@media(max-width:599px){
+  /* the support form is a bottom sheet that stays above the keyboard */
+  #help-modal>.fixed{align-items:flex-end!important;padding:0!important;height:var(--vvh,100%);top:var(--vvt,0);bottom:auto}
+  #help-modal-panel{max-width:none!important;max-height:calc(var(--vvh,100dvh) - 12px)!important;border-radius:18px 18px 0 0!important;border-width:2px 0 0!important;border-color:var(--orange)!important;overscroll-behavior:contain;padding-bottom:env(safe-area-inset-bottom);transform:translateY(100%)}
+  #help-modal.open #help-modal-panel{transform:none}
+  .field label{font-size:14px}
+  .field .hint,.field .err,.tu-fine{font-size:13px}
 }
 @media(max-height:620px) and (max-width:699px){.promo-art{display:none}.promo-body{padding-top:24px}}
+
+/* ── Phones ──
+   Everything below is for touch and narrow screens. Desktop keeps the rules above. */
+.kicker,.phone-only,.menu-support{display:none}
+@media(min-width:900px){.foot nav .foot-support{display:none}}
+html{-webkit-tap-highlight-color:transparent}
+.wrap{padding-inline:max(var(--pad),env(safe-area-inset-left)) max(var(--pad),env(safe-area-inset-right))}
+
+@media(hover:none){
+  .btn:hover::after{left:-60%}
+  .btn-go:hover{background:var(--orange)}
+  .btn-line:hover{box-shadow:inset 0 0 0 1px var(--line-2);color:var(--white)}
+  .btn-wait:hover{color:var(--grey)}
+  .card button:hover img,.example button:hover img{transform:none}
+  .rail-controls button:hover:not([aria-pressed=true]){background:transparent;border-color:var(--line-2);color:var(--white)}
+  .tabs button,.card button,summary,.sound,.controls button{transition:transform .12s}
+  .tabs button:active,.card button:active,.sound:active,.controls button:active,.rail-controls button:active{transform:scale(.96)}
+  summary:active{opacity:.65}
+  .hero-art{touch-action:pan-y}
+}
+
+@media(max-width:899px){
+  .live-help{display:none}
+  .menu-support{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:6px;font:600 15px/1 var(--label);letter-spacing:.2em;text-transform:uppercase;color:var(--grey)}
+  .nav-in .brand{min-height:44px}
+  .nav-right .btn-sm{min-height:44px}
+  .foot nav{gap:0 24px}
+  .foot nav a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0}
+  p a.js-open-help,.qa details p a,.risk a{padding-block:13px}
+  .qa details[open] p{animation:fade .3s}
+}
+
+@media(max-width:599px){
+  :root{--sec:44px;--s4:32px;--s5:44px}
+  .wide-only{display:none}
+  .phone-only{display:inline}
+
+  /* what it is, the cards, the headline, the price and the button: all on the first screen */
+  .hero{padding-bottom:28px}
+  .hero-art{height:clamp(150px,calc(100svh - 394px),380px);margin:2px 0 10px}
+  .lockup{display:none}
+  .stage{inset:-6px -16px;-webkit-mask-image:none;mask-image:none}
+  .nav-right .btn{display:none} /* the hero button and the bottom bar already sell; the header stays quiet */
+  .burger{margin-right:-6px}
+  .kicker{position:relative;display:block;font:600 14px/1.3 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin-bottom:8px}
+  h1{font-size:clamp(34px,10.4vw,46px)}
+  .hero-copy{display:flex;flex-direction:column}
+  .hero-act{order:0;margin-top:14px}
+  .hero-sub{order:1;font-size:16px;margin-top:14px}
+  .hero-act{display:contents}
+  .hero-btns{margin-top:14px;display:flex;flex-direction:column;gap:0}
+  .hero-btns,.hero-btns>div{display:contents}
+  .hero-btns>div>.btn{margin-top:14px;min-height:56px;flex:0 0 auto}
+  .hero-term{font-size:14px;margin-top:10px}
+  .hero-term .bonus{display:block;border:0;padding:0;margin:2px auto 0;font-size:13px;letter-spacing:.1em}
+  .hero-sub{order:1;text-align:center;max-width:none}
+  .hero-btns>.btn{order:2;margin-top:14px;min-height:48px}
+  .hero-alt{order:3;font-size:15px;margin-top:6px;padding:12px 0}
+  .hero-art img{height:min(94cqh,66cqw)}
+  .art-full{transform:translate(-68%,-48%)}
+  .art-calls{transform:translate(-22%,-52%) rotate(8deg) scale(.92)}
+
+  /* pricing: price and button first, the card as a thumbnail beside them */
+  .pricing .giant{font-size:clamp(34px,10vw,46px)}
+  .plan{position:relative;padding:20px 18px}
+  .plan.full{border-width:2px}
+  .pass,.calls-plan .pass{position:absolute;top:52px;right:8px;width:96px;height:132px;margin:0;pointer-events:none}
+  .plan-top{justify-content:flex-start;min-height:0}
+  .price{font-size:76px;margin-top:12px}
+  .calls-plan .price{font-size:56px}
+  .term{font-size:16px}
+  .full .plan-cta{order:1;margin-top:0;padding-top:14px}
+  .calls-plan .plan-cta{order:3;padding-top:16px}
+  .plan ul{order:2;margin-top:16px}
+  .plan ul.no{margin-top:0}
+  .plan li{padding:8px 0}
+  .plan .btn{min-height:56px}
+  .plan-fine{font-size:14px;margin-top:10px}
+  .bonus-box{font-size:16px}
+  .compare{font-size:15px;table-layout:fixed}
+  .compare tr.same{display:none}
+  .compare th,.compare td{padding:10px 6px 10px 0}
+  .compare tbody th{width:auto}
+  .compare thead th{font-size:13px;letter-spacing:.1em}
+  .fineprint{font-size:14px;color:var(--grey)}
+
+  .example{display:none} /* the same card opens the carousel above */
+  .flow li{padding:10px 0;font-size:17px}
+  .how{margin-top:32px}
+  .card figcaption span{font-size:14px}
+  .note,.risk{font-size:15px}
+  .photo{aspect-ratio:1/1}
+  .hear{margin-top:36px}
+  .member{flex-basis:min(68vw,300px)}
+  .cue{font-size:14px}
+  .qa summary{font-size:17px;padding:16px 0;min-height:56px;align-items:center}
+  .qa details p{font-size:16px;padding-right:0}
+  .final{padding-block:40px}
+  .coin{width:150px}
+  .legal{font-size:14px}
+  footer{padding-top:36px}
+}
+@media(max-width:359px){.pass,.calls-plan .pass{width:74px;height:104px;right:6px}.price{font-size:66px}.calls-plan .price{font-size:48px}.plan{padding-inline:14px}.kicker{font-size:13px;letter-spacing:.1em}}
+@media(max-width:599px) and (max-height:600px){.hero-art{height:clamp(132px,calc(100svh - 388px),200px)}h1{font-size:clamp(30px,9.2vw,40px)}}
 
 /* ── Motion ── */
 .js .giant .line>span{transform:translateY(108%);transition:transform .7s cubic-bezier(.16,.9,.2,1);transition-delay:calc(var(--i) * 80ms)}
@@ -483,6 +602,7 @@ h1 .line>span{animation:mask .7s cubic-bezier(.16,.9,.2,1) backwards;animation-d
   <div class="menu-head"><span class="brand">Trader <b>U</b> <em>3.0</em></span><button type="button" data-close aria-label="Close menu">&#10005;</button></div>
   <div class="menu-links"><a href="#what">What you get</a><a href="#pricing">Pricing</a><a href="#trenches">Calls</a><a href="#members">Members</a><a href="#faq">FAQ</a></div>
   <a href="/checkout" class="btn btn-go" data-cta="menu" data-plan="full" data-value="299" data-magnet><span>Join Trader U <i aria-hidden="true">&mdash;</i> <b>$299</b></span></a>
+  <a class="menu-support js-open-help" href="#support">Contact Support</a>
   <a class="btn btn-line menu-starter" href="#access-calls" data-close data-track="calls_link"><span>Starter Access <i aria-hidden="true">&mdash;</i> <b>$99.99</b></span></a>
 </dialog>
 
@@ -496,8 +616,9 @@ h1 .line>span{animation:mask .7s cubic-bezier(.16,.9,.2,1) backwards;animation-d
     </div>
     <div class="hero-copy">
       <p class="lockup">Trader U <b>3.0</b></p>
+      <p class="kicker">Memecoin course &middot; Calls &middot; Community</p>
       <h1><span class="line"><span style="--i:0">Know what</span></span><span class="line"><span style="--i:1">you&rsquo;re buying.</span></span><span class="line"><span style="--i:2"><em>Know when</em></span></span><span class="line"><span style="--i:3"><em>to get out.</em></span></span></h1>
-      <p class="hero-sub">Learn how to find memecoins, research them, manage your risk and build your own trading strategy alongside the Trader U community.</p>
+      <p class="hero-sub"><span class="wide-only">Learn how to find memecoins, research them, manage your risk and build your own trading strategy alongside the Trader U community.</span><span class="phone-only">Learn to research memecoins, manage risk and plan your exit, alongside other traders.</span></p>
       <div class="hero-act">
         <div class="hero-btns">
           <div><a href="/checkout" class="btn btn-go" data-cta="hero" data-plan="full" data-value="299" data-magnet><span>Join Trader U <i aria-hidden="true">&mdash;</i> <b>$299</b></span></a><p class="hero-term">One-time payment. <span class="bonus">Free class included, limited time</span></p></div>
@@ -558,19 +679,19 @@ h1 .line>span{animation:mask .7s cubic-bezier(.16,.9,.2,1) backwards;animation-d
           <p class="price">$99.99</p>
           <p class="term">Every 14 days</p>
           <p class="pitch">Learn progressively.</p>
-          <ul class="yes"><li><span>Access to our calls channels</span></li><li><span>Progressive access to course lessons</span></li><li><span>A new lesson every two weeks <span class="soon">Lesson unlocks not live yet</span></span></li><li><span>Access to student questions and support</span></li></ul>
+          <ul class="yes"><li><span>Access to our calls channels</span></li><li><span>Progressive access to course lessons</span></li><li><span>A new lesson every two weeks</span></li><li><span>Access to student questions and support</span></li></ul>
           <ul class="no" aria-label="Not included"><li>No full Discord community, general chat, Yap or giveaways</li></ul>
-          <div class="plan-cta"><a href="/checkout/calls" class="btn btn-line" data-cta="pricing_calls" data-plan="calls" data-value="99.99" data-magnet><span>Start today <i aria-hidden="true">&mdash;</i> <b>$99.99</b></span></a>
+          <div class="plan-cta"><span class="btn btn-line btn-wait"><span>Opening soon</span></span>
           <p class="plan-fine">Unlock a new lesson every two weeks as your membership renews. $99.99 recurs every 14 days until canceled. To cancel, <a href="#support" class="js-open-help" data-topic="Cancel Starter Access">message our team</a>.</p></div>
         </div>
       </article>
     </div>
     <table class="compare">
-      <caption>Side by side</caption>
+      <caption><span class="wide-only">Side by side</span><span class="phone-only">What&rsquo;s different</span></caption>
       <thead><tr><th scope="col"><span class="sr">What you get</span></th><th scope="col">Starter</th><th scope="col">Full Access</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Calls channels</th><td>Yes</td><td>Yes</td></tr>
-        <tr><th scope="row">Student questions and support</th><td>Yes</td><td>Yes</td></tr>
+        <tr class="same"><th scope="row">Calls channels</th><td>Yes</td><td>Yes</td></tr>
+        <tr class="same"><th scope="row">Student questions and support</th><td>Yes</td><td>Yes</td></tr>
         <tr><th scope="row">Course lessons</th><td>One every 2 weeks</td><td>All at once</td></tr>
         <tr><th scope="row">Full community, general chat, Yap, giveaways</th><td class="none">No</td><td>Yes</td></tr>
         <tr><th scope="row">Free class (limited time)</th><td class="none">No</td><td>Yes</td></tr>
@@ -665,7 +786,7 @@ h1 .line>span{animation:mask .7s cubic-bezier(.16,.9,.2,1) backwards;animation-d
 <section id="faq" class="sec faq">
   <div class="wrap faq-grid">
     <header><h2 class="giant"><span class="line"><span style="--i:0">FAQ</span></span></h2><p class="lead">Still stuck? Send us a message and we&rsquo;ll email you back.</p></header>
-    <div class="qa"><details class="faq-item"><summary>What is Trader U 3.0?</summary><p>Trader U is a private trading community where you can learn how to research memecoins, read charts, manage risk and understand when to enter and exit trades.</p></details><details class="faq-item"><summary>What&rsquo;s the difference between Starter and Full Access?</summary><p>Starter Access includes calls, student questions and a new lesson every two weeks as your membership renews. <span class="soon">Lesson unlocks not live yet</span></p><p>Full Access unlocks the complete course immediately, along with our entire private community and additional resources.</p></details><details class="faq-item"><summary>Does Full Access include the calls channels?</summary><p>Yes. When you purchase Full Access, you also get access to our calls channels at no additional cost.</p></details><details class="faq-item"><summary>How am I billed?</summary><p>Full Access is a one-time payment of $299.</p><p>Starter Access is a recurring subscription of $99.99 every 14 days until canceled.</p></details><details class="faq-item"><summary>How do lessons work with Starter Access?</summary><p>Your first lesson unlocks when you join. Every two weeks, your next lesson unlocks when your membership renews. <span class="soon">Lesson unlocks not live yet</span></p></details><details class="faq-item"><summary>Do my Starter payments go toward Full Access?</summary><p>No. Starter Access is a separate recurring membership. Payments do not count toward Full Access.</p></details><details class="faq-item"><summary>Can I cancel my Starter membership?</summary><p>Yes. Simply message our support team and we&rsquo;ll cancel your membership for you.</p><p><a href="#support" class="js-open-help" data-topic="Cancel Starter Access">Contact Support</a></p></details><details class="faq-item"><summary>I&rsquo;ve never traded before. Can I still join?</summary><p>Absolutely. Trader U is beginner-friendly. We walk you through the fundamentals so you can start learning even if you&rsquo;ve never traded before.</p></details><details class="faq-item"><summary>Are workshops or mentorships included?</summary><p>Workshops and private mentorships are sold separately.</p><p>However, for a limited time, new Full Access members receive one free class when they join.</p></details><details class="faq-item"><summary>What is the refund policy?</summary><p>One-time purchases are final and non-refundable once access is granted, except where required by law. Canceling Starter Access stops future payments but does not refund payments already made. Read the <a href="/refund.html">full refund policy</a>. Trading results are never guaranteed.
+    <div class="qa"><details class="faq-item"><summary>What is Trader U 3.0?</summary><p>Trader U is a private trading community where you can learn how to research memecoins, read charts, manage risk and understand when to enter and exit trades.</p></details><details class="faq-item"><summary>What&rsquo;s the difference between Starter and Full Access?</summary><p>Starter Access includes calls, student questions and a new lesson every two weeks as your membership renews.</p><p>Full Access unlocks the complete course immediately, along with our entire private community and additional resources.</p></details><details class="faq-item"><summary>Does Full Access include the calls channels?</summary><p>Yes. When you purchase Full Access, you also get access to our calls channels at no additional cost.</p></details><details class="faq-item"><summary>How am I billed?</summary><p>Full Access is a one-time payment of $299.</p><p>Starter Access is a recurring subscription of $99.99 every 14 days until canceled.</p></details><details class="faq-item"><summary>How do lessons work with Starter Access?</summary><p>Your first lesson unlocks when you join. Every two weeks, your next lesson unlocks when your membership renews.</p></details><details class="faq-item"><summary>Do my Starter payments go toward Full Access?</summary><p>No. Starter Access is a separate recurring membership. Payments do not count toward Full Access.</p></details><details class="faq-item"><summary>Can I cancel my Starter membership?</summary><p>Yes. Simply message our support team and we&rsquo;ll cancel your membership for you.</p><p><a href="#support" class="js-open-help" data-topic="Cancel Starter Access">Contact Support</a></p></details><details class="faq-item"><summary>I&rsquo;ve never traded before. Can I still join?</summary><p>Absolutely. Trader U is beginner-friendly. We walk you through the fundamentals so you can start learning even if you&rsquo;ve never traded before.</p></details><details class="faq-item"><summary>Are workshops or mentorships included?</summary><p>Workshops and private mentorships are sold separately.</p><p>However, for a limited time, new Full Access members receive one free class when they join.</p></details><details class="faq-item"><summary>What is the refund policy?</summary><p>One-time purchases are final and non-refundable once access is granted, except where required by law. Canceling Starter Access stops future payments but does not refund payments already made. Read the <a href="/refund.html">full refund policy</a>. Trading results are never guaranteed.
 </p></details></div>
   </div>
 </section>
@@ -684,12 +805,12 @@ h1 .line>span{animation:mask .7s cubic-bezier(.16,.9,.2,1) backwards;animation-d
 <footer>
   <div class="wrap">
     <div class="foot"><span class="brand">Trader <b>U</b> <em>3.0</em></span>
-      <nav aria-label="Legal"><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a><a href="refund.html">Refund Policy</a><a href="eula.html">EULA</a></nav></div>
+      <nav aria-label="Legal"><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a><a href="refund.html">Refund Policy</a><a href="eula.html">EULA</a><a href="#support" class="js-open-help foot-support">Contact Support</a></nav></div>
     <p class="legal">© 2026 Trader U. Memecoin trading involves significant risk. Most memecoins lose value, and you may lose all capital used in a trade. Past performance is not indicative of future results. Trader U provides educational content and does not provide financial, investment, legal, or tax advice. Never trade more than you can afford to lose.</p>
   </div>
 </footer>
 
-<div class="sticky" id="sticky"><a href="/checkout" class="btn btn-go" data-cta="sticky" data-plan="full" data-value="299" data-magnet><span>Join Trader U <i aria-hidden="true">&mdash;</i> <b>$299</b></span></a></div>
+<div class="sticky" id="sticky"><a href="/checkout" class="btn btn-go" data-cta="sticky" data-plan="full" data-value="299"><span>Join Trader U</span><span><b>$299</b> <i aria-hidden="true">&rarr;</i></span></a></div>
 
 <button id="live-help-btn" type="button" aria-haspopup="dialog" aria-controls="help-modal" aria-label="Contact Support" class="live-help">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Contact Support</span>
@@ -701,14 +822,14 @@ h1 .line>span{animation:mask .7s cubic-bezier(.16,.9,.2,1) backwards;animation-d
   <p class="viewer-cap"></p>
 </dialog>
 
-<dialog id="promo" aria-labelledby="promo-h">
+<dialog id="promo" aria-labelledby="promo-h" data-off>
   <button type="button" class="promo-x" data-close aria-label="Close">&#10005;</button>
   <div class="promo-art"><img data-src="/assets/fx/pass-calls.webp" alt="Silver Starter Access card" width="720" height="960"></div>
   <div class="promo-body">
     <h2 id="promo-h">Start with <em>Trader U.</em></h2>
     <p class="promo-price"><b>$99.99</b><span>Every 14 days</span></p>
-    <p class="promo-copy">Get access to our calls, ask questions and unlock new lessons as you go. <span class="soon">Lesson unlocks not live yet</span></p>
-    <a href="/checkout/calls" class="btn btn-go" data-cta="popup" data-plan="calls" data-value="99.99" data-magnet><span>Start today <i aria-hidden="true">&mdash;</i> <b>$99.99</b></span></a>
+    <p class="promo-copy">Get access to our calls, ask questions and unlock new lessons as you go.</p>
+    <span class="btn btn-line btn-wait"><span>Opening soon</span></span>
     <a href="#pricing" class="btn btn-line" data-close data-track="popup_view_full"><span>Get Full Access <i aria-hidden="true">&mdash;</i> <b>$299</b></span></a>
     <p class="promo-fine">$99.99 recurs every 14 days until canceled. To cancel, message our team.</p>
   </div>
@@ -833,7 +954,9 @@ h1 .line>span{animation:mask .7s cubic-bezier(.16,.9,.2,1) backwards;animation-d
       modal.classList.add('open');
       panel.setAttribute('tabindex', '-1');
       document.body.style.overflow = 'hidden';
-      window.setTimeout(() => (success.classList.contains('hidden') ? $('help-name') : $('help-done-btn')).focus({ preventScroll: true }), 30);
+      // on a touch screen, don't throw the keyboard up before the form has been seen
+      const typeNow = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      window.setTimeout(() => (success.classList.contains('hidden') ? (typeNow ? $('help-name') : panel) : $('help-done-btn')).focus({ preventScroll: true }), 30);
       document.addEventListener('keydown', keys);
     }
     function close() {
@@ -892,7 +1015,10 @@ h1 .line>span{animation:mask .7s cubic-bezier(.16,.9,.2,1) backwards;animation-d
       label.textContent = 'Sending...';
       const stop = new AbortController(), timer = window.setTimeout(() => stop.abort(), 20000);
       try {
-        const response = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: data, signal: stop.signal });
+        const post = (url) => fetch(url, { method: 'POST', headers: { Accept: 'application/json' }, body: data, signal: stop.signal });
+        // our own server checks and sends it; until that is switched on, it goes straight to the form service
+        let response = await post('/api/support');
+        if ([404, 405, 501].includes(response.status)) response = await post(form.action);
         const result = await response.json();
         if (!response.ok || !result.success) throw new Error('rejected');
         sentKey = key;
@@ -909,6 +1035,7 @@ h1 .line>span{animation:mask .7s cubic-bezier(.16,.9,.2,1) backwards;animation-d
     });
 
     if (location.hash === '#support') open();
+    if (location.hash === '#support-free-class') open('Free class redemption');
   })();
 </script>
 
@@ -1061,10 +1188,10 @@ h1 .line>span{animation:mask .7s cubic-bezier(.16,.9,.2,1) backwards;animation-d
   function sizeScene() {
     if (!scene) return;
     var w = canvas.clientWidth, h = canvas.clientHeight;
-    var key = [w, h, ratio].join();
+    var compact = window.innerWidth < 600, key = [w, h, ratio, compact].join();
     if (!w || !h || key === size) return;
     size = key;
-    scene.resize(w, h, ratio);
+    scene.resize(w, h, ratio, compact);
     draw(performance.now()); /* redraw at once: resizing clears the canvas */
     mark();
   }
@@ -1121,6 +1248,13 @@ h1 .line>span{animation:mask .7s cubic-bezier(.16,.9,.2,1) backwards;animation-d
       wake();
     }).catch(function () { useStills('error'); });
   }
+  /* touch: a sideways drag turns the cards; up and down still scrolls the page (touch-action: pan-y) */
+  (function () {
+    var x = null;
+    art.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') x = e.clientX; });
+    art.addEventListener('pointermove', function (e) { if (x !== null) tx = clamp((e.clientX - x) / art.clientWidth, -0.6, 0.6); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { art.addEventListener(n, function () { if (x !== null) { x = null; tx = 0; } }); });
+  })();
   if (fine) window.addEventListener('pointermove', function (e) {
     tx = e.clientX / window.innerWidth - 0.5; ty = e.clientY / window.innerHeight - 0.5;
   }, { passive: true });
@@ -1255,16 +1389,23 @@ h1 .line>span{animation:mask .7s cubic-bezier(.16,.9,.2,1) backwards;animation-d
   })();
 
   /* ── Scroll state ── */
-  var nav = $('#nav'), sticky = $('#sticky'), heroBtns = $('.hero-btns');
+  var nav = $('#nav'), sticky = $('#sticky'), heroCta = $('.hero .btn-go');
+  /* places that already show a buy button, or where a bar would be in the way */
   var hideSticky = [$('#pricing'), $('#join'), $('footer')];
+  /* never over a dialog, a full screen video or someone typing */
+  function inTheWay() {
+    var a = document.activeElement, vv = window.visualViewport;
+    return !!($('dialog[open]') || $('#help-modal.open') || document.fullscreenElement || document.webkitFullscreenElement ||
+      (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== 'range') || (vv && vv.scale < 1.05 && vv.height < window.innerHeight * 0.75));
+  }
   var scrolledAt = 0;
   function update() {
     var vh = window.innerHeight;
     scroll = clamp(window.scrollY / hero.offsetHeight, 0, 1);
     nav.classList.toggle('solid', window.scrollY > 24);
-    var past = heroBtns.getBoundingClientRect().bottom < 0;
-    var covered = hideSticky.some(function (el) { var r = el.getBoundingClientRect(); return r.top < vh * 0.85 && r.bottom > vh * 0.2; });
-    var show = past && !covered && window.innerWidth < 820;
+    var past = heroCta.getBoundingClientRect().bottom < nav.offsetHeight;
+    var covered = hideSticky.some(function (el) { var r = el.getBoundingClientRect(); return r.top < vh * 0.9 && r.bottom > vh * 0.15; });
+    var show = past && !covered && window.innerWidth < 820 && !inTheWay();
     sticky.classList.toggle('show', show);
     doc.classList.toggle('at-hero', !past && window.innerWidth < 900);
     doc.style.setProperty('--sticky-h', show ? (sticky.offsetHeight - 6) + 'px' : '0px');
@@ -1274,6 +1415,26 @@ h1 .line>span{animation:mask .7s cubic-bezier(.16,.9,.2,1) backwards;animation-d
     scrolledAt = Date.now();
     if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; update(); }); }
   }, { passive: true });
+  var later = function () { setTimeout(update, 60); };
+  ['focusin', 'focusout', 'fullscreenchange', 'webkitfullscreenchange', 'click'].forEach(function (e) { document.addEventListener(e, later); });
+  $$('dialog').forEach(function (d) { d.addEventListener('close', later); });
+  players.forEach(function (p) {
+    p.video.addEventListener('webkitbeginfullscreen', function () { sticky.classList.remove('show'); });
+    p.video.addEventListener('webkitendfullscreen', later);
+  });
+  /* keep sheets above the on-screen keyboard (iPhone does not resize the page for it) */
+  var vv = window.visualViewport;
+  if (vv) {
+    var fit = function () {
+      doc.style.setProperty('--vvh', Math.round(vv.height) + 'px');
+      doc.style.setProperty('--vvt', Math.round(vv.offsetTop) + 'px');
+      var a = document.activeElement;
+      if (a && a.closest && a.closest('#help-modal') && /^(INPUT|TEXTAREA)$/.test(a.tagName)) a.scrollIntoView({ block: 'center' });
+      update();
+    };
+    vv.addEventListener('resize', fit);
+    vv.addEventListener('scroll', fit);
+  }
   var resizeTimer = 0;
   window.addEventListener('resize', function () {
     clearTimeout(resizeTimer);
@@ -1284,6 +1445,7 @@ h1 .line>span{animation:mask .7s cubic-bezier(.16,.9,.2,1) backwards;animation-d
   function open(d) {
     if (d.showModal) d.showModal(); else d.setAttribute('open', '');
     doc.style.overflow = 'hidden';
+    later();
   }
   $$('dialog').forEach(function (d) {
     d.addEventListener('close', function () { doc.style.overflow = ''; });
@@ -1357,11 +1519,25 @@ h1 .line>span{animation:mask .7s cubic-bezier(.16,.9,.2,1) backwards;animation-d
     if (Date.now() - scrolledAt < 1500) return;
     if ((age > 15000 && deepest > 0.6) || (age > 45000 && deepest > 0.25)) showPromo('engaged');
   }
+  /* phones: pull the sheet down to dismiss it */
+  (function () {
+    var y = null, moved = 0;
+    promo.addEventListener('touchstart', function (e) { y = promo.scrollTop <= 0 && window.innerWidth < 700 ? e.touches[0].clientY : null; moved = 0; }, { passive: true });
+    promo.addEventListener('touchmove', function (e) {
+      if (y === null) return;
+      moved = Math.max(0, e.touches[0].clientY - y);
+      promo.style.transform = 'translateY(' + moved + 'px)';
+    }, { passive: true });
+    function end() { promo.style.transform = ''; if (moved > 90) promo.close(); y = null; moved = 0; }
+    promo.addEventListener('touchend', end);
+    promo.addEventListener('touchcancel', end);
+  })();
   promo.addEventListener('close', function () {
     store.set('localStorage', 'u3-promo-until', String(Date.now() + 7 * 864e5));
     track('popup_dismiss');
   });
-  if (!/[?&]nopromo/.test(location.search)) {
+  /* data-off: the offer is not on sale yet, so it is never put in front of anyone */
+  if (!promo.hasAttribute('data-off') && !/[?&]nopromo/.test(location.search)) {
     setInterval(maybePromo, 1000);
     if (fine) document.addEventListener('mouseout', function (e) {
       if (!e.relatedTarget && e.clientY <= 0 && Date.now() - born > 8000) showPromo('exit');

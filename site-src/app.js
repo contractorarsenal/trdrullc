@@ -146,10 +146,10 @@
   function sizeScene() {
     if (!scene) return;
     var w = canvas.clientWidth, h = canvas.clientHeight;
-    var key = [w, h, ratio].join();
+    var compact = window.innerWidth < 600, key = [w, h, ratio, compact].join();
     if (!w || !h || key === size) return;
     size = key;
-    scene.resize(w, h, ratio);
+    scene.resize(w, h, ratio, compact);
     draw(performance.now()); /* redraw at once: resizing clears the canvas */
     mark();
   }
@@ -206,6 +206,13 @@
       wake();
     }).catch(function () { useStills('error'); });
   }
+  /* touch: a sideways drag turns the cards; up and down still scrolls the page (touch-action: pan-y) */
+  (function () {
+    var x = null;
+    art.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') x = e.clientX; });
+    art.addEventListener('pointermove', function (e) { if (x !== null) tx = clamp((e.clientX - x) / art.clientWidth, -0.6, 0.6); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { art.addEventListener(n, function () { if (x !== null) { x = null; tx = 0; } }); });
+  })();
   if (fine) window.addEventListener('pointermove', function (e) {
     tx = e.clientX / window.innerWidth - 0.5; ty = e.clientY / window.innerHeight - 0.5;
   }, { passive: true });
@@ -340,16 +347,23 @@
   })();
 
   /* ── Scroll state ── */
-  var nav = $('#nav'), sticky = $('#sticky'), heroBtns = $('.hero-btns');
+  var nav = $('#nav'), sticky = $('#sticky'), heroCta = $('.hero .btn-go');
+  /* places that already show a buy button, or where a bar would be in the way */
   var hideSticky = [$('#pricing'), $('#join'), $('footer')];
+  /* never over a dialog, a full screen video or someone typing */
+  function inTheWay() {
+    var a = document.activeElement, vv = window.visualViewport;
+    return !!($('dialog[open]') || $('#help-modal.open') || document.fullscreenElement || document.webkitFullscreenElement ||
+      (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== 'range') || (vv && vv.scale < 1.05 && vv.height < window.innerHeight * 0.75));
+  }
   var scrolledAt = 0;
   function update() {
     var vh = window.innerHeight;
     scroll = clamp(window.scrollY / hero.offsetHeight, 0, 1);
     nav.classList.toggle('solid', window.scrollY > 24);
-    var past = heroBtns.getBoundingClientRect().bottom < 0;
-    var covered = hideSticky.some(function (el) { var r = el.getBoundingClientRect(); return r.top < vh * 0.85 && r.bottom > vh * 0.2; });
-    var show = past && !covered && window.innerWidth < 820;
+    var past = heroCta.getBoundingClientRect().bottom < nav.offsetHeight;
+    var covered = hideSticky.some(function (el) { var r = el.getBoundingClientRect(); return r.top < vh * 0.9 && r.bottom > vh * 0.15; });
+    var show = past && !covered && window.innerWidth < 820 && !inTheWay();
     sticky.classList.toggle('show', show);
     doc.classList.toggle('at-hero', !past && window.innerWidth < 900);
     doc.style.setProperty('--sticky-h', show ? (sticky.offsetHeight - 6) + 'px' : '0px');
@@ -359,6 +373,26 @@
     scrolledAt = Date.now();
     if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; update(); }); }
   }, { passive: true });
+  var later = function () { setTimeout(update, 60); };
+  ['focusin', 'focusout', 'fullscreenchange', 'webkitfullscreenchange', 'click'].forEach(function (e) { document.addEventListener(e, later); });
+  $$('dialog').forEach(function (d) { d.addEventListener('close', later); });
+  players.forEach(function (p) {
+    p.video.addEventListener('webkitbeginfullscreen', function () { sticky.classList.remove('show'); });
+    p.video.addEventListener('webkitendfullscreen', later);
+  });
+  /* keep sheets above the on-screen keyboard (iPhone does not resize the page for it) */
+  var vv = window.visualViewport;
+  if (vv) {
+    var fit = function () {
+      doc.style.setProperty('--vvh', Math.round(vv.height) + 'px');
+      doc.style.setProperty('--vvt', Math.round(vv.offsetTop) + 'px');
+      var a = document.activeElement;
+      if (a && a.closest && a.closest('#help-modal') && /^(INPUT|TEXTAREA)$/.test(a.tagName)) a.scrollIntoView({ block: 'center' });
+      update();
+    };
+    vv.addEventListener('resize', fit);
+    vv.addEventListener('scroll', fit);
+  }
   var resizeTimer = 0;
   window.addEventListener('resize', function () {
     clearTimeout(resizeTimer);
@@ -369,6 +403,7 @@
   function open(d) {
     if (d.showModal) d.showModal(); else d.setAttribute('open', '');
     doc.style.overflow = 'hidden';
+    later();
   }
   $$('dialog').forEach(function (d) {
     d.addEventListener('close', function () { doc.style.overflow = ''; });
@@ -442,11 +477,25 @@
     if (Date.now() - scrolledAt < 1500) return;
     if ((age > 15000 && deepest > 0.6) || (age > 45000 && deepest > 0.25)) showPromo('engaged');
   }
+  /* phones: pull the sheet down to dismiss it */
+  (function () {
+    var y = null, moved = 0;
+    promo.addEventListener('touchstart', function (e) { y = promo.scrollTop <= 0 && window.innerWidth < 700 ? e.touches[0].clientY : null; moved = 0; }, { passive: true });
+    promo.addEventListener('touchmove', function (e) {
+      if (y === null) return;
+      moved = Math.max(0, e.touches[0].clientY - y);
+      promo.style.transform = 'translateY(' + moved + 'px)';
+    }, { passive: true });
+    function end() { promo.style.transform = ''; if (moved > 90) promo.close(); y = null; moved = 0; }
+    promo.addEventListener('touchend', end);
+    promo.addEventListener('touchcancel', end);
+  })();
   promo.addEventListener('close', function () {
     store.set('localStorage', 'u3-promo-until', String(Date.now() + 7 * 864e5));
     track('popup_dismiss');
   });
-  if (!/[?&]nopromo/.test(location.search)) {
+  /* data-off: the offer is not on sale yet, so it is never put in front of anyone */
+  if (!promo.hasAttribute('data-off') && !/[?&]nopromo/.test(location.search)) {
     setInterval(maybePromo, 1000);
     if (fine) document.addEventListener('mouseout', function (e) {
       if (!e.relatedTarget && e.clientY <= 0 && Date.now() - born > 8000) showPromo('exit');

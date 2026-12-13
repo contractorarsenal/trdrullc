@@ -14,6 +14,8 @@
 // The whole route is held closed unless the FULL_CHECKOUT_OPEN var is "true",
 // so nobody can reach a checkout showing an outdated price.
 
+import { handleSupport } from "./support.js";
+
 const CHECKOUT_URL = "https://whop.com/checkout/plan_ZGMrESSXs8qbw";
 
 const NO_STORE_HEADERS = {
@@ -97,8 +99,9 @@ async function handleCheckoutGet(request, env) {
 // /checkout/calls is the separate $99.99 every-two-weeks Starter Access subscription. Its Whop URL
 // comes from the CHECKOUT_URL_CALLS secret. It never rotates, never touches the
 // D1 counter, and never falls back to a one-time checkout: with no valid URL of
-// its own it answers 503.
+// its own, or unless STARTER_CHECKOUT_OPEN is "true", it answers 503.
 function callsDestination(env) {
+  if (env.STARTER_CHECKOUT_OPEN !== "true") return null;
   const url = env.CHECKOUT_URL_CALLS;
   if (!url || !url.startsWith("https://whop.com/")) return null;
   if (url === CHECKOUT_URL || url === env.CHECKOUT_URL_AFFILIATE) return null;
@@ -177,6 +180,10 @@ export default {
 
     if (url.pathname === "/checkout/calls") {
       return handleCheckout(request, env, handleCallsGet);
+    }
+
+    if (url.pathname === "/api/support") {
+      return handleSupport(request, env);
     }
 
     return env.ASSETS.fetch(request);

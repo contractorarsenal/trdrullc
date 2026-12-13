@@ -52,7 +52,9 @@
       modal.classList.add('open');
       panel.setAttribute('tabindex', '-1');
       document.body.style.overflow = 'hidden';
-      window.setTimeout(() => (success.classList.contains('hidden') ? $('help-name') : $('help-done-btn')).focus({ preventScroll: true }), 30);
+      // on a touch screen, don't throw the keyboard up before the form has been seen
+      const typeNow = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      window.setTimeout(() => (success.classList.contains('hidden') ? (typeNow ? $('help-name') : panel) : $('help-done-btn')).focus({ preventScroll: true }), 30);
       document.addEventListener('keydown', keys);
     }
     function close() {
@@ -111,7 +113,10 @@
       label.textContent = 'Sending...';
       const stop = new AbortController(), timer = window.setTimeout(() => stop.abort(), 20000);
       try {
-        const response = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: data, signal: stop.signal });
+        const post = (url) => fetch(url, { method: 'POST', headers: { Accept: 'application/json' }, body: data, signal: stop.signal });
+        // our own server checks and sends it; until that is switched on, it goes straight to the form service
+        let response = await post('/api/support');
+        if ([404, 405, 501].includes(response.status)) response = await post(form.action);
         const result = await response.json();
         if (!response.ok || !result.success) throw new Error('rejected');
         sentKey = key;
@@ -128,5 +133,6 @@
     });
 
     if (location.hash === '#support') open();
+    if (location.hash === '#support-free-class') open('Free class redemption');
   })();
 </script>
