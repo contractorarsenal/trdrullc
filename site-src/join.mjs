@@ -11,7 +11,7 @@ export function joinPage({ css, bonus }) {
   const join = (loc) =>
     `<a href="/checkout" class="btn btn-go" data-cta="${loc}">${t(`Join Full Access`, `Únete a Full Access`)}</a>`;
   const telegram = (cta, label) =>
-    `<a class="tg" href="${TELEGRAM}" target="_blank" rel="noopener" data-cta="${cta}">${label}</a>`;
+    `<a class="tg" href="${TELEGRAM}" data-cta="${cta}">${label}</a>`;
   const img = (src, w, h, en, es, extra = 'loading="lazy"') =>
     `<img src="${src}" width="${w}" height="${h}" ${extra} decoding="async" alt="${en}" data-alt-en="${en}" data-alt-es="${es}">`;
 
@@ -95,7 +95,7 @@ html[lang=en] [data-l=es],html[lang=es] [data-l=en]{display:none}
 <a href="#main" class="skip-link">${t('Skip to main content', 'Saltar al contenido')}</a>
 <nav id="nav" class="solid">
   <div class="nav-in">
-    <a href="/" class="brand">Trader <b>U</b> <em>3.0</em></a>
+    <span class="brand">Trader <b>U</b> <em>3.0</em></span>
     <div class="lang" role="group" aria-label="Language / Idioma">
       <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
       <button type="button" data-lang="es" lang="es" aria-label="Español">ES</button>
@@ -144,7 +144,7 @@ html[lang=en] [data-l=es],html[lang=es] [data-l=en]{display:none}
 <footer>
   <div class="wrap">
     <div class="foot"><span class="brand">Trader <b>U</b> <em>3.0</em></span>
-      <nav aria-label="Legal"><a href="/terms.html">${t('Terms of Service', 'Términos (en inglés)')}</a><a href="/privacy.html">${t('Privacy Policy', 'Privacidad (en inglés)')}</a><a href="/refund.html">${t('Refund Policy', 'Reembolsos (en inglés)')}</a><a href="/#support">${t('Contact Support', 'Soporte')}</a></nav></div>
+      <nav aria-label="Legal"><a href="/terms.html">${t('Terms of Service', 'Términos (en inglés)')}</a><a href="/privacy.html">${t('Privacy Policy', 'Privacidad (en inglés)')}</a><a href="/refund.html">${t('Refund Policy', 'Reembolsos (en inglés)')}</a></nav></div>
     <p class="legal">${t('© 2026 Trader U. Memecoin trading involves significant risk. Most memecoins lose value, and you may lose all capital used in a trade. Past performance is not indicative of future results. Trader U provides educational content and does not provide financial, investment, legal, or tax advice. Never trade more than you can afford to lose.',
       '© 2026 Trader U. Operar con memecoins implica un riesgo considerable. La mayoría de las memecoins pierden valor y puedes perder todo el dinero que uses en una operación. Los resultados pasados no indican resultados futuros. Trader U ofrece contenido educativo y no da asesoría financiera, de inversión, legal ni fiscal. Nunca arriesgues más de lo que puedas perder.')}</p>
   </div>
