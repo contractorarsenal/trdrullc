@@ -1,4 +1,4 @@
-// Builds /join: a short landing page in English and Spanish. Sells Full Access; Telegram for people still deciding.
+// Builds /join: a short landing page in English and Spanish. Telegram first, Full Access second.
 // Both languages are in the page and share one set of links. Written by build.mjs.
 const TELEGRAM = 'https://t.me/+9yaCOQhFVAcxYTZh';
 
@@ -8,10 +8,12 @@ const PRICE = 299.99;
 export function joinPage({ css, bonus }) {
   // one string in each language; the CSS shows the one matching <html lang>
   const t = (en, es) => `<span data-l="en">${en}</span><span data-l="es" lang="es">${es}</span>`;
-  const join = (loc) =>
-    `<a href="/checkout" class="btn btn-go" data-cta="${loc}">${t(`Join Full Access`, `Únete a Full Access`)}</a>`;
-  const telegram = (cta, label) =>
-    `<a class="tg" href="${TELEGRAM}" data-cta="${cta}">${label}</a>`;
+  // Telegram is the main button. Full Access is the second option, always with its price directly under it.
+  const telegram = (cta) =>
+    `<a href="${TELEGRAM}" class="btn btn-go" data-cta="${cta}">${t('Join us on Telegram', 'Únete en Telegram')}</a>`;
+  const full = (cta) =>
+    `<div class="j-full"><a class="j-alt" href="/checkout" data-cta="${cta}">${t('Join Full Access', 'Únete a Full Access')}</a>
+      <p class="j-term"><b>$${PRICE} USD</b> ${t('one time, plus taxes and fees.', 'en un solo pago, más impuestos y cargos.')}</p></div>`;
   const img = (src, w, h, en, es, extra = 'loading="lazy"') =>
     `<img src="${src}" width="${w}" height="${h}" ${extra} decoding="async" alt="${en}" data-alt-en="${en}" data-alt-es="${es}">`;
 
@@ -74,7 +76,8 @@ html[lang=en] [data-l=es],html[lang=es] [data-l=en]{display:none}
 .j-hero .btn,.j-final .btn{width:100%;max-width:420px;padding:0 16px}
 .j-term{font-size:14px;color:var(--grey);line-height:1.45}
 .j-term b{color:var(--white);font-weight:600}
-.tg{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 8px;text-align:center;text-underline-offset:4px;text-decoration-color:var(--orange)}
+.j-full{display:grid;justify-items:center}
+.j-alt{font-weight:600;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 8px;text-align:center;text-underline-offset:4px;text-decoration-color:var(--orange)}
 .j-sec h2{text-align:left;margin-bottom:var(--s3)}
 .j-learn{counter-reset:n;display:grid;border-top:1px solid var(--line)}
 .j-learn li{counter-increment:n;display:flex;gap:18px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line);font-size:18px;line-height:1.4}
@@ -109,9 +112,8 @@ html[lang=en] [data-l=es],html[lang=es] [data-l=en]{display:none}
     ${img('/assets/fx/pass-full.webp', 720, 960, 'Trader U Full Access card', 'Tarjeta Full Access de Trader U', 'class="card-art" fetchpriority="high"')}
     <h1>${t("Know what you’re buying. <em>Know when to get out.</em>", 'Entiende lo que compras. <em>Aprende cuándo salir.</em>')}</h1>
     <p class="j-sub">${t('Learn how to research memecoins, plan your trades, and manage your risk with Trader U.', 'Aprende a investigar memecoins, planear tus trades y manejar tu riesgo con Trader U.')}</p>
-    ${join('join_hero')}
-    <p class="j-term"><b>$${PRICE} USD</b> ${t('one time, plus taxes and fees.', 'en un solo pago, más impuestos y cargos.')}</p>
-    ${telegram('telegram_hero', t('Still deciding? Join us on Telegram', '¿Todavía lo piensas? Únete en Telegram'))}
+    ${telegram('telegram_hero')}
+    ${full('join_hero')}
   </div>
 </section>
 
@@ -132,11 +134,10 @@ html[lang=en] [data-l=es],html[lang=es] [data-l=en]{display:none}
 <section class="sec j-final">
   <div class="wrap j-wide">
     <h2 class="giant">${t('Ready when you are.', 'Cuando tú quieras.')}</h2>
-    <p class="j-term"><b>$${PRICE} USD</b> ${t('one time, plus taxes and fees. No recurring membership fees.', 'en un solo pago, más impuestos y cargos. Sin cuotas recurrentes.')}</p>
-    ${bonus(`<p class="j-bonus">${t('Limited time: one free class included', 'Por tiempo limitado: incluye una clase gratis')}</p>`)}
-    ${join('join_final')}
-    <p class="j-sub">${t('Not sure yet? Get to know Trader U on Telegram first.', '¿Aún no estás seguro? Primero conoce Trader U en Telegram.')}</p>
-    ${telegram('telegram_final', t('Join us on Telegram', 'Únete en Telegram'))}
+    <p class="j-sub">${t('Get to know Trader U on Telegram.', 'Conoce Trader U en Telegram.')}</p>
+    ${telegram('telegram_final')}
+    ${full('join_final')}
+    ${bonus(`<p class="j-bonus">${t('Limited time: one free class with Full Access', 'Por tiempo limitado: una clase gratis con Full Access')}</p>`)}
   </div>
 </section>
 </main>
