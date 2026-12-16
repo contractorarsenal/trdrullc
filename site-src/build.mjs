@@ -1,9 +1,10 @@
 // Builds index.html and assets/js/scene.js.  Run: npm run build (inside site-src)
 import { build } from 'esbuild';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import config from './config.mjs';
+import { joinPage } from './join.mjs';
 
 const src = fileURLToPath(new URL('.', import.meta.url));
 const root = src + '../';
@@ -322,6 +323,9 @@ ${read('app.js')}</script>
 </html>
 `;
 writeFileSync(root + 'index.html', page);
+
+mkdirSync(root + 'join', { recursive: true });
+writeFileSync(root + 'join/index.html', joinPage({ css: read('styles.css'), bonus, price: PRICE.full }));
 
 /* plain standalone pages buyers land on after paying */
 const notePage = (title, body) => `<!DOCTYPE html>
