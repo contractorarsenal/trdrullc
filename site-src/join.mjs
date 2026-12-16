@@ -63,11 +63,11 @@ html[lang=en] [data-l=es],html[lang=es] [data-l=en]{display:none}
 .lang button[aria-pressed=true]{background:var(--white);color:var(--black)}
 .j-hero{padding:calc(var(--nav) + env(safe-area-inset-top) + 4px) 0 var(--s4);min-height:100svh;display:flex;align-items:center;
   background:radial-gradient(90% 34% at 50% 22%,rgba(255,90,54,.17),transparent 72%)}
-.j-hero .wrap{width:100%;display:grid;gap:14px;text-align:center;justify-items:center}
-.j-hero .card-art{height:clamp(120px,calc(100svh - 524px),340px);width:auto;filter:drop-shadow(0 24px 26px rgba(0,0,0,.7))}
-.j-hero h1{font-size:clamp(33px,10.2vw,76px);text-wrap:balance}
+.j-hero .wrap{width:100%;display:grid;gap:10px;text-align:center;justify-items:center}
+.j-hero .card-art{height:clamp(120px,calc(100svh - 472px),340px);width:auto;filter:drop-shadow(0 24px 26px rgba(0,0,0,.7))}
+.j-hero h1{position:relative;z-index:1;font-size:clamp(31px,9.2vw,76px);text-wrap:balance}
 .j-hero h1 em{display:block}
-.j-sub{color:var(--grey);max-width:36ch;line-height:1.45}
+.j-sub{color:var(--grey);max-width:40ch;line-height:1.45;font-size:16px;text-wrap:balance}
 .j-hero .btn,.j-final .btn{width:100%;max-width:420px;padding:0 16px}
 .j-term{font-size:14px;color:var(--grey);line-height:1.45}
 .j-term b{color:var(--white);font-weight:600}
@@ -104,7 +104,7 @@ html[lang=en] [data-l=es],html[lang=es] [data-l=en]{display:none}
 <section class="j-hero">
   <div class="wrap">
     ${img('/assets/fx/pass-full.webp', 720, 960, 'Trader U Full Access card', 'Tarjeta Full Access de Trader U', 'class="card-art" fetchpriority="high"')}
-    <h1>${t("Know what you’re buying. <em>Know when to get out.</em>", 'Sabe lo que compras. <em>Sabe cuándo salirte.</em>')}</h1>
+    <h1>${t("Know what you’re buying. <em>Know when to get out.</em>", 'Conoce lo que compras. <em>Aprende cuándo salirte.</em>')}</h1>
     <p class="j-sub">${t('Learn how to research memecoins, plan your trades, and manage your risk with Trader U.', 'Aprende a investigar memecoins, planear tus trades y manejar tu riesgo con Trader U.')}</p>
     ${join('join_hero')}
     <p class="j-term"><b>${price}</b> ${t('one-time payment, plus taxes and fees at checkout.', 'en un solo pago, más impuestos y cargos al pagar.')}</p>

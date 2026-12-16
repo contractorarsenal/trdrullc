@@ -594,11 +594,11 @@ html[lang=en] [data-l=es],html[lang=es] [data-l=en]{display:none}
 .lang button[aria-pressed=true]{background:var(--white);color:var(--black)}
 .j-hero{padding:calc(var(--nav) + env(safe-area-inset-top) + 4px) 0 var(--s4);min-height:100svh;display:flex;align-items:center;
   background:radial-gradient(90% 34% at 50% 22%,rgba(255,90,54,.17),transparent 72%)}
-.j-hero .wrap{width:100%;display:grid;gap:14px;text-align:center;justify-items:center}
-.j-hero .card-art{height:clamp(120px,calc(100svh - 524px),340px);width:auto;filter:drop-shadow(0 24px 26px rgba(0,0,0,.7))}
-.j-hero h1{font-size:clamp(33px,10.2vw,76px);text-wrap:balance}
+.j-hero .wrap{width:100%;display:grid;gap:10px;text-align:center;justify-items:center}
+.j-hero .card-art{height:clamp(120px,calc(100svh - 472px),340px);width:auto;filter:drop-shadow(0 24px 26px rgba(0,0,0,.7))}
+.j-hero h1{position:relative;z-index:1;font-size:clamp(31px,9.2vw,76px);text-wrap:balance}
 .j-hero h1 em{display:block}
-.j-sub{color:var(--grey);max-width:36ch;line-height:1.45}
+.j-sub{color:var(--grey);max-width:40ch;line-height:1.45;font-size:16px;text-wrap:balance}
 .j-hero .btn,.j-final .btn{width:100%;max-width:420px;padding:0 16px}
 .j-term{font-size:14px;color:var(--grey);line-height:1.45}
 .j-term b{color:var(--white);font-weight:600}
@@ -635,7 +635,7 @@ html[lang=en] [data-l=es],html[lang=es] [data-l=en]{display:none}
 <section class="j-hero">
   <div class="wrap">
     <img src="/assets/fx/pass-full.webp" width="720" height="960" class="card-art" fetchpriority="high" decoding="async" alt="Trader U Full Access card" data-alt-en="Trader U Full Access card" data-alt-es="Tarjeta Full Access de Trader U">
-    <h1><span data-l="en">Know what you’re buying. <em>Know when to get out.</em></span><span data-l="es" lang="es">Sabe lo que compras. <em>Sabe cuándo salirte.</em></span></h1>
+    <h1><span data-l="en">Know what you’re buying. <em>Know when to get out.</em></span><span data-l="es" lang="es">Conoce lo que compras. <em>Aprende cuándo salirte.</em></span></h1>
     <p class="j-sub"><span data-l="en">Learn how to research memecoins, plan your trades, and manage your risk with Trader U.</span><span data-l="es" lang="es">Aprende a investigar memecoins, planear tus trades y manejar tu riesgo con Trader U.</span></p>
     <a href="/checkout" class="btn btn-go" data-cta="join_hero"><span data-l="en">Join Full Access</span><span data-l="es" lang="es">Únete a Full Access</span></a>
     <p class="j-term"><b>$299</b> <span data-l="en">one-time payment, plus taxes and fees at checkout.</span><span data-l="es" lang="es">en un solo pago, más impuestos y cargos al pagar.</span></p>
