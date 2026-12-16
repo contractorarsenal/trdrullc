@@ -325,7 +325,7 @@ ${read('app.js')}</script>
 writeFileSync(root + 'index.html', page);
 
 mkdirSync(root + 'join', { recursive: true });
-writeFileSync(root + 'join/index.html', joinPage({ css: read('styles.css'), bonus, price: PRICE.full }));
+writeFileSync(root + 'join/index.html', joinPage({ css: read('styles.css'), bonus }));
 
 /* plain standalone pages buyers land on after paying */
 const notePage = (title, body) => `<!DOCTYPE html>

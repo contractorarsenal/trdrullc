@@ -635,10 +635,10 @@ html[lang=en] [data-l=es],html[lang=es] [data-l=en]{display:none}
 <section class="j-hero">
   <div class="wrap">
     <img src="/assets/fx/pass-full.webp" width="720" height="960" class="card-art" fetchpriority="high" decoding="async" alt="Trader U Full Access card" data-alt-en="Trader U Full Access card" data-alt-es="Tarjeta Full Access de Trader U">
-    <h1><span data-l="en">Know what you’re buying. <em>Know when to get out.</em></span><span data-l="es" lang="es">Conoce lo que compras. <em>Aprende cuándo salirte.</em></span></h1>
+    <h1><span data-l="en">Know what you’re buying. <em>Know when to get out.</em></span><span data-l="es" lang="es">Entiende lo que compras. <em>Aprende cuándo salir.</em></span></h1>
     <p class="j-sub"><span data-l="en">Learn how to research memecoins, plan your trades, and manage your risk with Trader U.</span><span data-l="es" lang="es">Aprende a investigar memecoins, planear tus trades y manejar tu riesgo con Trader U.</span></p>
     <a href="/checkout" class="btn btn-go" data-cta="join_hero"><span data-l="en">Join Full Access</span><span data-l="es" lang="es">Únete a Full Access</span></a>
-    <p class="j-term"><b>$299</b> <span data-l="en">one-time payment, plus taxes and fees at checkout.</span><span data-l="es" lang="es">en un solo pago, más impuestos y cargos al pagar.</span></p>
+    <p class="j-term"><b>$299.99 USD</b> <span data-l="en">one time, plus taxes and fees.</span><span data-l="es" lang="es">en un solo pago, más impuestos y cargos.</span></p>
     <a class="tg" href="https://t.me/+9yaCOQhFVAcxYTZh" target="_blank" rel="noopener" data-cta="telegram_hero"><span data-l="en">Still deciding? Join us on Telegram</span><span data-l="es" lang="es">¿Todavía lo piensas? Únete en Telegram</span></a>
   </div>
 </section>
@@ -660,7 +660,7 @@ html[lang=en] [data-l=es],html[lang=es] [data-l=en]{display:none}
 <section class="sec j-final">
   <div class="wrap j-wide">
     <h2 class="giant"><span data-l="en">Ready when you are.</span><span data-l="es" lang="es">Cuando tú quieras.</span></h2>
-    <p class="j-term"><b>$299</b> <span data-l="en">once. No recurring membership fees. Taxes and fees are added at checkout.</span><span data-l="es" lang="es">una sola vez. Sin cuotas recurrentes. Impuestos y cargos se suman al pagar.</span></p>
+    <p class="j-term"><b>$299.99 USD</b> <span data-l="en">one time, plus taxes and fees. No recurring membership fees.</span><span data-l="es" lang="es">en un solo pago, más impuestos y cargos. Sin cuotas recurrentes.</span></p>
     <p class="j-bonus"><span data-l="en">Limited time: one free class included</span><span data-l="es" lang="es">Por tiempo limitado: incluye una clase gratis</span></p>
     <a href="/checkout" class="btn btn-go" data-cta="join_final"><span data-l="en">Join Full Access</span><span data-l="es" lang="es">Únete a Full Access</span></a>
     <p class="j-sub"><span data-l="en">Not sure yet? Get to know Trader U on Telegram first.</span><span data-l="es" lang="es">¿Aún no estás seguro? Primero conoce Trader U en Telegram.</span></p>
@@ -698,7 +698,7 @@ html[lang=en] [data-l=es],html[lang=es] [data-l=en]{display:none}
     if (!a) return;
     var data = { cta_location: a.dataset.cta, language: doc.lang }, buy = a.getAttribute('href') === '/checkout';
     var name = buy ? 'checkout_initiated' : 'telegram_click';
-    if (buy) { data.plan = 'full'; data.value = 299; data.currency = 'USD'; }
+    if (buy) { data.plan = 'full'; data.value = 299.99; data.currency = 'USD'; }
     window.dataLayer.push(Object.assign({ event: name }, data));
     if (window.zaraz) window.zaraz.track(name, data);
   });

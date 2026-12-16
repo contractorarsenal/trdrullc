@@ -2,7 +2,10 @@
 // Both languages are in the page and share one set of links. Written by build.mjs.
 const TELEGRAM = 'https://t.me/+9yaCOQhFVAcxYTZh';
 
-export function joinPage({ css, bonus, price }) {
+// The amount the Full Access checkout charges before taxes and fees.
+const PRICE = 299.99;
+
+export function joinPage({ css, bonus }) {
   // one string in each language; the CSS shows the one matching <html lang>
   const t = (en, es) => `<span data-l="en">${en}</span><span data-l="es" lang="es">${es}</span>`;
   const join = (loc) =>
@@ -104,10 +107,10 @@ html[lang=en] [data-l=es],html[lang=es] [data-l=en]{display:none}
 <section class="j-hero">
   <div class="wrap">
     ${img('/assets/fx/pass-full.webp', 720, 960, 'Trader U Full Access card', 'Tarjeta Full Access de Trader U', 'class="card-art" fetchpriority="high"')}
-    <h1>${t("Know what you’re buying. <em>Know when to get out.</em>", 'Conoce lo que compras. <em>Aprende cuándo salirte.</em>')}</h1>
+    <h1>${t("Know what you’re buying. <em>Know when to get out.</em>", 'Entiende lo que compras. <em>Aprende cuándo salir.</em>')}</h1>
     <p class="j-sub">${t('Learn how to research memecoins, plan your trades, and manage your risk with Trader U.', 'Aprende a investigar memecoins, planear tus trades y manejar tu riesgo con Trader U.')}</p>
     ${join('join_hero')}
-    <p class="j-term"><b>${price}</b> ${t('one-time payment, plus taxes and fees at checkout.', 'en un solo pago, más impuestos y cargos al pagar.')}</p>
+    <p class="j-term"><b>$${PRICE} USD</b> ${t('one time, plus taxes and fees.', 'en un solo pago, más impuestos y cargos.')}</p>
     ${telegram('telegram_hero', t('Still deciding? Join us on Telegram', '¿Todavía lo piensas? Únete en Telegram'))}
   </div>
 </section>
@@ -129,7 +132,7 @@ html[lang=en] [data-l=es],html[lang=es] [data-l=en]{display:none}
 <section class="sec j-final">
   <div class="wrap j-wide">
     <h2 class="giant">${t('Ready when you are.', 'Cuando tú quieras.')}</h2>
-    <p class="j-term"><b>${price}</b> ${t('once. No recurring membership fees. Taxes and fees are added at checkout.', 'una sola vez. Sin cuotas recurrentes. Impuestos y cargos se suman al pagar.')}</p>
+    <p class="j-term"><b>$${PRICE} USD</b> ${t('one time, plus taxes and fees. No recurring membership fees.', 'en un solo pago, más impuestos y cargos. Sin cuotas recurrentes.')}</p>
     ${bonus(`<p class="j-bonus">${t('Limited time: one free class included', 'Por tiempo limitado: incluye una clase gratis')}</p>`)}
     ${join('join_final')}
     <p class="j-sub">${t('Not sure yet? Get to know Trader U on Telegram first.', '¿Aún no estás seguro? Primero conoce Trader U en Telegram.')}</p>
@@ -168,7 +171,7 @@ html[lang=en] [data-l=es],html[lang=es] [data-l=en]{display:none}
     if (!a) return;
     var data = { cta_location: a.dataset.cta, language: doc.lang }, buy = a.getAttribute('href') === '/checkout';
     var name = buy ? 'checkout_initiated' : 'telegram_click';
-    if (buy) { data.plan = 'full'; data.value = ${Number(price.slice(1))}; data.currency = 'USD'; }
+    if (buy) { data.plan = 'full'; data.value = ${PRICE}; data.currency = 'USD'; }
     window.dataLayer.push(Object.assign({ event: name }, data));
     if (window.zaraz) window.zaraz.track(name, data);
   });
