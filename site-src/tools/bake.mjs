@@ -18,7 +18,7 @@ const passCode = readFileSync(tmp + '/pass.js', 'utf8');
 const srv = await serve(8803), c = await chrome(9383);
 const png = (file, dataUrl) => writeFileSync(file, Buffer.from(dataUrl.split(',')[1], 'base64'));
 const ff = (...a) => execFileSync('ffmpeg', ['-v', 'error', '-y', ...a]);
-for (const kind of ['full', 'calls']) {
+for (const kind of ['full', 'calls', 'hero']) {
   await c.go(srv.url + '/lab', 400);
   await c.ev(`(async()=>{document.head.innerHTML='<style>@font-face{font-family:Anton;src:url(/assets/fonts/anton-400.woff2)}@font-face{font-family:"Barlow Condensed";src:url(/assets/fonts/barlow-600.woff2);font-weight:600}</style>';
     const u=URL.createObjectURL(new Blob([${JSON.stringify(passCode)}],{type:'text/javascript'}));window.m=await import(u);})()`);

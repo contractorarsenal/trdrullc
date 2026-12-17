@@ -74,7 +74,7 @@ export function extrudeGlyph(ch, height, depth, bevel, curve = 8) {
 
 // The membership card, used live in the hero and baked for pricing and the popup.
 export const CARD = { w: 3.3, h: 4.8 };
-export function buildCard(kind, { tex = 1 } = {}) {
+export function buildCard(kind, { tex = 1, payLine = true } = {}) {
   const full = kind === 'full', { w, h } = CARD, r = 0.16, s = new Shape();
   s.moveTo(-w / 2 + r, -h / 2); s.lineTo(w / 2 - 0.5, -h / 2); s.lineTo(w / 2, -h / 2 + 0.5); s.lineTo(w / 2, h / 2 - r);
   s.quadraticCurveTo(w / 2, h / 2, w / 2 - r, h / 2); s.lineTo(-w / 2 + r, h / 2); s.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r);
@@ -98,10 +98,13 @@ export function buildCard(kind, { tex = 1 } = {}) {
     g.font = '92px Anton'; g.fillText('TRADER U', 70, 200);
     g.textAlign = 'right'; g.fillStyle = full ? '#FF5A36' : ink; g.fillText('3.0', cw - 70, 200); g.textAlign = 'left';
     g.fillStyle = ink; g.font = '150px Anton';
-    g.fillText(full ? 'FULL' : 'STARTER', 70, ch - 330); g.fillStyle = full ? '#FF5A36' : '#FFFFFF'; g.fillText('ACCESS', 70, ch - 170);
-    g.fillStyle = ink; g.font = '600 46px "Barlow Condensed"';
-    g.letterSpacing = '12px';
-    g.fillText(full ? 'ONE-TIME PAYMENT' : 'BILLED EVERY 14 DAYS', 70, ch - 76);
+    const dy = full && !payLine ? 70 : 0; /* without the payment line the name sits lower */
+    g.fillText(full ? 'FULL' : 'STARTER', 70, ch - 330 + dy); g.fillStyle = full ? '#FF5A36' : '#FFFFFF'; g.fillText('ACCESS', 70, ch - 170 + dy);
+    if (!full || payLine) {
+      g.fillStyle = ink; g.font = '600 46px "Barlow Condensed"';
+      g.letterSpacing = '12px';
+      g.fillText(full ? 'ONE-TIME PAYMENT' : 'BILLED EVERY 14 DAYS', 70, ch - 76);
+    }
   }, { srgb: true });
   art.anisotropy = 8;
   const face = new Mesh(new PlaneGeometry(w, h), new MeshStandardMaterial({ map: art, transparent: true, metalness: 0.35, roughness: 0.36, emissive: new Color(0xffffff), emissiveMap: art, emissiveIntensity: full ? 0.22 : 0.08 }));

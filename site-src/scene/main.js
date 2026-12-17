@@ -35,7 +35,7 @@ export async function createScene({ canvas, tier = 'high' }) {
 
   const tex = high ? 1 : 0.66;
   const solo = 'solo' in canvas.dataset; // Full Access alone, centred
-  const full = buildCard('full', { tex }), starter = solo ? null : buildCard('calls', { tex });
+  const full = buildCard('full', { tex, payLine: false }), starter = solo ? null : buildCard('calls', { tex });
   const held = solo ? [full] : [full, starter];
   const cards = new Group(); cards.add(...held); scene.add(cards);
 

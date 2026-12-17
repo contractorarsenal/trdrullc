@@ -131,9 +131,11 @@ await c.ev(`document.addEventListener('click',e=>{if(e.target.closest('a[href^="
 // Starter is on sale only when its switch was on at build time; both states are checked
 const starterOpen = await c.ev(`!!document.querySelector('.calls-plan a.btn')`);
 console.log(`     Starter checkout on the page: ${starterOpen ? 'open' : 'not open'}`);
-for (const s of ['.hero .btn-go', '.plan.full .btn', ...(starterOpen ? ['.calls-plan a.btn'] : [])]) await c.ev(`document.querySelector('${s}').click()`);
+for (const s of ['.plan.full .btn', ...(starterOpen ? ['.calls-plan a.btn'] : [])]) await c.ev(`document.querySelector('${s}').click()`);
 const ev = await c.ev(`JSON.stringify(window.dataLayer.filter(e=>e.event==='checkout_initiated').map(e=>[e.cta_location,e.plan,e.value]))`);
-check('checkout events carry plan and value', ev === (starterOpen ? '[["hero","full",299.99],["pricing_calls","calls",99.99]]' : '[["hero","full",299.99]]'), ev + ' (second $299.99 click within 1.5s is de-duplicated)');
+check('checkout events carry plan and value', ev === (starterOpen ? '[["pricing","full",299.99],["pricing_calls","calls",99.99]]' : '[["pricing","full",299.99]]'), ev);
+check('hero is headline, one sentence, one button that scrolls to Full Access', await c.ev(`(()=>{const h=document.querySelector('.hero-copy');const b=h.querySelectorAll('a,button');const t=h.innerText.replace(/\\s+/g,' ').trim();return b.length===1&&b[0].getAttribute('href')==='#pricing'&&b[0].textContent.trim()==="See what\u2019s included"&&t.toLowerCase()==="know what to buy. know when to get out. learn to trade memecoins with the trader u community. see what\u2019s included"&&!/299|payment|free class|questions|3\\.0/i.test(t)&&!document.querySelector('.hero .lockup,.hero .kicker,.hero .ask,.hero .buy-price')})()`));
+check('headline: first sentence white, second orange', await c.ev(`(()=>{const [a,b]=[...document.querySelectorAll('.hero h1 .line')];const col=x=>getComputedStyle(x.querySelector('span')).color;return !a.querySelector('em')&&!!b.querySelector('em')&&getComputedStyle(b.querySelector('em')).color!==col(a)})()`));
 const links = await c.ev(`JSON.stringify([...document.querySelectorAll('a[href^="/checkout"]')].map(a=>[a.dataset.cta,a.getAttribute('href'),a.target]))`);
 check('each checkout link matches its plan', JSON.parse(links).every(([k, h, t]) => !t && h === (['pricing_calls', 'popup'].includes(k) ? '/checkout/calls' : '/checkout')), links);
 check('no stale prices', await c.ev(`(()=>{const t=document.body.innerText+(document.getElementById('promo')?.textContent||'');return !/\\$99(?!\\.99)|\\$499|\\$697|15% off|100X code/i.test(t)})()`));

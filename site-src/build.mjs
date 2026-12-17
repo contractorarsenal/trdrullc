@@ -142,21 +142,15 @@ ${read('styles.css')}</style>
 <main id="main">
 <section class="hero${SHOW_STARTER ? '' : ' solo'}" id="hero">
   <div class="wrap hero-in">
+    <div class="hero-copy">
+      <h1><span class="line"><span style="--i:0">Know what to buy.</span></span> <span class="line"><span style="--i:1"><em>Know when to get out.</em></span></span></h1>
+      <p class="hero-sub">Learn to trade memecoins with the Trader U community.</p>
+      <div class="hero-act"><a href="#pricing" class="btn btn-go" data-track="see_included" data-magnet><span>See what&rsquo;s included</span></a></div>
+    </div>
     <div class="hero-art" id="art" aria-hidden="true">
       <div class="stage"><canvas id="gl"${SHOW_STARTER ? '' : ' data-solo'}></canvas></div>
       ${duo(`<img class="art-calls" src="/assets/fx/pass-calls.webp" width="720" height="960" alt="">`)}
-      <img class="art-full" src="/assets/fx/pass-full.webp" width="720" height="960" alt="" fetchpriority="high">
-    </div>
-    <div class="hero-copy">
-      <p class="lockup">Trader U <b>3.0</b></p>
-      <p class="kicker">Memecoin course &middot; Calls &middot; Community</p>
-      <h1>${lines('Know what', 'you&rsquo;re buying.', '<em>Know when</em>', '<em>to get out.</em>')}</h1>
-      <p class="hero-sub"><span class="wide-only">Learn how to find memecoins, research them, manage your risk and build your own trading strategy alongside the Trader U community.</span><span class="phone-only">Learn to research memecoins, manage risk and plan your exit, alongside other traders.</span></p>
-      <div class="hero-act">
-        <div class="buy">${join('hero', 'Get Full Access', false)}<p class="buy-price">${PRICE_LINE}</p></div>
-        ${ask('hero')}
-        ${bonus('<p class="hero-term"><span class="bonus">Free class included, limited time</span></p>')}
-      </div>
+      <img class="art-full" src="/assets/fx/pass-hero.webp" width="720" height="960" alt="" fetchpriority="high">
     </div>
   </div>
 </section>
