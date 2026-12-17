@@ -2,7 +2,7 @@
 //
 // Fixed, uncached 302 redirect to CHECKOUT_URL below. Every visitor -
 // including Instagram/Facebook in-app browsers - gets the same
-// destination. There is no regular/affiliate split, no D1 lookup, and no
+// destination, the affiliate checkout. There is no rotation, D1 lookup or
 // intermediate instruction page.
 //
 // Note: the live deployment is the Worker in src/index.js (see
@@ -10,7 +10,7 @@
 // This file is kept consistent in case a Pages deployment of this repo
 // ever picks it up instead.
 
-const CHECKOUT_URL = "https://whop.com/checkout/plan_ZGMrESSXs8qbw";
+const CHECKOUT_URL = "https://whop.com/checkout/plan_ZGMrESSXs8qbw?a=dotcomjay";
 
 const NO_STORE_HEADERS = {
   "Cache-Control": "no-store, no-cache",

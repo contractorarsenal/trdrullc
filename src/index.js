@@ -5,17 +5,16 @@
 // through this fetch handler (checkout, support, video); everything else is
 // served directly from static assets.
 //
-// /checkout is an uncached 302 redirect. Eligible GET visits rotate across the
-// regular checkout (CHECKOUT_URL below) and the affiliate checkout
-// (CHECKOUT_URL_AFFILIATE secret), using the D1 counter. Instagram in-app
-// browsers, HEAD/OPTIONS, prefetch, and any missing config or D1 failure use
-// the regular checkout. There is no instruction page.
+// /checkout is an uncached 302 redirect to the one Full Access checkout
+// (CHECKOUT_URL below), for every visitor. Prefetch and HEAD/OPTIONS get an
+// empty 204 so Whop is not opened before someone actually taps.
 //
 // The whole route is held closed unless the FULL_CHECKOUT_OPEN var is "true".
 
 import { handleSupport } from "./support.js";
 
-const CHECKOUT_URL = "https://whop.com/checkout/plan_ZGMrESSXs8qbw";
+const FULL_PLAN = "https://whop.com/checkout/plan_ZGMrESSXs8qbw";
+const CHECKOUT_URL = `${FULL_PLAN}?a=dotcomjay`;
 
 const NO_STORE_HEADERS = {
   "Cache-Control": "no-store, no-cache",
@@ -34,40 +33,6 @@ function isPrefetchRequest(request) {
   return purpose.includes("prefetch") || purpose.includes("preview");
 }
 
-// Rotation: in each two-visit cycle, position 1 goes to the regular checkout
-// and position 2 goes to the affiliate checkout (CHECKOUT_URL_AFFILIATE secret).
-// The position comes from the shared D1 counter in checkout_counter
-// (CHECKOUT_DB binding).
-const CHECKOUT_CYCLE = 2;
-const CHECKOUT_AFFILIATE_FIRST_SLOT = 2;
-
-function isInstagramBrowser(request) {
-  // Best-effort: Instagram's in-app browser identifies itself in the UA.
-  return (request.headers.get("User-Agent") || "").includes("Instagram");
-}
-
-// Advances the counter atomically and returns the destination for this visit.
-// Any missing config or D1 error falls back to the regular checkout.
-async function chooseCheckoutDestination(env) {
-  const affiliateUrl = env.CHECKOUT_URL_AFFILIATE;
-  if (!affiliateUrl || !env.CHECKOUT_DB) {
-    return CHECKOUT_URL;
-  }
-
-  try {
-    const row = await env.CHECKOUT_DB.prepare(
-      "UPDATE checkout_counter SET value = value + 1 WHERE id = 1 RETURNING value"
-    ).first();
-    if (!row || typeof row.value !== "number") {
-      return CHECKOUT_URL;
-    }
-    const position = ((row.value - 1) % CHECKOUT_CYCLE) + 1;
-    return position >= CHECKOUT_AFFILIATE_FIRST_SLOT ? affiliateUrl : CHECKOUT_URL;
-  } catch (err) {
-    return CHECKOUT_URL;
-  }
-}
-
 async function handleCheckoutGet(request, env) {
   // Speculative/preloading requests (Chrome/Edge preload, Firefox link
   // prefetch, etc.) must not be sent to Whop early and must not use a slot.
@@ -75,35 +40,28 @@ async function handleCheckoutGet(request, env) {
     return new Response(null, { status: 204, headers: NO_STORE_HEADERS });
   }
 
-  // Held closed: no redirect, and no rotation slot is used.
+  // Held closed: no redirect.
   if (env.FULL_CHECKOUT_OPEN !== "true") {
-    return unavailable({ name: "Full Access", card: "pass-full", detail: "The $299 one-time membership" });
+    return unavailable({ name: "Full Access", card: "pass-full", detail: "The $299.99 one-time membership" });
   }
-
-  // Instagram in-app visitors always go straight to the regular checkout and
-  // do not advance the counter.
-  const destination = isInstagramBrowser(request)
-    ? CHECKOUT_URL
-    : await chooseCheckoutDestination(env);
 
   return new Response(null, {
     status: 302,
     headers: {
-      Location: destination,
+      Location: CHECKOUT_URL,
       ...NO_STORE_HEADERS,
     },
   });
 }
 
 // /checkout/calls is the separate $99.99 every-two-weeks Starter Access subscription. Its Whop URL
-// comes from the CHECKOUT_URL_CALLS var. It never rotates, never touches the
-// D1 counter, and never falls back to a one-time checkout: with no valid URL of
+// comes from the CHECKOUT_URL_CALLS var. It never falls back to a one-time checkout: with no valid URL of
 // its own, or unless STARTER_CHECKOUT_OPEN is "true", it answers 503.
 function callsDestination(env) {
   if (env.STARTER_CHECKOUT_OPEN !== "true") return null;
   const url = env.CHECKOUT_URL_CALLS;
   if (!url || !url.startsWith("https://whop.com/")) return null;
-  if (url === CHECKOUT_URL || url === env.CHECKOUT_URL_AFFILIATE) return null;
+  if (url.startsWith(FULL_PLAN)) return null;
   return url;
 }
 
@@ -195,7 +153,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    if (url.pathname === "/checkout") {
+    if (url.pathname === "/checkout" || url.pathname === "/checkout/") {
       return handleCheckout(request, env);
     }
 

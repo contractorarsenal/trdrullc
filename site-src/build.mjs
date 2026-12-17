@@ -13,7 +13,7 @@ const read = (p) => readFileSync(src + p, 'utf8');
 execFileSync('node', [src + 'tools/glyphs.mjs']);
 await build({ entryPoints: [src + 'scene/main.js'], bundle: true, format: 'esm', minify: true, outfile: root + 'assets/js/scene.js', legalComments: 'none' });
 
-const PRICE = { full: '$299', calls: '$99.99' };
+const PRICE = { full: '$299.99', calls: '$99.99' };
 const FREE = config.freeClassBonus;
 const bonus = (html) => (FREE ? html : '');
 /* Starter sales follow the Worker's own switch, so the page never offers a checkout that is closed */
@@ -24,8 +24,11 @@ const starter = (loc, cls = 'btn btn-line') =>
     ? `<a href="/checkout/calls" class="${cls}" data-cta="${loc}" data-plan="calls" data-value="99.99" data-magnet><span>Start today <i aria-hidden="true">&mdash;</i> <b>$99.99</b></span></a>`
     : `<span class="btn btn-line btn-wait"><span>Opening soon</span></span>`;
 const support = (topic, label = 'Contact Support') => `<a href="#support" class="js-open-help" data-topic="${topic}">${label}</a>`;
-const join = (loc, label = 'Join Trader U', cls = 'btn btn-go') =>
-  `<a href="/checkout" class="${cls}" data-cta="${loc}" data-plan="full" data-value="299" data-magnet><span>${label} <i aria-hidden="true">&mdash;</i> <b>${PRICE.full}</b></span></a>`;
+const join = (loc, label = 'Get Full Access', price = true) =>
+  `<a href="/checkout" class="btn btn-go" data-cta="${loc}" data-plan="full" data-value="299.99" data-magnet><span>${label}${price ? ` <i aria-hidden="true">&mdash;</i> <b>${PRICE.full}</b>` : ''}</span></a>`;
+const PRICE_LINE = `<b>${PRICE.full} USD</b> one-time payment, plus taxes and fees`;
+/* the second option, for people with questions: always directly under a buy button and its price */
+const ask = (loc) => `<p class="ask">Have questions before you join? <a href="https://calendly.com/dotcomjayy/new-meeting" data-track="book_call" data-loc="${loc}">Book a call to learn more</a></p>`;
 const lines = (...l) => l.map((t, i) => `<span class="line"><span style="--i:${i}">${t}</span></span>`).join('');
 
 const CALLS = [
@@ -59,7 +62,7 @@ const FAQ = [
   ['What is Trader U 3.0?', 'Trader U is a private trading community where you can learn how to research memecoins, read charts, manage risk and understand when to enter and exit trades.'],
   ['What&rsquo;s the difference between Starter and Full Access?', `Starter Access includes calls, student questions and a new lesson every two weeks as your membership renews.</p><p>Full Access unlocks the complete course immediately, along with our entire private community and additional resources.`],
   ['Does Full Access include the calls channels?', 'Yes. When you purchase Full Access, you also get access to our calls channels at no additional cost.'],
-  ['How am I billed?', 'Full Access is a one-time payment of $299.</p><p>Starter Access is a recurring subscription of $99.99 every 14 days until canceled.'],
+  ['How am I billed?', 'Full Access is a one-time payment of $299.99 USD, plus taxes and fees.</p><p>Starter Access is a recurring subscription of $99.99 every 14 days until canceled.'],
   ['How do lessons work with Starter Access?', `Your first lesson unlocks when you join. Every two weeks, your next lesson unlocks when your membership renews.`],
   ['Do my Starter payments go toward Full Access?', 'No. Starter Access is a separate recurring membership. Payments do not count toward Full Access.'],
   ['Can I cancel my Starter membership?', `Yes. Simply message our support team and we&rsquo;ll cancel your membership for you.</p><p>${support('Cancel Starter Access')}`],
@@ -83,8 +86,8 @@ const player = ({ id, file, captions, poster, label, shape }) => `<div class="pl
 </div>`;
 const member = (n) => `<figure class="member">${player({ id: `member_${n}`, file: `/assets/video/member-${n}.mp4`, captions: `/assets/video/member-${n}.vtt`, poster: `/assets/img/member-${n}.jpg`, label: `Member video ${n}`, shape: 'tall' })}<figcaption>Member video</figcaption></figure>`;
 
-const DESC = 'Learn how to find memecoins, research them and manage your risk with the Trader U community. Full Access is $299 one time. Starter Access is $99.99 every 14 days.';
-const ld = { '@context': 'https://schema.org', '@type': 'Product', name: 'Trader U Full Access', description: DESC, brand: { '@type': 'Brand', name: 'Trader U' }, image: 'https://traderuinsider.com/assets/img/og.jpg', offers: { '@type': 'Offer', price: '299.00', priceCurrency: 'USD', url: 'https://traderuinsider.com/', availability: 'https://schema.org/InStock' } };
+const DESC = 'Learn how to find memecoins, research them and manage your risk with the Trader U community. Full Access is $299.99 one time. Starter Access is $99.99 every 14 days.';
+const ld = { '@context': 'https://schema.org', '@type': 'Product', name: 'Trader U Full Access', description: DESC, brand: { '@type': 'Brand', name: 'Trader U' }, image: 'https://traderuinsider.com/assets/img/og.jpg', offers: { '@type': 'Offer', price: '299.99', priceCurrency: 'USD', url: 'https://traderuinsider.com/', availability: 'https://schema.org/InStock' } };
 
 const NAV = [['#what', 'What you get'], ['#pricing', 'Pricing'], ['#trenches', 'Calls'], ['#members', 'Members'], ['#faq', 'FAQ']];
 const brandMark = 'Trader <b>U</b> <em>3.0</em>';
@@ -120,7 +123,7 @@ ${read('styles.css')}</style>
     <a href="#hero" class="brand">${brandMark}</a>
     <div class="nav-links">${NAV.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</div>
     <div class="nav-right">
-      <a href="/checkout" class="btn btn-go btn-sm" data-cta="nav" data-plan="full" data-value="299"><span>Join <i aria-hidden="true">&mdash;</i> <b>$299</b></span></a>
+      <a href="/checkout" class="btn btn-go btn-sm" data-cta="nav" data-plan="full" data-value="299.99"><span>Join <i aria-hidden="true">&mdash;</i> <b>$299.99</b></span></a>
       <button id="burger" class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
     </div>
   </div>
@@ -147,11 +150,9 @@ ${read('styles.css')}</style>
       <h1>${lines('Know what', 'you&rsquo;re buying.', '<em>Know when</em>', '<em>to get out.</em>')}</h1>
       <p class="hero-sub"><span class="wide-only">Learn how to find memecoins, research them, manage your risk and build your own trading strategy alongside the Trader U community.</span><span class="phone-only">Learn to research memecoins, manage risk and plan your exit, alongside other traders.</span></p>
       <div class="hero-act">
-        <div class="hero-btns">
-          <div>${join('hero')}<p class="hero-term">One-time payment.${bonus(' <span class="bonus">Free class included, limited time</span>')}</p></div>
-          <a href="#what" class="btn btn-line" data-track="see_inside" data-magnet><span>See what&rsquo;s inside</span></a>
-        </div>
-        <a class="hero-alt" href="#access-calls" data-track="calls_link">Rather learn as you go? <b>Starter Access, $99.99 every 14 days.</b></a>
+        <div class="buy">${join('hero', 'Get Full Access', false)}<p class="buy-price">${PRICE_LINE}</p></div>
+        ${ask('hero')}
+        ${bonus('<p class="hero-term"><span class="bonus">Free class included, limited time</span></p>')}
       </div>
     </div>
   </div>
@@ -178,12 +179,13 @@ ${read('styles.css')}</style>
         <div class="pass" data-tilt><img src="/assets/fx/pass-full.webp" width="720" height="960" loading="lazy" decoding="async" alt="Black Full Access card with orange detailing"></div>
         <div class="plan-body">
           <p class="plan-top"><span class="plan-name" id="p-full">Full Access</span><span class="best">Best value</span></p>
-          <p class="price">$299</p>
-          <p class="term">One-time payment</p>
+          <p class="price">$299.99</p>
+          <p class="term">USD one-time payment, plus taxes and fees</p>
           <p class="pitch">Unlock everything immediately.</p>
           ${bonus('<p class="bonus-box"><b>Limited-time bonus</b> Get a free class when you join with Full Access.</p>')}
           <ul class="yes">${['Everything included in Starter Access', 'Immediate access to the complete course', 'Full private Discord community', 'All membership calls channels', 'Educational resources', 'Lifetime access to core lessons', ...(FREE ? ['One free class for a limited time'] : [])].map((x) => `<li><span>${x}</span></li>`).join('')}</ul>
           <div class="plan-cta">${join('pricing', 'Get Full Access')}
+          ${ask('pricing')}
           <p class="plan-fine">One payment. No recurring membership fees.</p></div>
         </div>
       </article>
@@ -210,7 +212,7 @@ ${read('styles.css')}</style>
         <tr><th scope="row">Course lessons</th><td>One every 2 weeks</td><td>All at once</td></tr>
         <tr><th scope="row">Full community, general chat, Yap, giveaways</th><td class="none">No</td><td>Yes</td></tr>
         ${bonus('<tr><th scope="row">Free class (limited time)</th><td class="none">No</td><td>Yes</td></tr>')}
-        <tr><th scope="row">You pay</th><td>$99.99 every 14 days</td><td>$299 once</td></tr>
+        <tr><th scope="row">You pay</th><td>$99.99 every 14 days</td><td>$299.99 once</td></tr>
       </tbody>
     </table>
     <p class="fineprint">Taxes and fees are added at checkout. Trading memecoins is high risk and you can lose what you put in. Workshops and private mentorship are separate purchases.</p>
@@ -277,8 +279,10 @@ ${read('styles.css')}</style>
     <div class="coin" data-coin aria-hidden="true"><img src="/assets/fx/coin.webp" width="640" height="640" loading="lazy" decoding="async" alt=""><canvas width="260" height="260" data-sheet="/assets/fx/coin-sheet.webp"></canvas></div>
     <h2 class="giant">${lines('Join Trader U <em>3.0</em>')}</h2>
     ${bonus('<p class="bonus-line"><b>Join today.</b> Get your first class free with Full Access.</p>')}
-    ${join('final', 'Join Trader U')}
-    <p class="final-fine">One-time payment. ${bonus('Free class is a limited-time bonus.')}</p>
+    ${join('final', 'Get Full Access', false)}
+    <p class="buy-price">${PRICE_LINE}</p>
+    ${ask('final')}
+    ${bonus('<p class="final-fine">Free class is a limited-time bonus.</p>')}
   </div>
 </section>
 </main>
@@ -291,7 +295,7 @@ ${read('styles.css')}</style>
   </div>
 </footer>
 
-<div class="sticky" id="sticky"><a href="/checkout" class="btn btn-go" data-cta="sticky" data-plan="full" data-value="299"><span>Join Trader U</span><span><b>$299</b> <i aria-hidden="true">&rarr;</i></span></a></div>
+<div class="sticky" id="sticky"><a href="/checkout" class="btn btn-go" data-cta="sticky" data-plan="full" data-value="299.99"><span>Get Full Access</span><span><b>$299.99</b> <i aria-hidden="true">&rarr;</i></span></a></div>
 
 <button id="live-help-btn" type="button" aria-haspopup="dialog" aria-controls="help-modal" aria-label="Contact Support" class="live-help">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Contact Support</span>
@@ -311,7 +315,7 @@ ${read('styles.css')}</style>
     <p class="promo-price"><b>$99.99</b><span>Every 14 days</span></p>
     <p class="promo-copy">Get access to our calls, ask questions and unlock new lessons as you go.</p>
     ${starter('popup', 'btn btn-go')}
-    <a href="#pricing" class="btn btn-line" data-close data-track="popup_view_full"><span>Get Full Access <i aria-hidden="true">&mdash;</i> <b>$299</b></span></a>
+    <a href="#pricing" class="btn btn-line" data-close data-track="popup_view_full"><span>Get Full Access <i aria-hidden="true">&mdash;</i> <b>$299.99</b></span></a>
     <p class="promo-fine">$99.99 recurs every 14 days until canceled. To cancel, message our team.</p>
   </div>
 </dialog>
@@ -326,6 +330,34 @@ writeFileSync(root + 'index.html', page);
 
 mkdirSync(root + 'join', { recursive: true });
 writeFileSync(root + 'join/index.html', joinPage({ css: read('styles.css'), bonus }));
+
+/* where Calendly sends someone after they finish booking */
+mkdirSync(root + 'call-booked', { recursive: true });
+writeFileSync(root + 'call-booked/index.html', `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#070708"><title>Your call is booked | Trader U</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Anton;src:url(/assets/fonts/anton-400.woff2) format('woff2');font-display:swap}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;background:radial-gradient(60% 45% at 50% 20%,#23130f,#070708 70%);color:#F5F3EE;font:17px/1.55 system-ui,sans-serif;text-align:center}
+main{width:100%;max-width:640px;padding:28px 20px calc(28px + env(safe-area-inset-bottom))}
+h1{font:400 clamp(36px,10vw,54px)/1.02 Anton,'Arial Narrow',sans-serif;text-transform:uppercase;margin:0 0 12px}
+p{color:#C4C0B8;margin:0 0 18px}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000;margin:0 0 24px}
+p.ready{color:#F5F3EE;margin-bottom:12px}
+a{display:block;max-width:420px;margin:0 auto;padding:18px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:15px;text-decoration:none;background:#FF5A36;color:#070708}
+</style></head>
+<body><main>
+<h1>Your call is booked.</h1>
+<p>Before we talk, watch this quick video to see what&rsquo;s inside Trader U.</p>
+<video controls playsinline preload="metadata" poster="/assets/img/intro-poster.jpg" aria-label="Trader U overview video">
+<source src="/assets/video/intro.mp4" type="video/mp4">
+<track kind="captions" src="/assets/video/intro.vtt" srclang="en" label="English" default>
+</video>
+<p class="ready">Ready to get started now?</p>
+<a href="/checkout">Get Full Access</a>
+</main></body></html>
+`);
 
 /* plain standalone pages buyers land on after paying */
 const notePage = (title, body) => `<!DOCTYPE html>

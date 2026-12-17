@@ -1,7 +1,7 @@
 # Trader U 3.0: what is left
 
 ## Ready
-- Website, mobile design and Full Access checkout (same checkout and affiliate rotation as before)
+- Website, mobile design and Full Access checkout (one affiliate checkout for every visitor; no rotation)
 - Starter Access checkout link connected; page shows "Opening soon"
 - Contact form (sends through the existing Web3Forms inbox)
 

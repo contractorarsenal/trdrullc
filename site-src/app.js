@@ -22,7 +22,7 @@
     var cta = e.target.closest('[data-cta]');
     if (cta) {
       var now = Date.now(), plan = cta.dataset.plan || 'full';
-      if (now - (lastCheckout[plan] || 0) > 1500) track('checkout_initiated', { cta_location: cta.dataset.cta, plan: plan, value: Number(cta.dataset.value || 299), currency: 'USD' });
+      if (now - (lastCheckout[plan] || 0) > 1500) track('checkout_initiated', { cta_location: cta.dataset.cta, plan: plan, value: Number(cta.dataset.value || 299.99), currency: 'USD' });
       lastCheckout[plan] = now;
       store.set('sessionStorage', 'u3-checkout', '1');
       return;
