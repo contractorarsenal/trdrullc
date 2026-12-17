@@ -12,7 +12,7 @@ const ease = (t) => t * t * (3 - 2 * t);
 const span = (v, a, b) => ease(clamp((v - a) / (b - a)));
 const mix = (a, b, t) => a + (b - a) * t;
 // room the resting pair needs, in world units, including float and pointer movement
-const NEED_W = 5.5, NEED_H = 6.0;
+const NEED_W = 5.5, NEED_H = 6.0, SOLO_H = CARD.h * 1.22;
 
 export async function createScene({ canvas, tier = 'high' }) {
   if (document.fonts && document.fonts.load) {
@@ -34,8 +34,10 @@ export async function createScene({ canvas, tier = 'high' }) {
   scene.add(key, rim, glow, sweep);
 
   const tex = high ? 1 : 0.66;
-  const full = buildCard('full', { tex }), starter = buildCard('calls', { tex });
-  const cards = new Group(); cards.add(full, starter); scene.add(cards);
+  const solo = 'solo' in canvas.dataset; // Full Access alone, centred
+  const full = buildCard('full', { tex }), starter = solo ? null : buildCard('calls', { tex });
+  const held = solo ? [full] : [full, starter];
+  const cards = new Group(); cards.add(...held); scene.add(cards);
 
   let W = 1, H = 1, dist = 16;
   /* compact: phones, where the pair fills more of its area and fans out to use the width */
@@ -45,7 +47,7 @@ export async function createScene({ canvas, tier = 'high' }) {
     W = Math.max(1, w); H = Math.max(1, h);
     renderer.setPixelRatio(dpr); renderer.setSize(W, H, false);
     camera.aspect = W / H; camera.updateProjectionMatrix();
-    const perUnit = Math.min(W / (compact ? 5.8 : NEED_W), H / (compact ? 5.65 : NEED_H));
+    const perUnit = Math.min(W / (solo ? 3.6 : compact ? 5.8 : NEED_W), H / (solo ? SOLO_H : compact ? 5.65 : NEED_H));
     dist = H / (2 * Math.tan((camera.fov * Math.PI) / 360) * perUnit);
   }
 
@@ -55,18 +57,20 @@ export async function createScene({ canvas, tier = 'high' }) {
     renderer.toneMappingExposure = mix(0.45, compact ? 1.22 : 1.1, span(intro, 0, 0.9));
 
     // the pair is centred as a group: Full Access in front and left, Starter behind and right
-    full.position.set(mix(0, compact ? -0.66 : -0.55, out), Math.sin(time * 0.9) * 0.06 * pull - 0.08, 0.35);
+    full.position.set(solo ? 0 : mix(0, compact ? -0.66 : -0.55, out), Math.sin(time * 0.9) * 0.06 * pull - 0.08, 0.35);
     full.rotation.set(
       0.04 + Math.sin(time * 0.6) * 0.015 * pull + py * 0.14,
       mix(compact ? -0.55 : -0.8, -0.3, pull) + Math.sin(time * 0.5) * 0.06 * pull + px * 0.3 + scroll * 0.45,
       0.035,
     );
+    if (starter) {
     starter.position.set(mix(0, compact ? 1.02 : 0.82, out), mix(-0.08, compact ? 0.2 : 0.28, out) + Math.sin(time * 0.8 + 1.7) * 0.07 * pull, mix(-0.6, -0.95, out));
     starter.rotation.set(
       0.03 + py * 0.09,
       mix(-0.3, -0.36, out) + Math.sin(time * 0.45 + 1) * 0.06 * pull + px * 0.22 + scroll * 0.3,
       mix(0.035, compact ? -0.16 : -0.09, out),
     );
+    }
 
     const along = clamp(intro / 1.8), ang = mix(2.7, 0.2, ease(along));
     sweep.position.set(Math.cos(ang) * 2.6, Math.sin(ang) * 2.6, 1.3);
@@ -84,7 +88,7 @@ export async function createScene({ canvas, tier = 'high' }) {
   function bounds() {
     let l = 1e9, t = 1e9, r = -1e9, b = -1e9;
     cards.updateMatrixWorld(true);
-    for (const card of [full, starter]) {
+    for (const card of held) {
       for (const x of [-CARD.w / 2, CARD.w / 2]) for (const y of [-CARD.h / 2, CARD.h / 2]) {
         v.set(x, y, 0.13).applyMatrix4(card.matrixWorld).project(camera);
         const sx = (v.x + 1) / 2 * W, sy = (1 - v.y) / 2 * H;

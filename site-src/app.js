@@ -478,7 +478,7 @@
     if ((age > 15000 && deepest > 0.6) || (age > 45000 && deepest > 0.25)) showPromo('engaged');
   }
   /* phones: pull the sheet down to dismiss it */
-  (function () {
+  if (promo) (function () {
     var y = null, moved = 0;
     promo.addEventListener('touchstart', function (e) { y = promo.scrollTop <= 0 && window.innerWidth < 700 ? e.touches[0].clientY : null; moved = 0; }, { passive: true });
     promo.addEventListener('touchmove', function (e) {
@@ -490,12 +490,12 @@
     promo.addEventListener('touchend', end);
     promo.addEventListener('touchcancel', end);
   })();
-  promo.addEventListener('close', function () {
+  if (promo) promo.addEventListener('close', function () {
     store.set('localStorage', 'u3-promo-until', String(Date.now() + 7 * 864e5));
     track('popup_dismiss');
   });
   /* data-off: the offer is not on sale yet, so it is never put in front of anyone */
-  if (!promo.hasAttribute('data-off') && !/[?&]nopromo/.test(location.search)) {
+  if (promo && !promo.hasAttribute('data-off') && !/[?&]nopromo/.test(location.search)) {
     setInterval(maybePromo, 1000);
     if (fine) document.addEventListener('mouseout', function (e) {
       if (!e.relatedTarget && e.clientY <= 0 && Date.now() - born > 8000) showPromo('exit');

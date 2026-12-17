@@ -16,6 +16,9 @@ await build({ entryPoints: [src + 'scene/main.js'], bundle: true, format: 'esm',
 const PRICE = { full: '$299.99', calls: '$99.99' };
 const FREE = config.freeClassBonus;
 const bonus = (html) => (FREE ? html : '');
+const SHOW_STARTER = config.showStarter;
+const duo = (x) => (SHOW_STARTER ? x : '');
+const duoRow = (row) => (SHOW_STARTER ? [row] : []);
 /* Starter sales follow the Worker's own switch, so the page never offers a checkout that is closed */
 const STARTER_OPEN = (process.env.STARTER_OPEN || /^\s*STARTER_CHECKOUT_OPEN\s*=\s*"(\w+)"/m.exec(readFileSync(root + 'wrangler.toml', 'utf8'))?.[1]) === 'true';
 if (STARTER_OPEN && !process.env.STARTER_OPEN && !(config.starterFulfillmentVerified && config.discordInvite)) throw new Error('STARTER_CHECKOUT_OPEN is "true" but config.mjs still needs starterFulfillmentVerified: true (after a tested renewal) and discordInvite.');
@@ -47,9 +50,9 @@ const rail = CALLS.map((c) => cardTile(c)).join('') + CALLS.map((c) => cardTile(
 const tag = (text, kind = '') => `<b class="${kind}">${text}</b>`;
 const GET = [
   ['course', 'The course', 'Learn how to research coins, track wallets, read charts and manage your trades.',
-    tag('Full Access: all at once', 'full') + tag('Starter Access: one lesson every two weeks'), '<img src="/assets/img/chart.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="A memecoin price chart on a trading screen">'],
+    tag('Full Access: all at once', 'full') + duo(tag('Starter Access: one lesson every two weeks')), '<img src="/assets/img/chart.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="A memecoin price chart on a trading screen">'],
   ['calls', 'The calls', 'See what our callers are watching and why they&rsquo;re interested.',
-    tag('Full Access', 'full') + tag('Starter Access'), '<img src="/assets/img/call-cate-880.jpg" width="880" height="495" loading="lazy" decoding="async" alt="A past Trader U call card for $CATE">'],
+    tag('Full Access', 'full') + duo(tag('Starter Access')), '<img src="/assets/img/call-cate-880.jpg" width="880" height="495" loading="lazy" decoding="async" alt="A past Trader U call card for $CATE">'],
   ['community', 'The community', 'Ask questions, share ideas and learn alongside other traders in our private Discord.',
     tag('Full Access', 'full'), '<ul class="chan"><li>lessons</li><li>student-chat</li><li>student-help</li><li>market-discussion</li></ul>'],
   ['workshops', 'The workshops', 'Join live sessions covering research, entries, exits and risk management. About 30 minutes, two to three a month.',
@@ -60,15 +63,15 @@ const GET = [
 
 const FAQ = [
   ['What is Trader U 3.0?', 'Trader U is a private trading community where you can learn how to research memecoins, read charts, manage risk and understand when to enter and exit trades.'],
-  ['What&rsquo;s the difference between Starter and Full Access?', `Starter Access includes calls, student questions and a new lesson every two weeks as your membership renews.</p><p>Full Access unlocks the complete course immediately, along with our entire private community and additional resources.`],
+  ...duoRow([['What&rsquo;s the difference between Starter and Full Access?', `Starter Access includes calls, student questions and a new lesson every two weeks as your membership renews.</p><p>Full Access unlocks the complete course immediately, along with our entire private community and additional resources.`]]),
   ['Does Full Access include the calls channels?', 'Yes. When you purchase Full Access, you also get access to our calls channels at no additional cost.'],
-  ['How am I billed?', 'Full Access is a one-time payment of $299.99 USD, plus taxes and fees.</p><p>Starter Access is a recurring subscription of $99.99 every 14 days until canceled.'],
-  ['How do lessons work with Starter Access?', `Your first lesson unlocks when you join. Every two weeks, your next lesson unlocks when your membership renews.`],
-  ['Do my Starter payments go toward Full Access?', 'No. Starter Access is a separate recurring membership. Payments do not count toward Full Access.'],
-  ['Can I cancel my Starter membership?', `Yes. Simply message our support team and we&rsquo;ll cancel your membership for you.</p><p>${support('Cancel Starter Access')}`],
+  ['How am I billed?', `Full Access is a one-time payment of $299.99 USD, plus taxes and fees.${duo('</p><p>Starter Access is a recurring subscription of $99.99 every 14 days until canceled.')}`],
+  ...duoRow([['How do lessons work with Starter Access?', `Your first lesson unlocks when you join. Every two weeks, your next lesson unlocks when your membership renews.`]]),
+  ...duoRow([['Do my Starter payments go toward Full Access?', 'No. Starter Access is a separate recurring membership. Payments do not count toward Full Access.']]),
+  ...duoRow([['Can I cancel my Starter membership?', `Yes. Simply message our support team and we&rsquo;ll cancel your membership for you.</p><p>${support('Cancel Starter Access')}`]]),
   ['I&rsquo;ve never traded before. Can I still join?', 'Absolutely. Trader U is beginner-friendly. We walk you through the fundamentals so you can start learning even if you&rsquo;ve never traded before.'],
   ['Are workshops or mentorships included?', `Workshops and private mentorships are sold separately.${bonus('</p><p>However, for a limited time, new Full Access members receive one free class when they join.')}`],
-  ['What is the refund policy?', read('partials/refund.html')],
+  ['What is the refund policy?', SHOW_STARTER ? read('partials/refund.html') : read('partials/refund.html').replace(/ Canceling Starter Access[^.]*\./, '')],
 ];
 
 /* A video that plays muted on screen, with its own sound, play, seek and full screen controls */
@@ -86,7 +89,7 @@ const player = ({ id, file, captions, poster, label, shape }) => `<div class="pl
 </div>`;
 const member = (n) => `<figure class="member">${player({ id: `member_${n}`, file: `/assets/video/member-${n}.mp4`, captions: `/assets/video/member-${n}.vtt`, poster: `/assets/img/member-${n}.jpg`, label: `Member video ${n}`, shape: 'tall' })}<figcaption>Member video</figcaption></figure>`;
 
-const DESC = 'Learn how to find memecoins, research them and manage your risk with the Trader U community. Full Access is $299.99 one time. Starter Access is $99.99 every 14 days.';
+const DESC = `Learn how to find memecoins, research them and manage your risk with the Trader U community. Full Access is $299.99 one time.${duo(' Starter Access is $99.99 every 14 days.')}`;
 const ld = { '@context': 'https://schema.org', '@type': 'Product', name: 'Trader U Full Access', description: DESC, brand: { '@type': 'Brand', name: 'Trader U' }, image: 'https://traderuinsider.com/assets/img/og.jpg', offers: { '@type': 'Offer', price: '299.99', priceCurrency: 'USD', url: 'https://traderuinsider.com/', availability: 'https://schema.org/InStock' } };
 
 const NAV = [['#what', 'What you get'], ['#pricing', 'Pricing'], ['#trenches', 'Calls'], ['#members', 'Members'], ['#faq', 'FAQ']];
@@ -133,15 +136,15 @@ ${read('styles.css')}</style>
   <div class="menu-links">${NAV.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</div>
   ${join('menu')}
   <a class="menu-support js-open-help" href="#support">Contact Support</a>
-  <a class="btn btn-line menu-starter" href="#access-calls" data-close data-track="calls_link"><span>Starter Access <i aria-hidden="true">&mdash;</i> <b>$99.99</b></span></a>
+  ${duo(`<a class="btn btn-line menu-starter" href="#access-calls" data-close data-track="calls_link"><span>Starter Access <i aria-hidden="true">&mdash;</i> <b>$99.99</b></span></a>`)}
 </dialog>
 
 <main id="main">
-<section class="hero" id="hero">
+<section class="hero${SHOW_STARTER ? '' : ' solo'}" id="hero">
   <div class="wrap hero-in">
     <div class="hero-art" id="art" aria-hidden="true">
-      <div class="stage"><canvas id="gl"></canvas></div>
-      <img class="art-calls" src="/assets/fx/pass-calls.webp" width="720" height="960" alt="">
+      <div class="stage"><canvas id="gl"${SHOW_STARTER ? '' : ' data-solo'}></canvas></div>
+      ${duo(`<img class="art-calls" src="/assets/fx/pass-calls.webp" width="720" height="960" alt="">`)}
       <img class="art-full" src="/assets/fx/pass-full.webp" width="720" height="960" alt="" fetchpriority="high">
     </div>
     <div class="hero-copy">
@@ -171,7 +174,7 @@ ${read('styles.css')}</style>
   </div>
 </section>
 
-<section id="pricing" class="sec pricing">
+${SHOW_STARTER ? `<section id="pricing" class="sec pricing">
   <div class="wrap">
     <h2 class="giant">${lines('Choose your <em>membership</em>')}</h2>
     <div class="plans">
@@ -219,6 +222,26 @@ ${read('styles.css')}</style>
   </div>
 </section>
 
+` : `<section id="pricing" class="sec pricing solo">
+  <div class="wrap">
+    <h2 class="giant">${lines('Get <em>Full Access</em>')}</h2>
+    <article class="plan full offer" aria-labelledby="p-full">
+      <div class="offer-buy">
+        <p class="plan-top"><span class="plan-name" id="p-full">Full Access</span></p>
+        <p class="price">$299.99</p>
+        <p class="term">USD one-time payment, plus taxes and fees</p>
+        ${bonus('<p class="bonus-box"><b>Limited-time bonus</b> Get a free class when you join with Full Access.</p>')}
+        <div class="plan-cta">${join('pricing', 'Get Full Access')}
+        ${ask('pricing')}
+        <p class="plan-fine">One payment. No recurring membership fees.</p></div>
+      </div>
+      <ul class="yes">${['Immediate access to the complete course', 'Full private Discord community', 'All membership calls channels', 'Student questions and support', 'Educational resources', 'Lifetime access to core lessons', ...(FREE ? ['One free class for a limited time'] : [])].map((x) => `<li><span>${x}</span></li>`).join('')}</ul>
+    </article>
+    <p class="fineprint">Taxes and fees are added at checkout. Trading memecoins is high risk and you can lose what you put in. Workshops and private mentorship are separate purchases.</p>
+  </div>
+</section>
+
+`}
 <section id="trenches" class="sec trenches">
   <div class="wrap">
     <div class="head-row">
@@ -307,7 +330,7 @@ ${read('styles.css')}</style>
   <p class="viewer-cap"></p>
 </dialog>
 
-<dialog id="promo" aria-labelledby="promo-h"${STARTER_OPEN ? '' : ' data-off'}>
+${duo(`<dialog id="promo" aria-labelledby="promo-h"${STARTER_OPEN ? '' : ' data-off'}>
   <button type="button" class="promo-x" data-close aria-label="Close">&#10005;</button>
   <div class="promo-art"><img data-src="/assets/fx/pass-calls.webp" alt="Silver Starter Access card" width="720" height="960"></div>
   <div class="promo-body">
@@ -318,7 +341,7 @@ ${read('styles.css')}</style>
     <a href="#pricing" class="btn btn-line" data-close data-track="popup_view_full"><span>Get Full Access <i aria-hidden="true">&mdash;</i> <b>$299.99</b></span></a>
     <p class="promo-fine">$99.99 recurs every 14 days until canceled. To cancel, message our team.</p>
   </div>
-</dialog>
+</dialog>`)}
 
 ${read('partials/support-modal.html')}${read('partials/support.js.html')}
 <script>

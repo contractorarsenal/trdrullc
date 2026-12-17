@@ -77,7 +77,7 @@ else {
 }
 
 // ── popup ──
-const open = await c.ev(`!document.getElementById('promo').hasAttribute('data-off')`);
+const open = await c.ev(`!!document.getElementById('promo')&&!document.getElementById('promo').hasAttribute('data-off')`);
 if (!open) console.log('     popup: not shown while Starter is closed (build with STARTER_OPEN=true to test it)');
 else {
   await c.size(390, 664); await c.go(U, 800); await c.ev('localStorage.clear();sessionStorage.clear()'); await fresh('', 3000);

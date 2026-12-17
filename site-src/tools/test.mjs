@@ -120,10 +120,12 @@ await set({ name: 'Test Person', email: 'test@example.com', instagram: 'abc', me
 check('identical message is not sent twice', await c.ev('__sent.length') === 3);
 await c.ev(`document.getElementById('help-done-btn').click()`); await sleep(400);
 await c.ev(`window.__reply={success:false}`);
-await c.ev(`document.querySelector('.qa [data-topic], .faq-item [data-topic]').click()`); await sleep(300);
+const cancelLink = await c.ev(`!!document.querySelector('.qa [data-topic], .faq-item [data-topic]')`); // present only while Starter is shown
+await c.ev(`(document.querySelector('.qa [data-topic], .faq-item [data-topic]')||document.getElementById('live-help-btn')).click()`); await sleep(300);
 await set({ name: 'Test Person', email: 'test@example.com', instagram: 'abc', message: 'Fail case' }); await submit(); await sleep(1000);
 check('failure shows an error and keeps the message', await c.ev(`!document.getElementById('help-error').classList.contains('hidden')&&document.getElementById('help-message').value==='Fail case'&&!document.getElementById('help-submit-btn').disabled`));
-check('Contact Support link carries the cancellation topic', await c.ev(`__sent.at(-1).help_topic`) === 'Cancel Starter Access' && /Cancel Starter/.test(await c.ev(`__sent.at(-1).subject`)));
+if (cancelLink) check('Contact Support link carries the cancellation topic', await c.ev(`__sent.at(-1).help_topic`) === 'Cancel Starter Access' && /Cancel Starter/.test(await c.ev(`__sent.at(-1).subject`)));
+else check('Starter is hidden from the homepage', await c.ev(`!/starter|opening soon|checkout\\/calls|\\$99\\.99(?!\\d)|every 14 days/i.test(document.documentElement.innerHTML.replace(/<(style|script)[\\s\\S]*?<\\/\\1>/g,''))`));
 await c.ev(`document.getElementById('help-modal-close').click()`);
 await c.ev(`document.addEventListener('click',e=>{if(e.target.closest('a[href^="/checkout"]'))e.preventDefault()},true)`);
 // Starter is on sale only when its switch was on at build time; both states are checked
@@ -134,7 +136,7 @@ const ev = await c.ev(`JSON.stringify(window.dataLayer.filter(e=>e.event==='chec
 check('checkout events carry plan and value', ev === (starterOpen ? '[["hero","full",299.99],["pricing_calls","calls",99.99]]' : '[["hero","full",299.99]]'), ev + ' (second $299.99 click within 1.5s is de-duplicated)');
 const links = await c.ev(`JSON.stringify([...document.querySelectorAll('a[href^="/checkout"]')].map(a=>[a.dataset.cta,a.getAttribute('href'),a.target]))`);
 check('each checkout link matches its plan', JSON.parse(links).every(([k, h, t]) => !t && h === (['pricing_calls', 'popup'].includes(k) ? '/checkout/calls' : '/checkout')), links);
-check('no stale prices', await c.ev(`(()=>{const t=document.body.innerText+document.getElementById('promo').textContent;return !/\\$99(?!\\.99)|\\$499|\\$697|15% off|100X code/i.test(t)})()`));
+check('no stale prices', await c.ev(`(()=>{const t=document.body.innerText+(document.getElementById('promo')?.textContent||'');return !/\\$99(?!\\.99)|\\$499|\\$697|15% off|100X code/i.test(t)})()`));
 
 // ── touch phone: menu, sticky bar, swipe ──
 await c.size(390, 844); await fresh();
@@ -142,7 +144,7 @@ await c.ev(`document.getElementById('burger').click()`); await sleep(500);
 check('menu opens', await c.ev(`document.getElementById('menu').open`)); await c.shot(`${out}/menu_390.jpg`);
 await c.ev(`document.querySelector('#menu a[href="#pricing"]').click()`); await sleep(1500);
 check('menu link closes and scrolls', await c.ev(`!document.getElementById('menu').open && Math.abs(document.getElementById('pricing').getBoundingClientRect().top)<120`));
-check('full access first on phone', await c.ev(`document.querySelector('.plan.full').getBoundingClientRect().top<document.querySelector('.calls-plan').getBoundingClientRect().top`));
+check('full access first on phone', await c.ev(`!document.querySelector('.calls-plan')||document.querySelector('.plan.full').getBoundingClientRect().top<document.querySelector('.calls-plan').getBoundingClientRect().top`));
 check('sticky hidden at pricing', await c.ev(`!document.getElementById('sticky').classList.contains('show')`));
 await to('#trenches'); await sleep(600);
 check('sticky shown mid page', await c.ev(`document.getElementById('sticky').classList.contains('show')`));
@@ -159,11 +161,11 @@ await c.ev(`scrollTo({top:0,behavior:'instant'})`); await sleep(500);
 await c.send('Input.synthesizeScrollGesture', { x: 195, y: 300, yDistance: -500, gestureSourceType: 'touch', speed: 1200 }); await sleep(900);
 check('touch scroll is never trapped on the cards', await c.ev('scrollY') > 350);
 
-check('no development notes on the page', await c.ev(`!/not live|to be confirmed|not yet built|TODO|webhook/i.test(document.body.innerText+document.getElementById('promo').textContent)`));
+check('no development notes on the page', await c.ev(`!/not live|to be confirmed|not yet built|TODO|webhook/i.test(document.body.innerText+(document.getElementById('promo')?.textContent||''))`));
 if (!starterOpen) check('closed Starter has no checkout link anywhere', await c.ev(`!document.querySelector('a[href="/checkout/calls"]')`));
 
 // ── calls offer dialog ──
-const openP = () => c.ev(`document.getElementById('promo').open`);
+const openP = () => c.ev(`!!document.getElementById('promo')?.open`);
 const clear = () => c.ev(`localStorage.clear();sessionStorage.clear()`);
 const deep = (p) => c.ev(`scrollTo({top:(document.documentElement.scrollHeight-innerHeight)*${p},behavior:'instant'})`);
 if (!starterOpen) {
