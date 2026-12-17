@@ -18,7 +18,7 @@ Work top to bottom. Full Access can launch on its own (parts A, C1, C4 and F1). 
 - [x] Server-side support email (off until part E)
 - [x] `/free-class` redemption page and `/starter-welcome` setup page
 - [x] Starter automation (`automation/` folder), tested against stand-in Whop and Discord services. Not yet run against your accounts.
-- [x] Affiliate rotation unchanged; the live visit counter was not touched
+- [x] (Earlier launch) Affiliate rotation unchanged at that time; rotation since removed, /checkout always uses the affiliate checkout
 
 ## C. Inside Whop
 

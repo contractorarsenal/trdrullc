@@ -131,7 +131,7 @@ const starterOpen = await c.ev(`!!document.querySelector('.calls-plan a.btn')`);
 console.log(`     Starter checkout on the page: ${starterOpen ? 'open' : 'not open'}`);
 for (const s of ['.hero .btn-go', '.plan.full .btn', ...(starterOpen ? ['.calls-plan a.btn'] : [])]) await c.ev(`document.querySelector('${s}').click()`);
 const ev = await c.ev(`JSON.stringify(window.dataLayer.filter(e=>e.event==='checkout_initiated').map(e=>[e.cta_location,e.plan,e.value]))`);
-check('checkout events carry plan and value', ev === (starterOpen ? '[["hero","full",299],["pricing_calls","calls",99.99]]' : '[["hero","full",299]]'), ev + ' (second $299 click within 1.5s is de-duplicated)');
+check('checkout events carry plan and value', ev === (starterOpen ? '[["hero","full",299.99],["pricing_calls","calls",99.99]]' : '[["hero","full",299.99]]'), ev + ' (second $299.99 click within 1.5s is de-duplicated)');
 const links = await c.ev(`JSON.stringify([...document.querySelectorAll('a[href^="/checkout"]')].map(a=>[a.dataset.cta,a.getAttribute('href'),a.target]))`);
 check('each checkout link matches its plan', JSON.parse(links).every(([k, h, t]) => !t && h === (['pricing_calls', 'popup'].includes(k) ? '/checkout/calls' : '/checkout')), links);
 check('no stale prices', await c.ev(`(()=>{const t=document.body.innerText+document.getElementById('promo').textContent;return !/\\$99(?!\\.99)|\\$499|\\$697|15% off|100X code/i.test(t)})()`));

@@ -5,12 +5,12 @@ compatibility_date = "2026-07-29"
 [assets]
 directory = "."
 binding = "ASSETS"
-run_worker_first = ["/checkout", "/checkout/calls", "/api/support", "/assets/video/*"]
+run_worker_first = ["/checkout", "/checkout/", "/checkout/calls", "/api/support", "/assets/video/*"]
 
 # Each membership has its own checkout switch. While a switch is not "true", its route shows a
 # "not open yet" page and charges nothing.
 #
-# Full Access: /checkout, rotating between the regular and affiliate checkouts.
+# Full Access: /checkout always goes to the affiliate checkout set in src/index.js.
 # Starter Access: /checkout/calls goes to CHECKOUT_URL_CALLS (a public Whop checkout link). Do not switch
 # it on until Discord access and lesson unlocks are verified (docs/LAUNCH-CHECKLIST.md). After changing
 # it, run `npm run build` in site-src so the buttons and popup on the page change too.
