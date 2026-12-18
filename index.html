@@ -7,11 +7,15 @@
 <meta name="description" content="Learn how to find memecoins, research them and manage your risk with the Trader U community. Full Access is $299.99 one time.">
 <meta name="theme-color" content="#070708">
 <link rel="canonical" href="https://traderuinsider.com/">
+<link rel="alternate" hreflang="en" href="https://traderuinsider.com/">
+<link rel="alternate" hreflang="es" href="https://traderuinsider.com/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://traderuinsider.com/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Trader U">
 <meta property="og:url" content="https://traderuinsider.com/">
-<meta property="og:title" content="Trader U 3.0 | Know what you're buying. Know when to get out.">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Trader U 3.0 | Learn how to trade.">
 <meta property="og:description" content="Learn how to find memecoins, research them and manage your risk with the Trader U community. Full Access is $299.99 one time.">
 <meta property="og:image" content="https://traderuinsider.com/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -191,7 +195,7 @@ h1{font-size:clamp(34px,10.6vw,60px)}
 .hero.solo .hero-sub{order:0;text-wrap:balance;font-size:17px;line-height:1.45;margin-top:14px;max-width:30ch;color:#D9D5CD}
 .hero.solo .hero-act{display:block;order:0;width:100%;max-width:380px;margin-top:20px}
 .hero.solo .hero-act .btn{width:100%;min-height:56px}
-.hero.solo .hero-art{order:0;width:100%;height:clamp(150px,calc(100svh - 520px),270px);margin:18px 0 0}
+.hero.solo .hero-art{order:0;width:100%;height:clamp(150px,calc(100svh - 430px),330px);margin:14px 0 0}
 .hero.solo .hero-art img{height:min(94cqh,66cqw)}
 .hero.solo .art-full{transform:translate(-50%,-50%)}
 @media(max-width:340px){.hero.solo h1{font-size:33px}.hero.solo .hero-sub{font-size:16px}}
@@ -216,6 +220,18 @@ h1{font-size:clamp(34px,10.6vw,60px)}
   .hero.solo{background:radial-gradient(40% 62% at 80% 50%,rgba(255,90,54,.15),transparent 72%),var(--black)}
 }
 @media(min-width:600px) and (max-height:520px){.hero.solo .hero-sub{display:block}.hero.solo .hero-art{height:calc(100svh - var(--nav) - 32px);min-height:170px}}
+/* EN / ES: plain links, one language per address */
+.lang{display:flex;align-items:center;font:600 13px/1 var(--label);letter-spacing:.16em;color:var(--grey)}
+.lang a{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:44px;text-decoration:none;color:var(--grey)}
+.lang a[aria-current]{color:var(--white);box-shadow:inset 0 -2px 0 var(--orange)}
+.lang a:hover{color:var(--white)}
+.lang-menu{display:flex;justify-content:center;margin-top:8px;font-size:15px}
+.lang-menu a{min-width:56px}
+@media(max-width:599px){.lang-nav{display:none}}
+@media(min-width:600px){.lang-menu{display:none}.lang-nav{margin-right:8px}}
+@media(min-width:1040px){.lang-menu{display:none}}
+/* the Spanish headline is longer: let it wrap on two lines beside the card */
+html[lang=es] .hero.solo h1 .line>span{white-space:normal}
 /* the single offer */
 .pricing.solo .giant{text-align:center}
 .plan.offer{display:grid;gap:var(--s2);max-width:920px;margin:var(--s3) auto 0}
@@ -642,6 +658,7 @@ h1 .line>span{animation:mask .7s cubic-bezier(.16,.9,.2,1) backwards;animation-d
     <a href="#hero" class="brand">Trader <b>U</b> <em>3.0</em></a>
     <div class="nav-links"><a href="#what">What you get</a><a href="#pricing">Pricing</a><a href="#trenches">Calls</a><a href="#members">Members</a><a href="#faq">FAQ</a></div>
     <div class="nav-right">
+      <div class="lang lang-nav" role="group" aria-label="Language"><a href="/" hreflang="en" lang="en" aria-current="true" data-track="lang_en">EN</a><span aria-hidden="true">/</span><a href="/?lang=es" hreflang="es" lang="es" data-track="lang_es">ES</a></div>
       <a href="/checkout" class="btn btn-go btn-sm" data-cta="nav" data-plan="full" data-value="299.99"><span>Join <i aria-hidden="true">&mdash;</i> <b>$299.99</b></span></a>
       <button id="burger" class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
     </div>
@@ -650,6 +667,7 @@ h1 .line>span{animation:mask .7s cubic-bezier(.16,.9,.2,1) backwards;animation-d
 <dialog id="menu" aria-label="Menu">
   <div class="menu-head"><span class="brand">Trader <b>U</b> <em>3.0</em></span><button type="button" data-close aria-label="Close menu">&#10005;</button></div>
   <div class="menu-links"><a href="#what">What you get</a><a href="#pricing">Pricing</a><a href="#trenches">Calls</a><a href="#members">Members</a><a href="#faq">FAQ</a></div>
+  <div class="lang lang-menu" role="group" aria-label="Language"><a href="/" hreflang="en" lang="en" aria-current="true" data-track="lang_en">EN</a><span aria-hidden="true">/</span><a href="/?lang=es" hreflang="es" lang="es" data-track="lang_es">ES</a></div>
   <a href="/checkout" class="btn btn-go" data-cta="menu" data-plan="full" data-value="299.99" data-magnet><span>Get Full Access <i aria-hidden="true">&mdash;</i> <b>$299.99</b></span></a>
   <a class="menu-support js-open-help" href="#support">Contact Support</a>
   
@@ -659,7 +677,7 @@ h1 .line>span{animation:mask .7s cubic-bezier(.16,.9,.2,1) backwards;animation-d
 <section class="hero solo" id="hero">
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <h1><span class="line"><span style="--i:0">Know what to buy.</span></span> <span class="line"><span style="--i:1"><em>Know when to get out.</em></span></span></h1>
+      <h1><span class="line"><span style="--i:0">Learn how to <em>trade.</em></span></span></h1>
       <p class="hero-sub">Learn to trade memecoins with the Trader U community.</p>
       <div class="hero-act"><a href="#pricing" class="btn btn-go" data-track="see_included" data-magnet><span>See what&rsquo;s included</span></a></div>
     </div>
@@ -675,7 +693,7 @@ h1 .line>span{animation:mask .7s cubic-bezier(.16,.9,.2,1) backwards;animation-d
   <div class="wrap">
     <h2 class="giant"><span class="line"><span style="--i:0">What you get</span></span></h2>
     <div class="get">
-      <div class="tabs" role="tablist" aria-label="What you get"><button type="button" role="tab" id="tab-course" aria-controls="panel-course" aria-selected="true">course</button><button type="button" role="tab" id="tab-calls" aria-controls="panel-calls" aria-selected="false" tabindex="-1">calls</button><button type="button" role="tab" id="tab-community" aria-controls="panel-community" aria-selected="false" tabindex="-1">community</button><button type="button" role="tab" id="tab-workshops" aria-controls="panel-workshops" aria-selected="false" tabindex="-1">workshops</button><button type="button" role="tab" id="tab-mindset" aria-controls="panel-mindset" aria-selected="false" tabindex="-1">mindset</button></div>
+      <div class="tabs" role="tablist" aria-label="What you get"><button type="button" role="tab" id="tab-course" aria-controls="panel-course" aria-selected="true">Course</button><button type="button" role="tab" id="tab-calls" aria-controls="panel-calls" aria-selected="false" tabindex="-1">Calls</button><button type="button" role="tab" id="tab-community" aria-controls="panel-community" aria-selected="false" tabindex="-1">Community</button><button type="button" role="tab" id="tab-workshops" aria-controls="panel-workshops" aria-selected="false" tabindex="-1">Workshops</button><button type="button" role="tab" id="tab-mindset" aria-controls="panel-mindset" aria-selected="false" tabindex="-1">Mindset</button></div>
       <div class="panels"><div role="tabpanel" id="panel-course" aria-labelledby="tab-course" class="panel panel-course on">
         <div class="visual"><img src="/assets/img/chart.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="A memecoin price chart on a trading screen"></div>
         <div class="panel-text"><h3>The course</h3><p>Learn how to research coins, track wallets, read charts and manage your trades.</p><p class="who"><b class="full">Full Access: all at once</b></p></div>
@@ -821,7 +839,7 @@ h1 .line>span{animation:mask .7s cubic-bezier(.16,.9,.2,1) backwards;animation-d
 <footer>
   <div class="wrap">
     <div class="foot"><span class="brand">Trader <b>U</b> <em>3.0</em></span>
-      <nav aria-label="Legal"><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a><a href="refund.html">Refund Policy</a><a href="eula.html">EULA</a><a href="#support" class="js-open-help foot-support">Contact Support</a></nav></div>
+      <nav aria-label="Legal"><a href="/terms.html">Terms of Service</a><a href="/privacy.html">Privacy Policy</a><a href="/refund.html">Refund Policy</a><a href="/eula.html">EULA</a><a href="#support" class="js-open-help foot-support">Contact Support</a></nav></div>
     <p class="legal">© 2026 Trader U. Memecoin trading involves significant risk. Most memecoins lose value, and you may lose all capital used in a trade. Past performance is not indicative of future results. Trader U provides educational content and does not provide financial, investment, legal, or tax advice. Never trade more than you can afford to lose.</p>
   </div>
 </footer>

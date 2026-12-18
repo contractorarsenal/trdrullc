@@ -170,7 +170,7 @@ h1{font-size:clamp(34px,10.6vw,60px)}
 .hero.solo .hero-sub{order:0;text-wrap:balance;font-size:17px;line-height:1.45;margin-top:14px;max-width:30ch;color:#D9D5CD}
 .hero.solo .hero-act{display:block;order:0;width:100%;max-width:380px;margin-top:20px}
 .hero.solo .hero-act .btn{width:100%;min-height:56px}
-.hero.solo .hero-art{order:0;width:100%;height:clamp(150px,calc(100svh - 520px),270px);margin:18px 0 0}
+.hero.solo .hero-art{order:0;width:100%;height:clamp(150px,calc(100svh - 430px),330px);margin:14px 0 0}
 .hero.solo .hero-art img{height:min(94cqh,66cqw)}
 .hero.solo .art-full{transform:translate(-50%,-50%)}
 @media(max-width:340px){.hero.solo h1{font-size:33px}.hero.solo .hero-sub{font-size:16px}}
@@ -195,6 +195,18 @@ h1{font-size:clamp(34px,10.6vw,60px)}
   .hero.solo{background:radial-gradient(40% 62% at 80% 50%,rgba(255,90,54,.15),transparent 72%),var(--black)}
 }
 @media(min-width:600px) and (max-height:520px){.hero.solo .hero-sub{display:block}.hero.solo .hero-art{height:calc(100svh - var(--nav) - 32px);min-height:170px}}
+/* EN / ES: plain links, one language per address */
+.lang{display:flex;align-items:center;font:600 13px/1 var(--label);letter-spacing:.16em;color:var(--grey)}
+.lang a{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:44px;text-decoration:none;color:var(--grey)}
+.lang a[aria-current]{color:var(--white);box-shadow:inset 0 -2px 0 var(--orange)}
+.lang a:hover{color:var(--white)}
+.lang-menu{display:flex;justify-content:center;margin-top:8px;font-size:15px}
+.lang-menu a{min-width:56px}
+@media(max-width:599px){.lang-nav{display:none}}
+@media(min-width:600px){.lang-menu{display:none}.lang-nav{margin-right:8px}}
+@media(min-width:1040px){.lang-menu{display:none}}
+/* the Spanish headline is longer: let it wrap on two lines beside the card */
+html[lang=es] .hero.solo h1 .line>span{white-space:normal}
 /* the single offer */
 .pricing.solo .giant{text-align:center}
 .plan.offer{display:grid;gap:var(--s2);max-width:920px;margin:var(--s3) auto 0}
