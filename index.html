@@ -4,18 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Trader U 3.0 | Memecoin Course and Community</title>
-<meta name="description" content="Learn how to find memecoins, research them and manage your risk with the Trader U community. Full Access is $299.99 one time. Starter Access is $99.99 every 14 days.">
+<meta name="description" content="Learn how to find memecoins, research them and manage your risk with the Trader U community. Full Access is $299.99 one time.">
 <meta name="theme-color" content="#070708">
 <link rel="canonical" href="https://traderuinsider.com/">
+<link rel="alternate" hreflang="en" href="https://traderuinsider.com/">
+<link rel="alternate" hreflang="es" href="https://traderuinsider.com/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://traderuinsider.com/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Trader U">
 <meta property="og:url" content="https://traderuinsider.com/">
-<meta property="og:title" content="Trader U 3.0 | Know what you're buying. Know when to get out.">
-<meta property="og:description" content="Learn how to find memecoins, research them and manage your risk with the Trader U community. Full Access is $299.99 one time. Starter Access is $99.99 every 14 days.">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Trader U 3.0 | Learn how to trade.">
+<meta property="og:description" content="Learn how to find memecoins, research them and manage your risk with the Trader U community. Full Access is $299.99 one time.">
 <meta property="og:image" content="https://traderuinsider.com/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Trader U Full Access","description":"Learn how to find memecoins, research them and manage your risk with the Trader U community. Full Access is $299.99 one time. Starter Access is $99.99 every 14 days.","brand":{"@type":"Brand","name":"Trader U"},"image":"https://traderuinsider.com/assets/img/og.jpg","offers":{"@type":"Offer","price":"299.99","priceCurrency":"USD","url":"https://traderuinsider.com/","availability":"https://schema.org/InStock"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Trader U Full Access","description":"Learn how to find memecoins, research them and manage your risk with the Trader U community. Full Access is $299.99 one time.","brand":{"@type":"Brand","name":"Trader U"},"image":"https://traderuinsider.com/assets/img/og.jpg","offers":{"@type":"Offer","price":"299.99","priceCurrency":"USD","url":"https://traderuinsider.com/","availability":"https://schema.org/InStock"}}</script>
 <script>document.documentElement.classList.add('js');window.__safe=setTimeout(function(){document.documentElement.classList.add('failsafe','flat')},3500);</script>
 <link rel="preload" href="/assets/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -178,6 +182,62 @@ h1{font-size:clamp(34px,10.6vw,60px)}
 @media(min-width:900px){.hero{min-height:min(100svh,980px);align-items:center;padding-bottom:var(--s3)}.hero-sub{font-size:clamp(16px,1.3vw,19px);margin-top:var(--s2)}.hero-act{margin-top:var(--s3)}}
 /* phone held sideways: fit the screen */
 @media(min-width:600px) and (max-height:520px){.hero{padding-bottom:var(--s2)}.lockup{display:none}.hero-sub{display:none}.hero-art{height:calc(100svh - var(--nav) - 24px);min-height:220px}h1{font-size:clamp(30px,11vh,52px)}.hero-act{margin-top:10px}.hero-btns .btn{min-height:46px;padding-inline:18px;font-size:16px}.hero-term{display:none}}
+
+/* Hero with one card: the headline leads, one sentence, one button, the card as the visual.
+   Phones stack headline, sentence, button, card. Desktop puts the card on the right. */
+.hero.solo{min-height:0;padding:calc(var(--nav) + 26px + env(safe-area-inset-top)) 0 32px}
+.hero.solo+.sec{padding-top:40px}
+.hero.solo .hero-in{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0}
+.hero.solo .hero-copy{order:0;display:flex;flex-direction:column;align-items:center;width:100%}
+.hero.solo h1{font-size:clamp(34px,11.2vw,50px);line-height:.98}
+.hero.solo h1 .line{display:block}
+.hero.solo h1 .line>span{text-wrap:balance}
+.hero.solo .hero-sub{order:0;text-wrap:balance;font-size:17px;line-height:1.45;margin-top:14px;max-width:30ch;color:#D9D5CD}
+.hero.solo .hero-act{display:block;order:0;width:100%;max-width:380px;margin-top:20px}
+.hero.solo .hero-act .btn{width:100%;min-height:56px}
+.hero.solo .hero-art{order:0;width:100%;height:clamp(150px,calc(100svh - 430px),330px);margin:14px 0 0}
+.hero.solo .hero-art img{height:min(94cqh,66cqw)}
+.hero.solo .art-full{transform:translate(-50%,-50%)}
+@media(max-width:340px){.hero.solo h1{font-size:33px}.hero.solo .hero-sub{font-size:16px}}
+@media(max-width:599px) and (max-height:600px){.hero.solo{padding-top:calc(var(--nav) + 16px)}.hero.solo .hero-art{height:clamp(120px,calc(100svh - 440px),200px)}}
+@media(min-width:600px) and (max-width:899px) and (orientation:portrait){
+  .hero.solo{padding-top:calc(var(--nav) + 40px)}
+  .hero.solo h1{font-size:clamp(52px,9.4vw,72px)}
+  .hero.solo .hero-sub{font-size:19px;max-width:none}
+  .hero.solo .hero-art{height:clamp(240px,34svh,380px);margin-top:20px}
+}
+@media(min-width:900px),(min-width:600px) and (orientation:landscape){
+  .hero.solo{padding-top:calc(var(--nav) + clamp(18px,5svh,52px));padding-bottom:clamp(22px,6svh,56px)}
+  .hero.solo .hero-in{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,.68fr);align-items:center;gap:var(--s4);max-width:calc(1180px + 2 * var(--pad));text-align:left}
+  .hero.solo .hero-copy{align-items:flex-start}
+  .hero.solo h1{font-size:clamp(34px,min(5.1vw,10.5vh),80px);line-height:1}
+  .hero.solo h1 .line>span{white-space:nowrap}
+  .hero.solo .hero-sub{font-size:clamp(16px,1.5vw,21px);max-width:none;margin-top:clamp(12px,2.4svh,22px)}
+  .hero.solo .hero-act{max-width:none;width:auto;margin-top:clamp(18px,3.6svh,32px)}
+  .hero.solo .hero-act .btn{width:auto;padding-inline:36px;min-height:clamp(50px,7svh,60px)}
+  .hero.solo .hero-art{height:clamp(190px,min(56svh,36vw),470px);margin:0}
+  .hero.solo .hero-art img{height:min(90cqh,100cqw)}
+  .hero.solo{background:radial-gradient(40% 62% at 80% 50%,rgba(255,90,54,.15),transparent 72%),var(--black)}
+}
+@media(min-width:600px) and (max-height:520px){.hero.solo .hero-sub{display:block}.hero.solo .hero-art{height:calc(100svh - var(--nav) - 32px);min-height:170px}}
+/* EN / ES: plain links, one language per address */
+.lang{display:flex;align-items:center;font:600 13px/1 var(--label);letter-spacing:.16em;color:var(--grey)}
+.lang a{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:44px;text-decoration:none;color:var(--grey)}
+.lang a[aria-current]{color:var(--white);box-shadow:inset 0 -2px 0 var(--orange)}
+.lang a:hover{color:var(--white)}
+.lang-menu{display:flex;justify-content:center;margin-top:8px;font-size:15px}
+.lang-menu a{min-width:56px}
+@media(max-width:599px){.lang-nav{display:none}}
+@media(min-width:600px){.lang-menu{display:none}.lang-nav{margin-right:8px}}
+@media(min-width:1040px){.lang-menu{display:none}}
+/* the Spanish headline is longer: let it wrap on two lines beside the card */
+html[lang=es] .hero.solo h1 .line>span{white-space:normal}
+/* the single offer */
+.pricing.solo .giant{text-align:center}
+.plan.offer{display:grid;gap:var(--s2);max-width:920px;margin:var(--s3) auto 0}
+.plan.offer .yes{margin-top:0}
+.pricing.solo .fineprint{margin-inline:auto;text-align:center}
+@media(min-width:760px){.plan.offer{grid-template-columns:1fr 1fr;gap:var(--s4);align-items:center;padding:var(--s4)}.plan.offer .yes{display:block}}
 
 /* ── What you get ── */
 .what{background:var(--coal)}
@@ -598,6 +658,7 @@ h1 .line>span{animation:mask .7s cubic-bezier(.16,.9,.2,1) backwards;animation-d
     <a href="#hero" class="brand">Trader <b>U</b> <em>3.0</em></a>
     <div class="nav-links"><a href="#what">What you get</a><a href="#pricing">Pricing</a><a href="#trenches">Calls</a><a href="#members">Members</a><a href="#faq">FAQ</a></div>
     <div class="nav-right">
+      <div class="lang lang-nav" role="group" aria-label="Language"><a href="/" hreflang="en" lang="en" aria-current="true" data-track="lang_en">EN</a><span aria-hidden="true">/</span><a href="/?lang=es" hreflang="es" lang="es" data-track="lang_es">ES</a></div>
       <a href="/checkout" class="btn btn-go btn-sm" data-cta="nav" data-plan="full" data-value="299.99"><span>Join <i aria-hidden="true">&mdash;</i> <b>$299.99</b></span></a>
       <button id="burger" class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
     </div>
@@ -606,29 +667,24 @@ h1 .line>span{animation:mask .7s cubic-bezier(.16,.9,.2,1) backwards;animation-d
 <dialog id="menu" aria-label="Menu">
   <div class="menu-head"><span class="brand">Trader <b>U</b> <em>3.0</em></span><button type="button" data-close aria-label="Close menu">&#10005;</button></div>
   <div class="menu-links"><a href="#what">What you get</a><a href="#pricing">Pricing</a><a href="#trenches">Calls</a><a href="#members">Members</a><a href="#faq">FAQ</a></div>
+  <div class="lang lang-menu" role="group" aria-label="Language"><a href="/" hreflang="en" lang="en" aria-current="true" data-track="lang_en">EN</a><span aria-hidden="true">/</span><a href="/?lang=es" hreflang="es" lang="es" data-track="lang_es">ES</a></div>
   <a href="/checkout" class="btn btn-go" data-cta="menu" data-plan="full" data-value="299.99" data-magnet><span>Get Full Access <i aria-hidden="true">&mdash;</i> <b>$299.99</b></span></a>
   <a class="menu-support js-open-help" href="#support">Contact Support</a>
-  <a class="btn btn-line menu-starter" href="#access-calls" data-close data-track="calls_link"><span>Starter Access <i aria-hidden="true">&mdash;</i> <b>$99.99</b></span></a>
+  
 </dialog>
 
 <main id="main">
-<section class="hero" id="hero">
+<section class="hero solo" id="hero">
   <div class="wrap hero-in">
-    <div class="hero-art" id="art" aria-hidden="true">
-      <div class="stage"><canvas id="gl"></canvas></div>
-      <img class="art-calls" src="/assets/fx/pass-calls.webp" width="720" height="960" alt="">
-      <img class="art-full" src="/assets/fx/pass-full.webp" width="720" height="960" alt="" fetchpriority="high">
-    </div>
     <div class="hero-copy">
-      <p class="lockup">Trader U <b>3.0</b></p>
-      <p class="kicker">Memecoin course &middot; Calls &middot; Community</p>
-      <h1><span class="line"><span style="--i:0">Know what</span></span><span class="line"><span style="--i:1">you&rsquo;re buying.</span></span><span class="line"><span style="--i:2"><em>Know when</em></span></span><span class="line"><span style="--i:3"><em>to get out.</em></span></span></h1>
-      <p class="hero-sub"><span class="wide-only">Learn how to find memecoins, research them, manage your risk and build your own trading strategy alongside the Trader U community.</span><span class="phone-only">Learn to research memecoins, manage risk and plan your exit, alongside other traders.</span></p>
-      <div class="hero-act">
-        <div class="buy"><a href="/checkout" class="btn btn-go" data-cta="hero" data-plan="full" data-value="299.99" data-magnet><span>Get Full Access</span></a><p class="buy-price"><b>$299.99 USD</b> one-time payment, plus taxes and fees</p></div>
-        <p class="ask">Have questions before you join? <a href="https://calendly.com/dotcomjayy/new-meeting" data-track="book_call" data-loc="hero">Book a call to learn more</a></p>
-        <p class="hero-term"><span class="bonus">Free class included, limited time</span></p>
-      </div>
+      <h1><span class="line"><span style="--i:0">Learn how to <em>trade.</em></span></span></h1>
+      <p class="hero-sub">Learn to trade memecoins with the Trader U community.</p>
+      <div class="hero-act"><a href="#pricing" class="btn btn-go" data-track="see_included" data-magnet><span>See what&rsquo;s included</span></a></div>
+    </div>
+    <div class="hero-art" id="art" aria-hidden="true">
+      <div class="stage"><canvas id="gl" data-solo></canvas></div>
+      
+      <img class="art-full" src="/assets/fx/pass-hero.webp" width="720" height="960" alt="" fetchpriority="high">
     </div>
   </div>
 </section>
@@ -637,13 +693,13 @@ h1 .line>span{animation:mask .7s cubic-bezier(.16,.9,.2,1) backwards;animation-d
   <div class="wrap">
     <h2 class="giant"><span class="line"><span style="--i:0">What you get</span></span></h2>
     <div class="get">
-      <div class="tabs" role="tablist" aria-label="What you get"><button type="button" role="tab" id="tab-course" aria-controls="panel-course" aria-selected="true">course</button><button type="button" role="tab" id="tab-calls" aria-controls="panel-calls" aria-selected="false" tabindex="-1">calls</button><button type="button" role="tab" id="tab-community" aria-controls="panel-community" aria-selected="false" tabindex="-1">community</button><button type="button" role="tab" id="tab-workshops" aria-controls="panel-workshops" aria-selected="false" tabindex="-1">workshops</button><button type="button" role="tab" id="tab-mindset" aria-controls="panel-mindset" aria-selected="false" tabindex="-1">mindset</button></div>
+      <div class="tabs" role="tablist" aria-label="What you get"><button type="button" role="tab" id="tab-course" aria-controls="panel-course" aria-selected="true">Course</button><button type="button" role="tab" id="tab-calls" aria-controls="panel-calls" aria-selected="false" tabindex="-1">Calls</button><button type="button" role="tab" id="tab-community" aria-controls="panel-community" aria-selected="false" tabindex="-1">Community</button><button type="button" role="tab" id="tab-workshops" aria-controls="panel-workshops" aria-selected="false" tabindex="-1">Workshops</button><button type="button" role="tab" id="tab-mindset" aria-controls="panel-mindset" aria-selected="false" tabindex="-1">Mindset</button></div>
       <div class="panels"><div role="tabpanel" id="panel-course" aria-labelledby="tab-course" class="panel panel-course on">
         <div class="visual"><img src="/assets/img/chart.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="A memecoin price chart on a trading screen"></div>
-        <div class="panel-text"><h3>The course</h3><p>Learn how to research coins, track wallets, read charts and manage your trades.</p><p class="who"><b class="full">Full Access: all at once</b><b class="">Starter Access: one lesson every two weeks</b></p></div>
+        <div class="panel-text"><h3>The course</h3><p>Learn how to research coins, track wallets, read charts and manage your trades.</p><p class="who"><b class="full">Full Access: all at once</b></p></div>
       </div><div role="tabpanel" id="panel-calls" aria-labelledby="tab-calls" class="panel panel-calls">
         <div class="visual"><img src="/assets/img/call-cate-880.jpg" width="880" height="495" loading="lazy" decoding="async" alt="A past Trader U call card for $CATE"></div>
-        <div class="panel-text"><h3>The calls</h3><p>See what our callers are watching and why they&rsquo;re interested.</p><p class="who"><b class="full">Full Access</b><b class="">Starter Access</b></p></div>
+        <div class="panel-text"><h3>The calls</h3><p>See what our callers are watching and why they&rsquo;re interested.</p><p class="who"><b class="full">Full Access</b></p></div>
       </div><div role="tabpanel" id="panel-community" aria-labelledby="tab-community" class="panel panel-community">
         <div class="visual"><ul class="chan"><li>lessons</li><li>student-chat</li><li>student-help</li><li>market-discussion</li></ul></div>
         <div class="panel-text"><h3>The community</h3><p>Ask questions, share ideas and learn alongside other traders in our private Discord.</p><p class="who"><b class="full">Full Access</b></p></div>
@@ -658,53 +714,25 @@ h1 .line>span{animation:mask .7s cubic-bezier(.16,.9,.2,1) backwards;animation-d
   </div>
 </section>
 
-<section id="pricing" class="sec pricing">
+<section id="pricing" class="sec pricing solo">
   <div class="wrap">
-    <h2 class="giant"><span class="line"><span style="--i:0">Choose your <em>membership</em></span></span></h2>
-    <div class="plans">
-      <article class="plan full" aria-labelledby="p-full">
-        <div class="pass" data-tilt><img src="/assets/fx/pass-full.webp" width="720" height="960" loading="lazy" decoding="async" alt="Black Full Access card with orange detailing"></div>
-        <div class="plan-body">
-          <p class="plan-top"><span class="plan-name" id="p-full">Full Access</span><span class="best">Best value</span></p>
-          <p class="price">$299.99</p>
-          <p class="term">USD one-time payment, plus taxes and fees</p>
-          <p class="pitch">Unlock everything immediately.</p>
-          <p class="bonus-box"><b>Limited-time bonus</b> Get a free class when you join with Full Access.</p>
-          <ul class="yes"><li><span>Everything included in Starter Access</span></li><li><span>Immediate access to the complete course</span></li><li><span>Full private Discord community</span></li><li><span>All membership calls channels</span></li><li><span>Educational resources</span></li><li><span>Lifetime access to core lessons</span></li><li><span>One free class for a limited time</span></li></ul>
-          <div class="plan-cta"><a href="/checkout" class="btn btn-go" data-cta="pricing" data-plan="full" data-value="299.99" data-magnet><span>Get Full Access <i aria-hidden="true">&mdash;</i> <b>$299.99</b></span></a>
-          <p class="ask">Have questions before you join? <a href="https://calendly.com/dotcomjayy/new-meeting" data-track="book_call" data-loc="pricing">Book a call to learn more</a></p>
-          <p class="plan-fine">One payment. No recurring membership fees.</p></div>
-        </div>
-      </article>
-      <article class="plan calls-plan" id="access-calls" aria-labelledby="p-calls">
-        <div class="pass" data-tilt><img src="/assets/fx/pass-calls.webp" width="720" height="960" loading="lazy" decoding="async" alt="Silver Starter Access card"></div>
-        <div class="plan-body">
-          <p class="plan-top"><span class="plan-name" id="p-calls">Starter Access</span></p>
-          <p class="price">$99.99</p>
-          <p class="term">Every 14 days</p>
-          <p class="pitch">Learn progressively.</p>
-          <ul class="yes"><li><span>Access to our calls channels</span></li><li><span>Progressive access to course lessons</span></li><li><span>A new lesson every two weeks</span></li><li><span>Access to student questions and support</span></li></ul>
-          <ul class="no" aria-label="Not included"><li>No full Discord community, general chat, Yap or giveaways</li></ul>
-          <div class="plan-cta"><span class="btn btn-line btn-wait"><span>Opening soon</span></span>
-          <p class="plan-fine">Unlock a new lesson every two weeks as your membership renews. $99.99 recurs every 14 days until canceled. To cancel, <a href="#support" class="js-open-help" data-topic="Cancel Starter Access">message our team</a>.</p></div>
-        </div>
-      </article>
-    </div>
-    <table class="compare">
-      <caption><span class="wide-only">Side by side</span><span class="phone-only">What&rsquo;s different</span></caption>
-      <thead><tr><th scope="col"><span class="sr">What you get</span></th><th scope="col">Starter</th><th scope="col">Full Access</th></tr></thead>
-      <tbody>
-        <tr class="same"><th scope="row">Calls channels</th><td>Yes</td><td>Yes</td></tr>
-        <tr class="same"><th scope="row">Student questions and support</th><td>Yes</td><td>Yes</td></tr>
-        <tr><th scope="row">Course lessons</th><td>One every 2 weeks</td><td>All at once</td></tr>
-        <tr><th scope="row">Full community, general chat, Yap, giveaways</th><td class="none">No</td><td>Yes</td></tr>
-        <tr><th scope="row">Free class (limited time)</th><td class="none">No</td><td>Yes</td></tr>
-        <tr><th scope="row">You pay</th><td>$99.99 every 14 days</td><td>$299.99 once</td></tr>
-      </tbody>
-    </table>
+    <h2 class="giant"><span class="line"><span style="--i:0">Get <em>Full Access</em></span></span></h2>
+    <article class="plan full offer" aria-labelledby="p-full">
+      <div class="offer-buy">
+        <p class="plan-top"><span class="plan-name" id="p-full">Full Access</span></p>
+        <p class="price">$299.99</p>
+        <p class="term">USD one-time payment, plus taxes and fees</p>
+        <p class="bonus-box"><b>Limited-time bonus</b> Get a free class when you join with Full Access.</p>
+        <div class="plan-cta"><a href="/checkout" class="btn btn-go" data-cta="pricing" data-plan="full" data-value="299.99" data-magnet><span>Get Full Access <i aria-hidden="true">&mdash;</i> <b>$299.99</b></span></a>
+        <p class="ask">Have questions before you join? <a href="https://calendly.com/dotcomjayy/new-meeting" data-track="book_call" data-loc="pricing">Book a call to learn more</a></p>
+        <p class="plan-fine">One payment. No recurring membership fees.</p></div>
+      </div>
+      <ul class="yes"><li><span>Immediate access to the complete course</span></li><li><span>Full private Discord community</span></li><li><span>All membership calls channels</span></li><li><span>Student questions and support</span></li><li><span>Educational resources</span></li><li><span>Lifetime access to core lessons</span></li><li><span>One free class for a limited time</span></li></ul>
+    </article>
     <p class="fineprint">Taxes and fees are added at checkout. Trading memecoins is high risk and you can lose what you put in. Workshops and private mentorship are separate purchases.</p>
   </div>
 </section>
+
 
 <section id="trenches" class="sec trenches">
   <div class="wrap">
@@ -790,7 +818,7 @@ h1 .line>span{animation:mask .7s cubic-bezier(.16,.9,.2,1) backwards;animation-d
 <section id="faq" class="sec faq">
   <div class="wrap faq-grid">
     <header><h2 class="giant"><span class="line"><span style="--i:0">FAQ</span></span></h2><p class="lead">Still stuck? Send us a message and we&rsquo;ll email you back.</p></header>
-    <div class="qa"><details class="faq-item"><summary>What is Trader U 3.0?</summary><p>Trader U is a private trading community where you can learn how to research memecoins, read charts, manage risk and understand when to enter and exit trades.</p></details><details class="faq-item"><summary>What&rsquo;s the difference between Starter and Full Access?</summary><p>Starter Access includes calls, student questions and a new lesson every two weeks as your membership renews.</p><p>Full Access unlocks the complete course immediately, along with our entire private community and additional resources.</p></details><details class="faq-item"><summary>Does Full Access include the calls channels?</summary><p>Yes. When you purchase Full Access, you also get access to our calls channels at no additional cost.</p></details><details class="faq-item"><summary>How am I billed?</summary><p>Full Access is a one-time payment of $299.99 USD, plus taxes and fees.</p><p>Starter Access is a recurring subscription of $99.99 every 14 days until canceled.</p></details><details class="faq-item"><summary>How do lessons work with Starter Access?</summary><p>Your first lesson unlocks when you join. Every two weeks, your next lesson unlocks when your membership renews.</p></details><details class="faq-item"><summary>Do my Starter payments go toward Full Access?</summary><p>No. Starter Access is a separate recurring membership. Payments do not count toward Full Access.</p></details><details class="faq-item"><summary>Can I cancel my Starter membership?</summary><p>Yes. Simply message our support team and we&rsquo;ll cancel your membership for you.</p><p><a href="#support" class="js-open-help" data-topic="Cancel Starter Access">Contact Support</a></p></details><details class="faq-item"><summary>I&rsquo;ve never traded before. Can I still join?</summary><p>Absolutely. Trader U is beginner-friendly. We walk you through the fundamentals so you can start learning even if you&rsquo;ve never traded before.</p></details><details class="faq-item"><summary>Are workshops or mentorships included?</summary><p>Workshops and private mentorships are sold separately.</p><p>However, for a limited time, new Full Access members receive one free class when they join.</p></details><details class="faq-item"><summary>What is the refund policy?</summary><p>One-time purchases are final and non-refundable once access is granted, except where required by law. Canceling Starter Access stops future payments but does not refund payments already made. Read the <a href="/refund.html">full refund policy</a>. Trading results are never guaranteed.
+    <div class="qa"><details class="faq-item"><summary>What is Trader U 3.0?</summary><p>Trader U is a private trading community where you can learn how to research memecoins, read charts, manage risk and understand when to enter and exit trades.</p></details><details class="faq-item"><summary>Does Full Access include the calls channels?</summary><p>Yes. When you purchase Full Access, you also get access to our calls channels at no additional cost.</p></details><details class="faq-item"><summary>How am I billed?</summary><p>Full Access is a one-time payment of $299.99 USD, plus taxes and fees.</p></details><details class="faq-item"><summary>I&rsquo;ve never traded before. Can I still join?</summary><p>Absolutely. Trader U is beginner-friendly. We walk you through the fundamentals so you can start learning even if you&rsquo;ve never traded before.</p></details><details class="faq-item"><summary>Are workshops or mentorships included?</summary><p>Workshops and private mentorships are sold separately.</p><p>However, for a limited time, new Full Access members receive one free class when they join.</p></details><details class="faq-item"><summary>What is the refund policy?</summary><p>One-time purchases are final and non-refundable once access is granted, except where required by law. Read the <a href="/refund.html">full refund policy</a>. Trading results are never guaranteed.
 </p></details></div>
   </div>
 </section>
@@ -811,7 +839,7 @@ h1 .line>span{animation:mask .7s cubic-bezier(.16,.9,.2,1) backwards;animation-d
 <footer>
   <div class="wrap">
     <div class="foot"><span class="brand">Trader <b>U</b> <em>3.0</em></span>
-      <nav aria-label="Legal"><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a><a href="refund.html">Refund Policy</a><a href="eula.html">EULA</a><a href="#support" class="js-open-help foot-support">Contact Support</a></nav></div>
+      <nav aria-label="Legal"><a href="/terms.html">Terms of Service</a><a href="/privacy.html">Privacy Policy</a><a href="/refund.html">Refund Policy</a><a href="/eula.html">EULA</a><a href="#support" class="js-open-help foot-support">Contact Support</a></nav></div>
     <p class="legal">© 2026 Trader U. Memecoin trading involves significant risk. Most memecoins lose value, and you may lose all capital used in a trade. Past performance is not indicative of future results. Trader U provides educational content and does not provide financial, investment, legal, or tax advice. Never trade more than you can afford to lose.</p>
   </div>
 </footer>
@@ -828,18 +856,7 @@ h1 .line>span{animation:mask .7s cubic-bezier(.16,.9,.2,1) backwards;animation-d
   <p class="viewer-cap"></p>
 </dialog>
 
-<dialog id="promo" aria-labelledby="promo-h" data-off>
-  <button type="button" class="promo-x" data-close aria-label="Close">&#10005;</button>
-  <div class="promo-art"><img data-src="/assets/fx/pass-calls.webp" alt="Silver Starter Access card" width="720" height="960"></div>
-  <div class="promo-body">
-    <h2 id="promo-h">Start with <em>Trader U.</em></h2>
-    <p class="promo-price"><b>$99.99</b><span>Every 14 days</span></p>
-    <p class="promo-copy">Get access to our calls, ask questions and unlock new lessons as you go.</p>
-    <span class="btn btn-line btn-wait"><span>Opening soon</span></span>
-    <a href="#pricing" class="btn btn-line" data-close data-track="popup_view_full"><span>Get Full Access <i aria-hidden="true">&mdash;</i> <b>$299.99</b></span></a>
-    <p class="promo-fine">$99.99 recurs every 14 days until canceled. To cancel, message our team.</p>
-  </div>
-</dialog>
+
 
 <div id="help-modal" class="fixed inset-0 z-[70]">
   <div id="help-modal-backdrop" class="absolute inset-0"></div>
@@ -1526,7 +1543,7 @@ h1 .line>span{animation:mask .7s cubic-bezier(.16,.9,.2,1) backwards;animation-d
     if ((age > 15000 && deepest > 0.6) || (age > 45000 && deepest > 0.25)) showPromo('engaged');
   }
   /* phones: pull the sheet down to dismiss it */
-  (function () {
+  if (promo) (function () {
     var y = null, moved = 0;
     promo.addEventListener('touchstart', function (e) { y = promo.scrollTop <= 0 && window.innerWidth < 700 ? e.touches[0].clientY : null; moved = 0; }, { passive: true });
     promo.addEventListener('touchmove', function (e) {
@@ -1538,12 +1555,12 @@ h1 .line>span{animation:mask .7s cubic-bezier(.16,.9,.2,1) backwards;animation-d
     promo.addEventListener('touchend', end);
     promo.addEventListener('touchcancel', end);
   })();
-  promo.addEventListener('close', function () {
+  if (promo) promo.addEventListener('close', function () {
     store.set('localStorage', 'u3-promo-until', String(Date.now() + 7 * 864e5));
     track('popup_dismiss');
   });
   /* data-off: the offer is not on sale yet, so it is never put in front of anyone */
-  if (!promo.hasAttribute('data-off') && !/[?&]nopromo/.test(location.search)) {
+  if (promo && !promo.hasAttribute('data-off') && !/[?&]nopromo/.test(location.search)) {
     setInterval(maybePromo, 1000);
     if (fine) document.addEventListener('mouseout', function (e) {
       if (!e.relatedTarget && e.clientY <= 0 && Date.now() - born > 8000) showPromo('exit');

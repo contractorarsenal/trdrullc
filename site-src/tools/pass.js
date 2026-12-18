@@ -7,7 +7,7 @@ import { ORANGE, buildCard, studioEnvironment } from '../scene/kit.js';
 export async function renderPass(canvas, kind) {
   await document.fonts.load('100px Anton');
   await document.fonts.load('600 40px "Barlow Condensed"');
-  const full = kind === 'full';
+  const full = kind !== 'calls'; /* 'hero' is the Full Access card without its payment line */
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
   renderer.setPixelRatio(1); renderer.setSize(720, 960, false);
   renderer.toneMapping = ACESFilmicToneMapping; renderer.outputColorSpace = SRGBColorSpace;
@@ -16,7 +16,7 @@ export async function renderPass(canvas, kind) {
   const camera = new PerspectiveCamera(26, 720 / 960, 0.1, 60);
   camera.position.set(0, 0, 13.4);
 
-  const card = buildCard(kind);
+  const card = buildCard(full ? 'full' : 'calls', { payLine: kind !== 'hero' });
   card.rotation.set(0.05, -0.36, full ? 0.035 : -0.035);
   scene.add(card);
   const key = new DirectionalLight(0xffffff, full ? 1.4 : 1.1); key.position.set(-3, 4, 6);

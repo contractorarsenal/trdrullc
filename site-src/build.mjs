@@ -16,60 +16,39 @@ await build({ entryPoints: [src + 'scene/main.js'], bundle: true, format: 'esm',
 const PRICE = { full: '$299.99', calls: '$99.99' };
 const FREE = config.freeClassBonus;
 const bonus = (html) => (FREE ? html : '');
+const SHOW_STARTER = config.showStarter;
+const duo = (x) => (SHOW_STARTER ? x : '');
+const duoRow = (row) => (SHOW_STARTER ? [row] : []);
+/* English is the page at /, Spanish is the same page at /?lang=es (the Worker serves es/index.html there) */
+let ES = false;
+const t = (en, es) => (ES ? es : en);
 /* Starter sales follow the Worker's own switch, so the page never offers a checkout that is closed */
 const STARTER_OPEN = (process.env.STARTER_OPEN || /^\s*STARTER_CHECKOUT_OPEN\s*=\s*"(\w+)"/m.exec(readFileSync(root + 'wrangler.toml', 'utf8'))?.[1]) === 'true';
 if (STARTER_OPEN && !process.env.STARTER_OPEN && !(config.starterFulfillmentVerified && config.discordInvite)) throw new Error('STARTER_CHECKOUT_OPEN is "true" but config.mjs still needs starterFulfillmentVerified: true (after a tested renewal) and discordInvite.');
 const starter = (loc, cls = 'btn btn-line') =>
   STARTER_OPEN
-    ? `<a href="/checkout/calls" class="${cls}" data-cta="${loc}" data-plan="calls" data-value="99.99" data-magnet><span>Start today <i aria-hidden="true">&mdash;</i> <b>$99.99</b></span></a>`
-    : `<span class="btn btn-line btn-wait"><span>Opening soon</span></span>`;
-const support = (topic, label = 'Contact Support') => `<a href="#support" class="js-open-help" data-topic="${topic}">${label}</a>`;
-const join = (loc, label = 'Get Full Access', price = true) =>
-  `<a href="/checkout" class="btn btn-go" data-cta="${loc}" data-plan="full" data-value="299.99" data-magnet><span>${label}${price ? ` <i aria-hidden="true">&mdash;</i> <b>${PRICE.full}</b>` : ''}</span></a>`;
-const PRICE_LINE = `<b>${PRICE.full} USD</b> one-time payment, plus taxes and fees`;
+    ? `<a href="/checkout/calls" class="${cls}" data-cta="${loc}" data-plan="calls" data-value="99.99" data-magnet><span>${t('Start today', 'Empieza hoy')} <i aria-hidden="true">&mdash;</i> <b>$99.99</b></span></a>`
+    : `<span class="btn btn-line btn-wait"><span>${t('Opening soon', 'Pronto disponible')}</span></span>`;
+const support = (topic, label) => `<a href="#support" class="js-open-help" data-topic="${topic}">${label ?? t('Contact Support', 'Contactar a soporte')}</a>`;
+const join = (loc, label, price = true) =>
+  `<a href="/checkout" class="btn btn-go" data-cta="${loc}" data-plan="full" data-value="299.99" data-magnet><span>${label ?? t('Get Full Access', 'Obtener Full Access')}${price ? ` <i aria-hidden="true">&mdash;</i> <b>${PRICE.full}</b>` : ''}</span></a>`;
+const priceLine = () => `<b>${PRICE.full} USD</b> ${t('one-time payment, plus taxes and fees', 'en un solo pago, más impuestos y cargos')}`;
 /* the second option, for people with questions: always directly under a buy button and its price */
-const ask = (loc) => `<p class="ask">Have questions before you join? <a href="https://calendly.com/dotcomjayy/new-meeting" data-track="book_call" data-loc="${loc}">Book a call to learn more</a></p>`;
-const lines = (...l) => l.map((t, i) => `<span class="line"><span style="--i:${i}">${t}</span></span>`).join('');
+const ask = (loc) => `<p class="ask">${t('Have questions before you join?', '¿Tienes preguntas antes de unirte?')} <a href="https://calendly.com/dotcomjayy/new-meeting" data-track="book_call" data-loc="${loc}">${t('Book a call to learn more', 'Agenda una llamada para saber más')}</a></p>`;
+const lines = (...l) => l.map((x, i) => `<span class="line"><span style="--i:${i}">${x}</span></span>`).join('');
 
 const CALLS = [
   ['scam', '$SCAM', '383X', '42.4K', '1d 3h'], ['cate', '$CATE', '1609X', '50.5K', '8d 1h'], ['jimothy', '$JIMOTHY', '573X', '79.9K', '18d 7h'],
   ['bop', '$BOP', '116X', '40.9K', '12d 9h'], ['sharkdog', '$SHARKDOG', '95X', '12.5K', '9d 6h'], ['burnie', '$BURNIE', '68.4X', '345.8K', '25d 17h'],
   ['musk', '$MUSK', '18.4X', '35.3K', '11h 36m'],
 ];
-const view = ([k, name, x, mc, t]) => `data-view="/assets/img/call-${k}.jpg" data-cap="${name} &middot; called at ${mc} &middot; ${x} token move after ${t}"`;
+const view = ([k, name, x, mc, tm]) => `data-view="/assets/img/call-${k}.jpg" data-cap="${name} &middot; ${t(`called at ${mc} &middot; ${x} token move after ${tm}`, `llamada en ${mc} &middot; el token se movió ${x} tras ${tm}`)}"`;
 const cardTile = (c, copy) => {
-  const [k, name, x, mc, t] = c;
-  return `<figure class="card"${copy ? ' aria-hidden="true"' : ''}><button type="button" ${view(c)} aria-label="Open ${name} call card"${copy ? ' tabindex="-1"' : ''}><img src="/assets/img/call-${k}-880.jpg" width="880" height="495" loading="lazy" decoding="async" alt="${copy ? '' : `Phanes call card: ${name} called at ${mc} market cap, ${x} after ${t}`}"></button><figcaption><b>${name}</b><span>Called at ${mc} &middot; <em>${x}</em> after ${t}</span></figcaption></figure>`;
+  const [k, name, x, mc, tm] = c;
+  return `<figure class="card"${copy ? ' aria-hidden="true"' : ''}><button type="button" ${view(c)} aria-label="${t(`Open ${name} call card`, `Abrir la tarjeta de la call de ${name}`)}"${copy ? ' tabindex="-1"' : ''}><img src="/assets/img/call-${k}-880.jpg" width="880" height="495" loading="lazy" decoding="async" alt="${copy ? '' : t(`Phanes call card: ${name} called at ${mc} market cap, ${x} after ${tm}`, `Tarjeta de call de Phanes: ${name} llamada en ${mc} de capitalización, ${x} tras ${tm}`)}"></button><figcaption><b>${name}</b><span>${t('Called at', 'Llamada en')} ${mc} &middot; <em>${x}</em> ${t('after', 'tras')} ${tm}</span></figcaption></figure>`;
 };
-// two copies of the set, so the carousel can loop without a jump
-const rail = CALLS.map((c) => cardTile(c)).join('') + CALLS.map((c) => cardTile(c, true)).join('');
 
 const tag = (text, kind = '') => `<b class="${kind}">${text}</b>`;
-const GET = [
-  ['course', 'The course', 'Learn how to research coins, track wallets, read charts and manage your trades.',
-    tag('Full Access: all at once', 'full') + tag('Starter Access: one lesson every two weeks'), '<img src="/assets/img/chart.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="A memecoin price chart on a trading screen">'],
-  ['calls', 'The calls', 'See what our callers are watching and why they&rsquo;re interested.',
-    tag('Full Access', 'full') + tag('Starter Access'), '<img src="/assets/img/call-cate-880.jpg" width="880" height="495" loading="lazy" decoding="async" alt="A past Trader U call card for $CATE">'],
-  ['community', 'The community', 'Ask questions, share ideas and learn alongside other traders in our private Discord.',
-    tag('Full Access', 'full'), '<ul class="chan"><li>lessons</li><li>student-chat</li><li>student-help</li><li>market-discussion</li></ul>'],
-  ['workshops', 'The workshops', 'Join live sessions covering research, entries, exits and risk management. About 30 minutes, two to three a month.',
-    tag('Sold separately', 'sep'), '<ul class="topics"><li>Better entries</li><li>Risk and position sizing</li><li>Taking profit</li><li>Finding coins early</li><li>Reading memecoin charts</li><li>Your daily routine</li></ul>'],
-  ['mindset', 'The mindset', 'Learn how to control your emotions, avoid chasing pumps and stick to a plan.',
-    '', '<ul class="habits"><li>Pick your exit before you buy.</li><li>Don&rsquo;t chase a pump.</li><li>Write down every trade.</li></ul>'],
-];
-
-const FAQ = [
-  ['What is Trader U 3.0?', 'Trader U is a private trading community where you can learn how to research memecoins, read charts, manage risk and understand when to enter and exit trades.'],
-  ['What&rsquo;s the difference between Starter and Full Access?', `Starter Access includes calls, student questions and a new lesson every two weeks as your membership renews.</p><p>Full Access unlocks the complete course immediately, along with our entire private community and additional resources.`],
-  ['Does Full Access include the calls channels?', 'Yes. When you purchase Full Access, you also get access to our calls channels at no additional cost.'],
-  ['How am I billed?', 'Full Access is a one-time payment of $299.99 USD, plus taxes and fees.</p><p>Starter Access is a recurring subscription of $99.99 every 14 days until canceled.'],
-  ['How do lessons work with Starter Access?', `Your first lesson unlocks when you join. Every two weeks, your next lesson unlocks when your membership renews.`],
-  ['Do my Starter payments go toward Full Access?', 'No. Starter Access is a separate recurring membership. Payments do not count toward Full Access.'],
-  ['Can I cancel my Starter membership?', `Yes. Simply message our support team and we&rsquo;ll cancel your membership for you.</p><p>${support('Cancel Starter Access')}`],
-  ['I&rsquo;ve never traded before. Can I still join?', 'Absolutely. Trader U is beginner-friendly. We walk you through the fundamentals so you can start learning even if you&rsquo;ve never traded before.'],
-  ['Are workshops or mentorships included?', `Workshops and private mentorships are sold separately.${bonus('</p><p>However, for a limited time, new Full Access members receive one free class when they join.')}`],
-  ['What is the refund policy?', read('partials/refund.html')],
-];
 
 /* A video that plays muted on screen, with its own sound, play, seek and full screen controls */
 const player = ({ id, file, captions, poster, label, shape }) => `<div class="player ${shape}" data-player>
@@ -77,35 +56,113 @@ const player = ({ id, file, captions, poster, label, shape }) => `<div class="pl
     <track kind="captions" src="${captions}" srclang="en" label="English" default>
   </video>
   <p class="cue" aria-hidden="true"></p>
-  <button type="button" class="sound" data-sound aria-pressed="false">Tap for sound</button>
+  <button type="button" class="sound" data-sound aria-pressed="false">${t('Tap for sound', 'Toca para activar el sonido')}</button>
   <div class="controls">
-    <button type="button" data-toggle aria-label="Play"><span class="ico"></span></button>
-    <input type="range" data-seek min="0" max="1000" value="0" aria-label="Seek">
-    <button type="button" data-fs aria-label="Full screen"><span class="fs"></span></button>
+    <button type="button" data-toggle aria-label="${t('Play', 'Reproducir')}"><span class="ico"></span></button>
+    <input type="range" data-seek min="0" max="1000" value="0" aria-label="${t('Seek', 'Buscar')}">
+    <button type="button" data-fs aria-label="${t('Full screen', 'Pantalla completa')}"><span class="fs"></span></button>
   </div>
 </div>`;
-const member = (n) => `<figure class="member">${player({ id: `member_${n}`, file: `/assets/video/member-${n}.mp4`, captions: `/assets/video/member-${n}.vtt`, poster: `/assets/img/member-${n}.jpg`, label: `Member video ${n}`, shape: 'tall' })}<figcaption>Member video</figcaption></figure>`;
+const member = (n) => `<figure class="member">${player({ id: `member_${n}`, file: `/assets/video/member-${n}.mp4`, captions: `/assets/video/member-${n}.vtt`, poster: `/assets/img/member-${n}.jpg`, label: t(`Member video ${n}`, `Video de miembro ${n}`), shape: 'tall' })}<figcaption>${t('Member video', 'Video de miembro')}</figcaption></figure>`;
 
-const DESC = 'Learn how to find memecoins, research them and manage your risk with the Trader U community. Full Access is $299.99 one time. Starter Access is $99.99 every 14 days.';
-const ld = { '@context': 'https://schema.org', '@type': 'Product', name: 'Trader U Full Access', description: DESC, brand: { '@type': 'Brand', name: 'Trader U' }, image: 'https://traderuinsider.com/assets/img/og.jpg', offers: { '@type': 'Offer', price: '299.99', priceCurrency: 'USD', url: 'https://traderuinsider.com/', availability: 'https://schema.org/InStock' } };
-
-const NAV = [['#what', 'What you get'], ['#pricing', 'Pricing'], ['#trenches', 'Calls'], ['#members', 'Members'], ['#faq', 'FAQ']];
 const brandMark = 'Trader <b>U</b> <em>3.0</em>';
+const SITE = 'https://traderuinsider.com/';
 
-const page = `<!DOCTYPE html>
-<html lang="en">
+/* Spanish for the support form and the script strings that live in shared partials and app.js */
+const ES_PARTS = [
+  ['aria-label="Close support form"', 'aria-label="Cerrar formulario de soporte"'],
+  ['>Contact Support</h2>', '>Contactar a soporte</h2>'],
+  ['Send us a message and our team will reply by email.', 'Envíanos un mensaje y nuestro equipo te responderá por correo.'],
+  ['Trader U support will never ask for your seed phrase, private key, or wallet recovery information.', 'El soporte de Trader U nunca te pedirá tu frase semilla, tu llave privada ni datos para recuperar tu billetera.'],
+  ['>Full name</label>', '>Nombre completo</label>'],
+  ['placeholder="Your full name"', 'placeholder="Tu nombre completo"'],
+  ['>Email address</label>', '>Correo electrónico</label>'],
+  ['Use the email you bought with so we can find your membership.', 'Usa el correo con el que compraste para que podamos encontrar tu membresía.'],
+  ['>Instagram username</label>', '>Usuario de Instagram</label>'],
+  ['>Message</label>', '>Mensaje</label>'],
+  ['placeholder="How can we help you?"', 'placeholder="¿En qué podemos ayudarte?"'],
+  ['<span id="help-submit-label">Send message</span>', '<span id="help-submit-label">Enviar mensaje</span>'],
+  ['We couldn&rsquo;t send your message. Please try again.', 'No pudimos enviar tu mensaje. Inténtalo de nuevo.'],
+  ['>Message sent.</h3>', '>Mensaje enviado.</h3>'],
+  ["We've received your message and will reply to the email you provided.", 'Recibimos tu mensaje y te responderemos al correo que nos diste.'],
+  ['>Done</button>', '>Listo</button>'],
+  ["'Enter your full name.'", "'Escribe tu nombre completo.'"],
+  ["'Enter a valid email address, like you@example.com.'", "'Escribe un correo válido, como tu@ejemplo.com.'"],
+  ["'Enter your Instagram username: letters, numbers, periods and underscores.'", "'Escribe tu usuario de Instagram: letras, números, puntos y guiones bajos.'"],
+  ["'Write a short message.'", "'Escribe un mensaje corto.'"],
+  ["'Sending...'", "'Enviando...'"],
+  ["label.textContent = 'Send message'", "label.textContent = 'Enviar mensaje'"],
+  ["'About: '", "'Sobre: '"],
+  ["v.paused ? 'Play' : 'Pause'", "v.paused ? 'Reproducir' : 'Pausar'"],
+  ["v.muted ? 'Tap for sound' : 'Mute'", "v.muted ? 'Toca para activar el sonido' : 'Silenciar'"],
+  ["paused ? 'Play' : 'Pause'", "paused ? 'Reanudar' : 'Pausar'"],
+];
+const partial = (file) => {
+  let s = read(file);
+  if (ES) for (const [a, b] of ES_PARTS) s = s.split(a).join(b);
+  return s;
+};
+/* the toggle: plain links, so each language is its own address and works without scripts */
+const langSwitch = (cls) => `<div class="lang ${cls}" role="group" aria-label="${t('Language', 'Idioma')}"><a href="/" hreflang="en" lang="en"${ES ? '' : ' aria-current="true"'} data-track="lang_en">EN</a><span aria-hidden="true">/</span><a href="/?lang=es" hreflang="es" lang="es"${ES ? ' aria-current="true"' : ''} data-track="lang_es">ES</a></div>`;
+
+function pageFor(loc) {
+  ES = loc === 'es';
+  const GET = [
+    ['course', t('The course', 'El curso'), t('Learn how to research coins, track wallets, read charts and manage your trades.', 'Aprende a investigar monedas, rastrear billeteras, leer gráficas y manejar tus trades.'),
+      tag(t('Full Access: all at once', 'Full Access: todo de una vez'), 'full') + duo(tag(t('Starter Access: one lesson every two weeks', 'Starter Access: una lección cada dos semanas'))),
+      `<img src="/assets/img/chart.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="${t('A memecoin price chart on a trading screen', 'Gráfica de precio de una memecoin en una pantalla de trading')}">`, t('Course', 'Curso')],
+    ['calls', t('The calls', 'Las calls'), t('See what our callers are watching and why they&rsquo;re interested.', 'Mira qué están siguiendo nuestros callers y por qué les interesa.'),
+      tag('Full Access', 'full') + duo(tag('Starter Access')),
+      `<img src="/assets/img/call-cate-880.jpg" width="880" height="495" loading="lazy" decoding="async" alt="${t('A past Trader U call card for $CATE', 'Tarjeta de una call anterior de Trader U para $CATE')}">`, 'Calls'],
+    ['community', t('The community', 'La comunidad'), t('Ask questions, share ideas and learn alongside other traders in our private Discord.', 'Haz preguntas, comparte ideas y aprende junto a otros traders en nuestro Discord privado.'),
+      tag('Full Access', 'full'), '<ul class="chan"><li>lessons</li><li>student-chat</li><li>student-help</li><li>market-discussion</li></ul>', t('Community', 'Comunidad')],
+    ['workshops', t('The workshops', 'Los talleres'), t('Join live sessions covering research, entries, exits and risk management. About 30 minutes, two to three a month.', 'Únete a sesiones en vivo sobre investigación, entradas, salidas y manejo de riesgo. Unos 30 minutos, de dos a tres al mes.'),
+      tag(t('Sold separately', 'Se vende por separado'), 'sep'),
+      `<ul class="topics">${[t('Better entries', 'Mejores entradas'), t('Risk and position sizing', 'Riesgo y tamaño de posición'), t('Taking profit', 'Tomar ganancias'), t('Finding coins early', 'Encontrar monedas temprano'), t('Reading memecoin charts', 'Leer gráficas de memecoins'), t('Your daily routine', 'Tu rutina diaria')].map((x) => `<li>${x}</li>`).join('')}</ul>`, t('Workshops', 'Talleres')],
+    ['mindset', t('The mindset', 'La mentalidad'), t('Learn how to control your emotions, avoid chasing pumps and stick to a plan.', 'Aprende a controlar tus emociones, evitar perseguir pumps y seguir un plan.'),
+      '', `<ul class="habits">${[t('Pick your exit before you buy.', 'Elige tu salida antes de comprar.'), t('Don&rsquo;t chase a pump.', 'No persigas un pump.'), t('Write down every trade.', 'Anota cada trade.')].map((x) => `<li>${x}</li>`).join('')}</ul>`, t('Mindset', 'Mentalidad')],
+  ];
+
+  const refund = t(read('partials/refund.html'), 'Las compras de un solo pago son finales y no se reembolsan una vez que se otorga el acceso, salvo donde la ley exija lo contrario. Cancelar Starter Access detiene los pagos futuros, pero no reembolsa los pagos ya hechos. Lee la <a href="/refund.html">política de reembolsos completa</a> (en inglés). Los resultados del trading nunca están garantizados.');
+  const FAQ = [
+    [t('What is Trader U 3.0?', '¿Qué es Trader U 3.0?'), t('Trader U is a private trading community where you can learn how to research memecoins, read charts, manage risk and understand when to enter and exit trades.', 'Trader U es una comunidad privada de trading donde aprendes a investigar memecoins, leer gráficas, manejar el riesgo y entender cuándo entrar y salir de un trade.')],
+    ...duoRow([[t('What&rsquo;s the difference between Starter and Full Access?', '¿Cuál es la diferencia entre Starter y Full Access?'), t(`Starter Access includes calls, student questions and a new lesson every two weeks as your membership renews.</p><p>Full Access unlocks the complete course immediately, along with our entire private community and additional resources.`, `Starter Access incluye las calls, preguntas de estudiantes y una lección nueva cada dos semanas cuando se renueva tu membresía.</p><p>Full Access desbloquea el curso completo de inmediato, junto con toda nuestra comunidad privada y recursos adicionales.`)]]),
+    [t('Does Full Access include the calls channels?', '¿Full Access incluye los canales de calls?'), t('Yes. When you purchase Full Access, you also get access to our calls channels at no additional cost.', 'Sí. Al comprar Full Access también tienes acceso a nuestros canales de calls sin costo adicional.')],
+    [t('How am I billed?', '¿Cómo se cobra?'), t(`Full Access is a one-time payment of $299.99 USD, plus taxes and fees.${duo('</p><p>Starter Access is a recurring subscription of $99.99 every 14 days until canceled.')}`, `Full Access es un solo pago de $299.99 USD, más impuestos y cargos.${duo('</p><p>Starter Access es una suscripción recurrente de $99.99 cada 14 días hasta que la canceles.')}`)],
+    ...duoRow([[t('How do lessons work with Starter Access?', '¿Cómo funcionan las lecciones con Starter Access?'), t(`Your first lesson unlocks when you join. Every two weeks, your next lesson unlocks when your membership renews.`, `Tu primera lección se desbloquea cuando te unes. Cada dos semanas, la siguiente se desbloquea cuando se renueva tu membresía.`)]]),
+    ...duoRow([[t('Do my Starter payments go toward Full Access?', '¿Mis pagos de Starter cuentan para Full Access?'), t('No. Starter Access is a separate recurring membership. Payments do not count toward Full Access.', 'No. Starter Access es una membresía recurrente aparte. Los pagos no cuentan para Full Access.')]]),
+    ...duoRow([[t('Can I cancel my Starter membership?', '¿Puedo cancelar mi membresía Starter?'), t(`Yes. Simply message our support team and we&rsquo;ll cancel your membership for you.</p><p>${support('Cancel Starter Access')}`, `Sí. Solo escribe a nuestro equipo de soporte y cancelamos tu membresía por ti.</p><p>${support('Cancel Starter Access')}`)]]),
+    [t('I&rsquo;ve never traded before. Can I still join?', 'Nunca he hecho trading. ¿Puedo unirme?'), t('Absolutely. Trader U is beginner-friendly. We walk you through the fundamentals so you can start learning even if you&rsquo;ve never traded before.', 'Claro. Trader U es apto para principiantes. Te explicamos los fundamentos para que empieces a aprender aunque nunca hayas hecho trading.')],
+    [t('Are workshops or mentorships included?', '¿Los talleres o las mentorías están incluidos?'), t(`Workshops and private mentorships are sold separately.${bonus('</p><p>However, for a limited time, new Full Access members receive one free class when they join.')}`, `Los talleres y las mentorías privadas se venden por separado.${bonus('</p><p>Sin embargo, por tiempo limitado, los nuevos miembros de Full Access reciben una clase gratis al unirse.')}`)],
+    [t('What is the refund policy?', '¿Cuál es la política de reembolsos?'), SHOW_STARTER ? refund : refund.replace(/ Canceling Starter Access[^.]*\./, '').replace(/ Cancelar Starter Access[^.]*\./, '')],
+  ];
+
+  const DESC = t(`Learn how to find memecoins, research them and manage your risk with the Trader U community. Full Access is $299.99 one time.${duo(' Starter Access is $99.99 every 14 days.')}`, `Aprende a encontrar memecoins, investigarlas y manejar tu riesgo con la comunidad de Trader U. Full Access cuesta $299.99 en un solo pago.${duo(' Starter Access cuesta $99.99 cada 14 días.')}`);
+  const ld = { '@context': 'https://schema.org', '@type': 'Product', name: 'Trader U Full Access', description: DESC, brand: { '@type': 'Brand', name: 'Trader U' }, image: 'https://traderuinsider.com/assets/img/og.jpg', offers: { '@type': 'Offer', price: '299.99', priceCurrency: 'USD', url: SITE, availability: 'https://schema.org/InStock' } };
+  const NAV = [['#what', t('What you get', 'Qué incluye')], ['#pricing', t('Pricing', 'Precios')], ['#trenches', 'Calls'], ['#members', t('Members', 'Miembros')], ['#faq', 'FAQ']];
+  const rail = CALLS.map((c) => cardTile(c)).join('') + CALLS.map((c) => cardTile(c, true)).join('');
+  const url = ES ? `${SITE}?lang=es` : SITE;
+  const planFeatures = (first) => [...first, t('Full private Discord community', 'Comunidad privada completa en Discord'), t('All membership calls channels', 'Todos los canales de calls para miembros'), t('Student questions and support', 'Preguntas y soporte para estudiantes'), t('Educational resources', 'Recursos educativos'), t('Lifetime access to core lessons', 'Acceso de por vida a las lecciones principales'), ...(FREE ? [t('One free class for a limited time', 'Una clase gratis por tiempo limitado')] : [])];
+  const fineprint = t('Taxes and fees are added at checkout. Trading memecoins is high risk and you can lose what you put in. Workshops and private mentorship are separate purchases.', 'Los impuestos y cargos se suman al pagar. Operar con memecoins es de alto riesgo y puedes perder lo que pongas. Los talleres y la mentoría privada se compran por separado.');
+
+  return `<!DOCTYPE html>
+<html lang="${loc}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Trader U 3.0 | Memecoin Course and Community</title>
+<title>${t('Trader U 3.0 | Memecoin Course and Community', 'Trader U 3.0 | Curso y comunidad de memecoins')}</title>
 <meta name="description" content="${DESC}">
 <meta name="theme-color" content="#070708">
-<link rel="canonical" href="https://traderuinsider.com/">
+<link rel="canonical" href="${url}">
+<link rel="alternate" hreflang="en" href="${SITE}">
+<link rel="alternate" hreflang="es" href="${SITE}?lang=es">
+<link rel="alternate" hreflang="x-default" href="${SITE}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Trader U">
-<meta property="og:url" content="https://traderuinsider.com/">
-<meta property="og:title" content="Trader U 3.0 | Know what you're buying. Know when to get out.">
+<meta property="og:url" content="${url}">
+<meta property="og:locale" content="${ES ? 'es_LA' : 'en_US'}">
+<meta property="og:title" content="${t('Trader U 3.0 | Learn how to trade.', 'Trader U 3.0 | Aprende a hacer trading.')}">
 <meta property="og:description" content="${DESC}">
 <meta property="og:image" content="https://traderuinsider.com/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -116,135 +173,151 @@ const page = `<!DOCTYPE html>
 ${read('styles.css')}</style>
 </head>
 <body>
-<a href="#main" class="skip-link">Skip to main content</a>
+<a href="#main" class="skip-link">${t('Skip to main content', 'Saltar al contenido')}</a>
 
-<nav id="nav" aria-label="Main">
+<nav id="nav" aria-label="${t('Main', 'Principal')}">
   <div class="nav-in">
     <a href="#hero" class="brand">${brandMark}</a>
-    <div class="nav-links">${NAV.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</div>
+    <div class="nav-links">${NAV.map(([h, x]) => `<a href="${h}">${x}</a>`).join('')}</div>
     <div class="nav-right">
-      <a href="/checkout" class="btn btn-go btn-sm" data-cta="nav" data-plan="full" data-value="299.99"><span>Join <i aria-hidden="true">&mdash;</i> <b>$299.99</b></span></a>
-      <button id="burger" class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+      ${langSwitch('lang-nav')}
+      <a href="/checkout" class="btn btn-go btn-sm" data-cta="nav" data-plan="full" data-value="299.99"><span>${t('Join', 'Unirme')} <i aria-hidden="true">&mdash;</i> <b>$299.99</b></span></a>
+      <button id="burger" class="burger" type="button" aria-label="${t('Open menu', 'Abrir menú')}" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
     </div>
   </div>
 </nav>
-<dialog id="menu" aria-label="Menu">
-  <div class="menu-head"><span class="brand">${brandMark}</span><button type="button" data-close aria-label="Close menu">&#10005;</button></div>
-  <div class="menu-links">${NAV.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</div>
+<dialog id="menu" aria-label="${t('Menu', 'Menú')}">
+  <div class="menu-head"><span class="brand">${brandMark}</span><button type="button" data-close aria-label="${t('Close menu', 'Cerrar menú')}">&#10005;</button></div>
+  <div class="menu-links">${NAV.map(([h, x]) => `<a href="${h}">${x}</a>`).join('')}</div>
+  ${langSwitch('lang-menu')}
   ${join('menu')}
-  <a class="menu-support js-open-help" href="#support">Contact Support</a>
-  <a class="btn btn-line menu-starter" href="#access-calls" data-close data-track="calls_link"><span>Starter Access <i aria-hidden="true">&mdash;</i> <b>$99.99</b></span></a>
+  <a class="menu-support js-open-help" href="#support">${t('Contact Support', 'Contactar a soporte')}</a>
+  ${duo(`<a class="btn btn-line menu-starter" href="#access-calls" data-close data-track="calls_link"><span>Starter Access <i aria-hidden="true">&mdash;</i> <b>$99.99</b></span></a>`)}
 </dialog>
 
 <main id="main">
-<section class="hero" id="hero">
+<section class="hero${SHOW_STARTER ? '' : ' solo'}" id="hero">
   <div class="wrap hero-in">
-    <div class="hero-art" id="art" aria-hidden="true">
-      <div class="stage"><canvas id="gl"></canvas></div>
-      <img class="art-calls" src="/assets/fx/pass-calls.webp" width="720" height="960" alt="">
-      <img class="art-full" src="/assets/fx/pass-full.webp" width="720" height="960" alt="" fetchpriority="high">
-    </div>
     <div class="hero-copy">
-      <p class="lockup">Trader U <b>3.0</b></p>
-      <p class="kicker">Memecoin course &middot; Calls &middot; Community</p>
-      <h1>${lines('Know what', 'you&rsquo;re buying.', '<em>Know when</em>', '<em>to get out.</em>')}</h1>
-      <p class="hero-sub"><span class="wide-only">Learn how to find memecoins, research them, manage your risk and build your own trading strategy alongside the Trader U community.</span><span class="phone-only">Learn to research memecoins, manage risk and plan your exit, alongside other traders.</span></p>
-      <div class="hero-act">
-        <div class="buy">${join('hero', 'Get Full Access', false)}<p class="buy-price">${PRICE_LINE}</p></div>
-        ${ask('hero')}
-        ${bonus('<p class="hero-term"><span class="bonus">Free class included, limited time</span></p>')}
-      </div>
+      <h1><span class="line"><span style="--i:0">${t('Learn how to <em>trade.</em>', 'Aprende a hacer <em>trading.</em>')}</span></span></h1>
+      <p class="hero-sub">${t('Learn to trade memecoins with the Trader U community.', 'Aprende a operar con memecoins junto a la comunidad de Trader U.')}</p>
+      <div class="hero-act"><a href="#pricing" class="btn btn-go" data-track="see_included" data-magnet><span>${t('See what&rsquo;s included', 'Ver qué incluye')}</span></a></div>
+    </div>
+    <div class="hero-art" id="art" aria-hidden="true">
+      <div class="stage"><canvas id="gl"${SHOW_STARTER ? '' : ' data-solo'}></canvas></div>
+      ${duo(`<img class="art-calls" src="/assets/fx/pass-calls.webp" width="720" height="960" alt="">`)}
+      <img class="art-full" src="/assets/fx/pass-hero.webp" width="720" height="960" alt="" fetchpriority="high">
     </div>
   </div>
 </section>
 
 <section id="what" class="sec what">
   <div class="wrap">
-    <h2 class="giant">${lines('What you get')}</h2>
+    <h2 class="giant">${lines(t('What you get', 'Qué incluye'))}</h2>
     <div class="get">
-      <div class="tabs" role="tablist" aria-label="What you get">${GET.map(([id, t], i) => `<button type="button" role="tab" id="tab-${id}" aria-controls="panel-${id}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}>${t.replace('The ', '')}</button>`).join('')}</div>
-      <div class="panels">${GET.map(([id, t, d, tags, visual], i) => `<div role="tabpanel" id="panel-${id}" aria-labelledby="tab-${id}" class="panel panel-${id}${i ? '' : ' on'}">
+      <div class="tabs" role="tablist" aria-label="${t('What you get', 'Qué incluye')}">${GET.map(([id, , , , , tab], i) => `<button type="button" role="tab" id="tab-${id}" aria-controls="panel-${id}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}>${tab}</button>`).join('')}</div>
+      <div class="panels">${GET.map(([id, title, d, tags, visual], i) => `<div role="tabpanel" id="panel-${id}" aria-labelledby="tab-${id}" class="panel panel-${id}${i ? '' : ' on'}">
         <div class="visual">${visual}</div>
-        <div class="panel-text"><h3>${t}</h3><p>${d}</p>${tags ? `<p class="who">${tags}</p>` : ''}${id === 'workshops' ? bonus('<p class="panel-bonus">Limited time: Full Access includes one free class.</p>') : ''}${id === 'workshops' ? '<a class="more" href="/workshops/">See workshops &rarr;</a>' : ''}</div>
+        <div class="panel-text"><h3>${title}</h3><p>${d}</p>${tags ? `<p class="who">${tags}</p>` : ''}${id === 'workshops' ? bonus(`<p class="panel-bonus">${t('Limited time: Full Access includes one free class.', 'Por tiempo limitado: Full Access incluye una clase gratis.')}</p>`) : ''}${id === 'workshops' ? `<a class="more" href="/workshops/">${t('See workshops', 'Ver talleres')} &rarr;</a>` : ''}</div>
       </div>`).join('')}</div>
     </div>
   </div>
 </section>
 
-<section id="pricing" class="sec pricing">
+${SHOW_STARTER ? `<section id="pricing" class="sec pricing">
   <div class="wrap">
-    <h2 class="giant">${lines('Choose your <em>membership</em>')}</h2>
+    <h2 class="giant">${lines(t('Choose your <em>membership</em>', 'Elige tu <em>membresía</em>'))}</h2>
     <div class="plans">
       <article class="plan full" aria-labelledby="p-full">
-        <div class="pass" data-tilt><img src="/assets/fx/pass-full.webp" width="720" height="960" loading="lazy" decoding="async" alt="Black Full Access card with orange detailing"></div>
+        <div class="pass" data-tilt><img src="/assets/fx/pass-full.webp" width="720" height="960" loading="lazy" decoding="async" alt="${t('Black Full Access card with orange detailing', 'Tarjeta negra de Full Access con detalles naranja')}"></div>
         <div class="plan-body">
-          <p class="plan-top"><span class="plan-name" id="p-full">Full Access</span><span class="best">Best value</span></p>
+          <p class="plan-top"><span class="plan-name" id="p-full">Full Access</span><span class="best">${t('Best value', 'Mejor valor')}</span></p>
           <p class="price">$299.99</p>
-          <p class="term">USD one-time payment, plus taxes and fees</p>
-          <p class="pitch">Unlock everything immediately.</p>
-          ${bonus('<p class="bonus-box"><b>Limited-time bonus</b> Get a free class when you join with Full Access.</p>')}
-          <ul class="yes">${['Everything included in Starter Access', 'Immediate access to the complete course', 'Full private Discord community', 'All membership calls channels', 'Educational resources', 'Lifetime access to core lessons', ...(FREE ? ['One free class for a limited time'] : [])].map((x) => `<li><span>${x}</span></li>`).join('')}</ul>
-          <div class="plan-cta">${join('pricing', 'Get Full Access')}
+          <p class="term">${t('USD one-time payment, plus taxes and fees', 'USD en un solo pago, más impuestos y cargos')}</p>
+          <p class="pitch">${t('Unlock everything immediately.', 'Desbloquea todo de inmediato.')}</p>
+          ${bonus(`<p class="bonus-box"><b>${t('Limited-time bonus', 'Bono por tiempo limitado')}</b> ${t('Get a free class when you join with Full Access.', 'Recibe una clase gratis al unirte con Full Access.')}</p>`)}
+          <ul class="yes">${planFeatures([t('Everything included in Starter Access', 'Todo lo incluido en Starter Access'), t('Immediate access to the complete course', 'Acceso inmediato al curso completo')]).map((x) => `<li><span>${x}</span></li>`).join('')}</ul>
+          <div class="plan-cta">${join('pricing')}
           ${ask('pricing')}
-          <p class="plan-fine">One payment. No recurring membership fees.</p></div>
+          <p class="plan-fine">${t('One payment. No recurring membership fees.', 'Un solo pago. Sin cuotas recurrentes de membresía.')}</p></div>
         </div>
       </article>
       <article class="plan calls-plan" id="access-calls" aria-labelledby="p-calls">
-        <div class="pass" data-tilt><img src="/assets/fx/pass-calls.webp" width="720" height="960" loading="lazy" decoding="async" alt="Silver Starter Access card"></div>
+        <div class="pass" data-tilt><img src="/assets/fx/pass-calls.webp" width="720" height="960" loading="lazy" decoding="async" alt="${t('Silver Starter Access card', 'Tarjeta plateada de Starter Access')}"></div>
         <div class="plan-body">
           <p class="plan-top"><span class="plan-name" id="p-calls">Starter Access</span></p>
           <p class="price">$99.99</p>
-          <p class="term">Every 14 days</p>
-          <p class="pitch">Learn progressively.</p>
-          <ul class="yes"><li><span>Access to our calls channels</span></li><li><span>Progressive access to course lessons</span></li><li><span>A new lesson every two weeks</span></li><li><span>Access to student questions and support</span></li></ul>
-          <ul class="no" aria-label="Not included"><li>No full Discord community, general chat, Yap or giveaways</li></ul>
+          <p class="term">${t('Every 14 days', 'Cada 14 días')}</p>
+          <p class="pitch">${t('Learn progressively.', 'Aprende poco a poco.')}</p>
+          <ul class="yes">${[t('Access to our calls channels', 'Acceso a nuestros canales de calls'), t('Progressive access to course lessons', 'Acceso progresivo a las lecciones del curso'), t('A new lesson every two weeks', 'Una lección nueva cada dos semanas'), t('Access to student questions and support', 'Acceso a preguntas y soporte para estudiantes')].map((x) => `<li><span>${x}</span></li>`).join('')}</ul>
+          <ul class="no" aria-label="${t('Not included', 'No incluido')}"><li>${t('No full Discord community, general chat, Yap or giveaways', 'Sin la comunidad completa de Discord, chat general, Yap ni sorteos')}</li></ul>
           <div class="plan-cta">${starter('pricing_calls')}
-          <p class="plan-fine">Unlock a new lesson every two weeks as your membership renews. $99.99 recurs every 14 days until canceled. To cancel, ${support('Cancel Starter Access', 'message our team')}.</p></div>
+          <p class="plan-fine">${t(`Unlock a new lesson every two weeks as your membership renews. $99.99 recurs every 14 days until canceled. To cancel, ${support('Cancel Starter Access', 'message our team')}.`, `Desbloquea una lección nueva cada dos semanas cuando se renueva tu membresía. Los $99.99 se cobran cada 14 días hasta que canceles. Para cancelar, ${support('Cancel Starter Access', 'escribe a nuestro equipo')}.`)}</p></div>
         </div>
       </article>
     </div>
     <table class="compare">
-      <caption><span class="wide-only">Side by side</span><span class="phone-only">What&rsquo;s different</span></caption>
-      <thead><tr><th scope="col"><span class="sr">What you get</span></th><th scope="col">Starter</th><th scope="col">Full Access</th></tr></thead>
+      <caption><span class="wide-only">${t('Side by side', 'Lado a lado')}</span><span class="phone-only">${t('What&rsquo;s different', 'Qué cambia')}</span></caption>
+      <thead><tr><th scope="col"><span class="sr">${t('What you get', 'Qué incluye')}</span></th><th scope="col">Starter</th><th scope="col">Full Access</th></tr></thead>
       <tbody>
-        <tr class="same"><th scope="row">Calls channels</th><td>Yes</td><td>Yes</td></tr>
-        <tr class="same"><th scope="row">Student questions and support</th><td>Yes</td><td>Yes</td></tr>
-        <tr><th scope="row">Course lessons</th><td>One every 2 weeks</td><td>All at once</td></tr>
-        <tr><th scope="row">Full community, general chat, Yap, giveaways</th><td class="none">No</td><td>Yes</td></tr>
-        ${bonus('<tr><th scope="row">Free class (limited time)</th><td class="none">No</td><td>Yes</td></tr>')}
-        <tr><th scope="row">You pay</th><td>$99.99 every 14 days</td><td>$299.99 once</td></tr>
+        <tr class="same"><th scope="row">${t('Calls channels', 'Canales de calls')}</th><td>${t('Yes', 'Sí')}</td><td>${t('Yes', 'Sí')}</td></tr>
+        <tr class="same"><th scope="row">${t('Student questions and support', 'Preguntas y soporte para estudiantes')}</th><td>${t('Yes', 'Sí')}</td><td>${t('Yes', 'Sí')}</td></tr>
+        <tr><th scope="row">${t('Course lessons', 'Lecciones del curso')}</th><td>${t('One every 2 weeks', 'Una cada 2 semanas')}</td><td>${t('All at once', 'Todas de una vez')}</td></tr>
+        <tr><th scope="row">${t('Full community, general chat, Yap, giveaways', 'Comunidad completa, chat general, Yap, sorteos')}</th><td class="none">No</td><td>${t('Yes', 'Sí')}</td></tr>
+        ${bonus(`<tr><th scope="row">${t('Free class (limited time)', 'Clase gratis (tiempo limitado)')}</th><td class="none">No</td><td>${t('Yes', 'Sí')}</td></tr>`)}
+        <tr><th scope="row">${t('You pay', 'Pagas')}</th><td>${t('$99.99 every 14 days', '$99.99 cada 14 días')}</td><td>${t('$299.99 once', '$299.99 una vez')}</td></tr>
       </tbody>
     </table>
-    <p class="fineprint">Taxes and fees are added at checkout. Trading memecoins is high risk and you can lose what you put in. Workshops and private mentorship are separate purchases.</p>
+    <p class="fineprint">${fineprint}</p>
   </div>
 </section>
 
+` : `<section id="pricing" class="sec pricing solo">
+  <div class="wrap">
+    <h2 class="giant">${lines(t('Get <em>Full Access</em>', 'Obtén <em>Full Access</em>'))}</h2>
+    <article class="plan full offer" aria-labelledby="p-full">
+      <div class="offer-buy">
+        <p class="plan-top"><span class="plan-name" id="p-full">Full Access</span></p>
+        <p class="price">$299.99</p>
+        <p class="term">${t('USD one-time payment, plus taxes and fees', 'USD en un solo pago, más impuestos y cargos')}</p>
+        ${bonus(`<p class="bonus-box"><b>${t('Limited-time bonus', 'Bono por tiempo limitado')}</b> ${t('Get a free class when you join with Full Access.', 'Recibe una clase gratis al unirte con Full Access.')}</p>`)}
+        <div class="plan-cta">${join('pricing')}
+        ${ask('pricing')}
+        <p class="plan-fine">${t('One payment. No recurring membership fees.', 'Un solo pago. Sin cuotas recurrentes de membresía.')}</p></div>
+      </div>
+      <ul class="yes">${planFeatures([t('Immediate access to the complete course', 'Acceso inmediato al curso completo')]).map((x) => `<li><span>${x}</span></li>`).join('')}</ul>
+    </article>
+    <p class="fineprint">${fineprint}</p>
+  </div>
+</section>
+
+`}
 <section id="trenches" class="sec trenches">
   <div class="wrap">
     <div class="head-row">
-      <h2 class="giant">${lines('Inside the <em>trenches</em>')}</h2>
+      <h2 class="giant">${lines(t('Inside the <em>trenches</em>', 'Dentro de las <em>trincheras</em>'))}</h2>
       <div class="rail-controls">
-        <button type="button" data-step="-1" aria-label="Previous card">&larr;</button>
-        <button type="button" id="rail-pause" aria-pressed="false">Pause</button>
-        <button type="button" data-step="1" aria-label="Next card">&rarr;</button>
+        <button type="button" data-step="-1" aria-label="${t('Previous card', 'Tarjeta anterior')}">&larr;</button>
+        <button type="button" id="rail-pause" aria-pressed="false">${t('Pause', 'Pausar')}</button>
+        <button type="button" data-step="1" aria-label="${t('Next card', 'Tarjeta siguiente')}">&rarr;</button>
       </div>
     </div>
-    <p class="lead">Past calls from the server. Tap a card to look closer.</p>
+    <p class="lead">${t('Past calls from the server. Tap a card to look closer.', 'Calls anteriores del servidor. Toca una tarjeta para verla de cerca.')}</p>
   </div>
-  <div class="rail" id="rail" tabindex="0" role="group" aria-label="Past call cards">${rail}</div>
+  <div class="rail" id="rail" tabindex="0" role="group" aria-label="${t('Past call cards', 'Tarjetas de calls anteriores')}">${rail}</div>
   <div class="wrap">
-    <p class="risk">Each number is how far the token moved after the call, tracked by Phanes. It is not member profit and says nothing about the next one. Most memecoins lose value.</p>
+    <p class="risk">${t('Each number is how far the token moved after the call, tracked by Phanes. It is not member profit and says nothing about the next one. Most memecoins lose value.', 'Cada número es cuánto se movió el token después de la call, según Phanes. No es ganancia de los miembros y no dice nada sobre la próxima. La mayoría de las memecoins pierden valor.')}</p>
     <div class="how">
       <div>
-        <h3 class="sub">How a call works</h3>
-        <ol class="flow"><li>We find it.</li><li>We research it.</li><li>We share it with the community.</li><li>We follow what happens next.</li></ol>
+        <h3 class="sub">${t('How a call works', 'Cómo funciona una call')}</h3>
+        <ol class="flow">${[t('We find it.', 'La encontramos.'), t('We research it.', 'La investigamos.'), t('We share it with the community.', 'La compartimos con la comunidad.'), t('We follow what happens next.', 'Seguimos lo que pasa después.')].map((x) => `<li>${x}</li>`).join('')}</ol>
       </div>
       <figure class="example">
-        <button type="button" ${view(CALLS[0])} aria-label="Open the $SCAM call card"><img src="/assets/img/call-scam-880.jpg" width="880" height="495" loading="lazy" decoding="async" alt="Phanes call card for $SCAM"></button>
+        <button type="button" ${view(CALLS[0])} aria-label="${t('Open the $SCAM call card', 'Abrir la tarjeta de la call de $SCAM')}"><img src="/assets/img/call-scam-880.jpg" width="880" height="495" loading="lazy" decoding="async" alt="${t('Phanes call card for $SCAM', 'Tarjeta de call de Phanes para $SCAM')}"></button>
         <figcaption>
-          <p class="example-h">One past call: $SCAM</p>
-          <dl><div><dt>Posted by</dt><dd>AVOID.CHRIS</dd></div><div><dt>Market cap at call</dt><dd>42.4K</dd></div><div><dt>Card reads</dt><dd>383X after 1d 3h</dd></div></dl>
-          <p class="note">A past example picked because it moved. Most don&rsquo;t do this.</p>
+          <p class="example-h">${t('One past call: $SCAM', 'Una call anterior: $SCAM')}</p>
+          <dl><div><dt>${t('Posted by', 'Publicada por')}</dt><dd>AVOID.CHRIS</dd></div><div><dt>${t('Market cap at call', 'Capitalización al llamar')}</dt><dd>42.4K</dd></div><div><dt>${t('Card reads', 'La tarjeta marca')}</dt><dd>383X ${t('after', 'tras')} 1d 3h</dd></div></dl>
+          <p class="note">${t('A past example picked because it moved. Most don&rsquo;t do this.', 'Un ejemplo pasado elegido porque se movió. La mayoría no hace esto.')}</p>
         </figcaption>
       </figure>
     </div>
@@ -253,23 +326,23 @@ ${read('styles.css')}</style>
 
 <section id="members" class="sec members">
   <div class="wrap">
-    <h2 class="giant">${lines('The <em>community</em>')}</h2>
+    <h2 class="giant">${lines(t('The <em>community</em>', 'La <em>comunidad</em>'))}</h2>
     <div class="community">
-      <figure class="photo"><img src="/assets/img/founder.jpg" width="900" height="1200" loading="lazy" decoding="async" alt="Chepeex, founder of Trader U, at a gas station at night"><figcaption>Chepeex, founder</figcaption></figure>
+      <figure class="photo"><img src="/assets/img/founder.jpg" width="900" height="1200" loading="lazy" decoding="async" alt="${t('Chepeex, founder of Trader U, at a gas station at night', 'Chepeex, fundador de Trader U, en una gasolinera de noche')}"><figcaption>${t('Chepeex, founder', 'Chepeex, fundador')}</figcaption></figure>
       <div class="film">
-        ${player({ id: 'intro', file: '/assets/video/intro.mp4', captions: '/assets/video/intro.vtt', poster: '/assets/img/intro-poster.jpg', label: 'Trader U introduction, 16 seconds', shape: 'wide' })}
-        <p class="lead">Lessons, student chat, student help and people talking about the market. Nobody trades for you.</p>
+        ${player({ id: 'intro', file: '/assets/video/intro.mp4', captions: '/assets/video/intro.vtt', poster: '/assets/img/intro-poster.jpg', label: t('Trader U introduction, 16 seconds', 'Presentación de Trader U, 16 segundos'), shape: 'wide' })}
+        <p class="lead">${t('Lessons, student chat, student help and people talking about the market. Nobody trades for you.', 'Lecciones, chat de estudiantes, ayuda para estudiantes y gente hablando del mercado. Nadie opera por ti.')}</p>
       </div>
     </div>
-    <h2 class="giant hear">${lines('Hear from <em>our members.</em>')}</h2>
+    <h2 class="giant hear">${lines(t('Hear from <em>our members.</em>', 'Escucha a <em>nuestros miembros.</em>'))}</h2>
     <div class="videos">${member(1)}${member(2)}</div>
-    <p class="risk">Individual experiences, not typical results. Trading memecoins is high risk and you can lose what you put in.</p>
+    <p class="risk">${t('Individual experiences, not typical results. Trading memecoins is high risk and you can lose what you put in.', 'Experiencias individuales, no resultados típicos. Operar con memecoins es de alto riesgo y puedes perder lo que pongas.')}</p>
   </div>
 </section>
 
 <section id="faq" class="sec faq">
   <div class="wrap faq-grid">
-    <header><h2 class="giant">${lines('FAQ')}</h2><p class="lead">Still stuck? Send us a message and we&rsquo;ll email you back.</p></header>
+    <header><h2 class="giant">${lines(t('FAQ', 'Preguntas'))}</h2><p class="lead">${t('Still stuck? Send us a message and we&rsquo;ll email you back.', '¿Sigues con dudas? Envíanos un mensaje y te respondemos por correo.')}</p></header>
     <div class="qa">${FAQ.map(([q, a]) => `<details class="faq-item"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
   </div>
 </section>
@@ -277,12 +350,12 @@ ${read('styles.css')}</style>
 <section id="join" class="sec final">
   <div class="wrap">
     <div class="coin" data-coin aria-hidden="true"><img src="/assets/fx/coin.webp" width="640" height="640" loading="lazy" decoding="async" alt=""><canvas width="260" height="260" data-sheet="/assets/fx/coin-sheet.webp"></canvas></div>
-    <h2 class="giant">${lines('Join Trader U <em>3.0</em>')}</h2>
-    ${bonus('<p class="bonus-line"><b>Join today.</b> Get your first class free with Full Access.</p>')}
-    ${join('final', 'Get Full Access', false)}
-    <p class="buy-price">${PRICE_LINE}</p>
+    <h2 class="giant">${lines(t('Join Trader U <em>3.0</em>', 'Únete a Trader U <em>3.0</em>'))}</h2>
+    ${bonus(`<p class="bonus-line"><b>${t('Join today.', 'Únete hoy.')}</b> ${t('Get your first class free with Full Access.', 'Recibe tu primera clase gratis con Full Access.')}</p>`)}
+    ${join('final', undefined, false)}
+    <p class="buy-price">${priceLine()}</p>
     ${ask('final')}
-    ${bonus('<p class="final-fine">Free class is a limited-time bonus.</p>')}
+    ${bonus(`<p class="final-fine">${t('Free class is a limited-time bonus.', 'La clase gratis es un bono por tiempo limitado.')}</p>`)}
   </div>
 </section>
 </main>
@@ -290,43 +363,47 @@ ${read('styles.css')}</style>
 <footer>
   <div class="wrap">
     <div class="foot"><span class="brand">${brandMark}</span>
-      <nav aria-label="Legal"><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a><a href="refund.html">Refund Policy</a><a href="eula.html">EULA</a><a href="#support" class="js-open-help foot-support">Contact Support</a></nav></div>
-    <p class="legal">${read('partials/legal.html')}</p>
+      <nav aria-label="${t('Legal', 'Legal')}"><a href="/terms.html">${t('Terms of Service', 'Términos (en inglés)')}</a><a href="/privacy.html">${t('Privacy Policy', 'Privacidad (en inglés)')}</a><a href="/refund.html">${t('Refund Policy', 'Reembolsos (en inglés)')}</a><a href="/eula.html">${t('EULA', 'EULA (en inglés)')}</a><a href="#support" class="js-open-help foot-support">${t('Contact Support', 'Contactar a soporte')}</a></nav></div>
+    <p class="legal">${t(read('partials/legal.html'), '© 2026 Trader U. Operar con memecoins implica un riesgo considerable. La mayoría de las memecoins pierden valor y puedes perder todo el dinero que uses en una operación. Los resultados pasados no indican resultados futuros. Trader U ofrece contenido educativo y no da asesoría financiera, de inversión, legal ni fiscal. Nunca arriesgues más de lo que puedas perder.')}</p>
   </div>
 </footer>
 
-<div class="sticky" id="sticky"><a href="/checkout" class="btn btn-go" data-cta="sticky" data-plan="full" data-value="299.99"><span>Get Full Access</span><span><b>$299.99</b> <i aria-hidden="true">&rarr;</i></span></a></div>
+<div class="sticky" id="sticky"><a href="/checkout" class="btn btn-go" data-cta="sticky" data-plan="full" data-value="299.99"><span>${t('Get Full Access', 'Obtener Full Access')}</span><span><b>$299.99</b> <i aria-hidden="true">&rarr;</i></span></a></div>
 
-<button id="live-help-btn" type="button" aria-haspopup="dialog" aria-controls="help-modal" aria-label="Contact Support" class="live-help">
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Contact Support</span>
+<button id="live-help-btn" type="button" aria-haspopup="dialog" aria-controls="help-modal" aria-label="${t('Contact Support', 'Contactar a soporte')}" class="live-help">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>${t('Contact Support', 'Contactar a soporte')}</span>
 </button>
 
-<dialog id="viewer" aria-label="Full screen viewer">
-  <button type="button" data-close aria-label="Close">&#10005;</button>
+<dialog id="viewer" aria-label="${t('Full screen viewer', 'Visor a pantalla completa')}">
+  <button type="button" data-close aria-label="${t('Close', 'Cerrar')}">&#10005;</button>
   <div class="viewer-body"></div>
   <p class="viewer-cap"></p>
 </dialog>
 
-<dialog id="promo" aria-labelledby="promo-h"${STARTER_OPEN ? '' : ' data-off'}>
-  <button type="button" class="promo-x" data-close aria-label="Close">&#10005;</button>
-  <div class="promo-art"><img data-src="/assets/fx/pass-calls.webp" alt="Silver Starter Access card" width="720" height="960"></div>
+${duo(`<dialog id="promo" aria-labelledby="promo-h"${STARTER_OPEN ? '' : ' data-off'}>
+  <button type="button" class="promo-x" data-close aria-label="${t('Close', 'Cerrar')}">&#10005;</button>
+  <div class="promo-art"><img data-src="/assets/fx/pass-calls.webp" alt="${t('Silver Starter Access card', 'Tarjeta plateada de Starter Access')}" width="720" height="960"></div>
   <div class="promo-body">
-    <h2 id="promo-h">Start with <em>Trader U.</em></h2>
-    <p class="promo-price"><b>$99.99</b><span>Every 14 days</span></p>
-    <p class="promo-copy">Get access to our calls, ask questions and unlock new lessons as you go.</p>
+    <h2 id="promo-h">${t('Start with <em>Trader U.</em>', 'Empieza con <em>Trader U.</em>')}</h2>
+    <p class="promo-price"><b>$99.99</b><span>${t('Every 14 days', 'Cada 14 días')}</span></p>
+    <p class="promo-copy">${t('Get access to our calls, ask questions and unlock new lessons as you go.', 'Accede a nuestras calls, haz preguntas y desbloquea lecciones nuevas a medida que avanzas.')}</p>
     ${starter('popup', 'btn btn-go')}
-    <a href="#pricing" class="btn btn-line" data-close data-track="popup_view_full"><span>Get Full Access <i aria-hidden="true">&mdash;</i> <b>$299.99</b></span></a>
-    <p class="promo-fine">$99.99 recurs every 14 days until canceled. To cancel, message our team.</p>
+    <a href="#pricing" class="btn btn-line" data-close data-track="popup_view_full"><span>${t('Get Full Access', 'Obtener Full Access')} <i aria-hidden="true">&mdash;</i> <b>$299.99</b></span></a>
+    <p class="promo-fine">${t('$99.99 recurs every 14 days until canceled. To cancel, message our team.', 'Los $99.99 se cobran cada 14 días hasta que canceles. Para cancelar, escribe a nuestro equipo.')}</p>
   </div>
-</dialog>
+</dialog>`)}
 
-${read('partials/support-modal.html')}${read('partials/support.js.html')}
+${partial('partials/support-modal.html')}${partial('partials/support.js.html')}
 <script>
-${read('app.js')}</script>
+${ES ? ES_PARTS.reduce((s, [a, b]) => s.split(a).join(b), read('app.js')) : read('app.js')}</script>
 </body>
 </html>
 `;
-writeFileSync(root + 'index.html', page);
+}
+writeFileSync(root + 'index.html', pageFor('en'));
+mkdirSync(root + 'es', { recursive: true });
+writeFileSync(root + 'es/index.html', pageFor('es'));
+ES = false;
 
 mkdirSync(root + 'join', { recursive: true });
 writeFileSync(root + 'join/index.html', joinPage({ css: read('styles.css'), bonus }));
@@ -391,4 +468,4 @@ writeFileSync(root + 'starter-welcome/index.html', notePage('Set up Starter Acce
 <a class="go" href="https://whop.com/@me/settings/external-accounts/" target="_blank" rel="noopener">1. Connect Discord</a>
 ${config.discordInvite ? `<a class="go" href="${config.discordInvite}" target="_blank" rel="noopener">2. Join the server</a>` : ''}
 <a href="/#support">Contact support</a>`));
-console.log('index.html', page.length);
+console.log('built index.html and es/index.html');

@@ -2,7 +2,7 @@
 //
 // Serves the static site through the ASSETS binding and handles /checkout
 // server-side. wrangler.toml run_worker_first lists the only paths that come
-// through this fetch handler (checkout, support, video); everything else is
+// through this fetch handler (home page language, checkout, support, video); everything else is
 // served directly from static assets.
 //
 // /checkout is an uncached 302 redirect to the one Full Access checkout
@@ -152,6 +152,11 @@ async function handleVideo(request, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    // The Spanish home page is es/index.html, shown at /?lang=es so the language switch keeps one address.
+    if (url.pathname === "/" && url.searchParams.get("lang") === "es" && (request.method === "GET" || request.method === "HEAD")) {
+      return env.ASSETS.fetch(new Request(new URL("/es/", url), request));
+    }
 
     if (url.pathname === "/checkout" || url.pathname === "/checkout/") {
       return handleCheckout(request, env);
