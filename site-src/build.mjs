@@ -5,6 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import config from './config.mjs';
 import { joinPage } from './join.mjs';
+import { pixelHead } from '../src/pixel.js';
 
 const src = fileURLToPath(new URL('.', import.meta.url));
 const root = src + '../';
@@ -31,7 +32,7 @@ const starter = (loc, cls = 'btn btn-line') =>
     : `<span class="btn btn-line btn-wait"><span>${t('Opening soon', 'Pronto disponible')}</span></span>`;
 const support = (topic, label) => `<a href="#support" class="js-open-help" data-topic="${topic}">${label ?? t('Contact Support', 'Contactar a soporte')}</a>`;
 const join = (loc, label, price = true) =>
-  `<a href="/checkout" class="btn btn-go" data-cta="${loc}" data-plan="full" data-value="299.99" data-magnet><span>${label ?? t('Get Full Access', 'Obtener Full Access')}${price ? ` <i aria-hidden="true">&mdash;</i> <b>${PRICE.full}</b>` : ''}</span></a>`;
+  `<a href="/checkout" data-checkout class="btn btn-go" data-cta="${loc}" data-plan="full" data-value="299.99" data-magnet><span>${label ?? t('Get Full Access', 'Obtener Full Access')}${price ? ` <i aria-hidden="true">&mdash;</i> <b>${PRICE.full}</b>` : ''}</span></a>`;
 const priceLine = () => `<b>${PRICE.full} USD</b> ${t('one-time payment, plus taxes and fees', 'en un solo pago, más impuestos y cargos')}`;
 /* the second option, for people with questions: always directly under a buy button and its price */
 const ask = (loc) => `<p class="ask">${t('Have questions before you join?', '¿Tienes preguntas antes de unirte?')} <a href="https://calendly.com/dotcomjayy/new-meeting" data-track="book_call" data-loc="${loc}">${t('Book a call to learn more', 'Agenda una llamada para saber más')}</a></p>`;
@@ -149,6 +150,7 @@ function pageFor(loc) {
 <html lang="${loc}">
 <head>
 <meta charset="utf-8">
+${pixelHead()}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${t('Trader U 3.0 | Memecoin Course and Community', 'Trader U 3.0 | Curso y comunidad de memecoins')}</title>
 <meta name="description" content="${DESC}">
@@ -181,7 +183,7 @@ ${read('styles.css')}</style>
     <div class="nav-links">${NAV.map(([h, x]) => `<a href="${h}">${x}</a>`).join('')}</div>
     <div class="nav-right">
       ${langSwitch('lang-nav')}
-      <a href="/checkout" class="btn btn-go btn-sm" data-cta="nav" data-plan="full" data-value="299.99"><span>${t('Join', 'Unirme')} <i aria-hidden="true">&mdash;</i> <b>$299.99</b></span></a>
+      <a href="/checkout" data-checkout class="btn btn-go btn-sm" data-cta="nav" data-plan="full" data-value="299.99"><span>${t('Join', 'Unirme')} <i aria-hidden="true">&mdash;</i> <b>$299.99</b></span></a>
       <button id="burger" class="burger" type="button" aria-label="${t('Open menu', 'Abrir menú')}" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
     </div>
   </div>
@@ -368,7 +370,7 @@ ${SHOW_STARTER ? `<section id="pricing" class="sec pricing">
   </div>
 </footer>
 
-<div class="sticky" id="sticky"><a href="/checkout" class="btn btn-go" data-cta="sticky" data-plan="full" data-value="299.99"><span>${t('Get Full Access', 'Obtener Full Access')}</span><span><b>$299.99</b> <i aria-hidden="true">&rarr;</i></span></a></div>
+<div class="sticky" id="sticky"><a href="/checkout" data-checkout class="btn btn-go" data-cta="sticky" data-plan="full" data-value="299.99"><span>${t('Get Full Access', 'Obtener Full Access')}</span><span><b>$299.99</b> <i aria-hidden="true">&rarr;</i></span></a></div>
 
 <button id="live-help-btn" type="button" aria-haspopup="dialog" aria-controls="help-modal" aria-label="${t('Contact Support', 'Contactar a soporte')}" class="live-help">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>${t('Contact Support', 'Contactar a soporte')}</span>
@@ -411,7 +413,9 @@ writeFileSync(root + 'join/index.html', joinPage({ css: read('styles.css'), bonu
 /* where Calendly sends someone after they finish booking */
 mkdirSync(root + 'call-booked', { recursive: true });
 writeFileSync(root + 'call-booked/index.html', `<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<html lang="en"><head><meta charset="utf-8">
+${pixelHead()}
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#070708"><title>Your call is booked | Trader U</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
@@ -432,13 +436,29 @@ a{display:block;max-width:420px;margin:0 auto;padding:18px;font-weight:700;lette
 <track kind="captions" src="/assets/video/intro.vtt" srclang="en" label="English" default>
 </video>
 <p class="ready">Ready to get started now?</p>
-<a href="/checkout">Get Full Access</a>
-</main></body></html>
+<a href="/checkout" data-checkout>Get Full Access</a>
+</main>
+<script>
+/* A booking counts only when Calendly sends the booker here with their details ("Pass event details to your
+   redirected page"). Opening this page directly, or refreshing it, can never report one: the booking's own ID
+   is the event ID and is remembered in this browser. */
+(function () {
+  var q = new URLSearchParams(location.search), id = q.get('invitee_uuid') || '', email = (q.get('invitee_email') || '').trim();
+  if (!/^[0-9a-f-]{8,64}$/i.test(id) || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || !window.whop) return;
+  var seen = 'tu_scheduled_' + id;
+  try { if (localStorage.getItem(seen)) return; } catch (e) {}
+  whop.track('schedule', { event_id: 'cal_' + id, email: email, name: (q.get('invitee_full_name') || '').trim() || undefined });
+  try { localStorage.setItem(seen, '1'); } catch (e) {}
+})();
+</script>
+</body></html>
 `);
 
 /* plain standalone pages buyers land on after paying */
 const notePage = (title, body) => `<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<html lang="en"><head><meta charset="utf-8">
+${pixelHead()}
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#070708"><title>${title} | Trader U</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
@@ -468,4 +488,15 @@ writeFileSync(root + 'starter-welcome/index.html', notePage('Set up Starter Acce
 <a class="go" href="https://whop.com/@me/settings/external-accounts/" target="_blank" rel="noopener">1. Connect Discord</a>
 ${config.discordInvite ? `<a class="go" href="${config.discordInvite}" target="_blank" rel="noopener">2. Join the server</a>` : ''}
 <a href="/#support">Contact support</a>`));
+/* the older hand-written pages get the same pixel; it is replaced in place on every build, never doubled */
+const OLD_PAGES = ['1-on-1', 'free-access', 'test-your-skills', 'tys', 'workshops', 'workshops/after-purchase', 'careers', 'careers/video-editor'].map((p) => p + '/index.html').concat(['privacy.html', 'terms.html', 'refund.html', 'eula.html']);
+for (const page of OLD_PAGES) {
+  let html = readFileSync(root + page, 'utf8');
+  html = html.replace(/<!-- whop-pixel -->[\s\S]*?<!-- \/whop-pixel -->\n?/, '');
+  /* after the charset tag, which must stay within the first 1024 bytes */
+  const m = /<meta[^>]*charset[^>]*>/i.exec(html) || /<head>/.exec(html);
+  if (!m) throw new Error('no <head> in ' + page);
+  const at = m.index + m[0].length;
+  writeFileSync(root + page, html.slice(0, at) + '\n' + pixelHead() + html.slice(at));
+}
 console.log('built index.html and es/index.html');

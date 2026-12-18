@@ -127,7 +127,7 @@ check('failure shows an error and keeps the message', await c.ev(`!document.getE
 if (cancelLink) check('Contact Support link carries the cancellation topic', await c.ev(`__sent.at(-1).help_topic`) === 'Cancel Starter Access' && /Cancel Starter/.test(await c.ev(`__sent.at(-1).subject`)));
 else check('Starter is hidden from the homepage', await c.ev(`!/starter|opening soon|checkout\\/calls|\\$99\\.99(?!\\d)|every 14 days/i.test(document.documentElement.innerHTML.replace(/<(style|script)[\\s\\S]*?<\\/\\1>/g,''))`));
 await c.ev(`document.getElementById('help-modal-close').click()`);
-await c.ev(`document.addEventListener('click',e=>{if(e.target.closest('a[href^="/checkout"]'))e.preventDefault()},true)`);
+await c.ev(`document.addEventListener('click',e=>{if(e.target.closest('a[href^="/checkout"],a[data-checkout]'))e.preventDefault()},true)`);
 // Starter is on sale only when its switch was on at build time; both states are checked
 const starterOpen = await c.ev(`!!document.querySelector('.calls-plan a.btn')`);
 console.log(`     Starter checkout on the page: ${starterOpen ? 'open' : 'not open'}`);
@@ -136,8 +136,8 @@ const ev = await c.ev(`JSON.stringify(window.dataLayer.filter(e=>e.event==='chec
 check('checkout events carry plan and value', ev === (starterOpen ? '[["pricing","full",299.99],["pricing_calls","calls",99.99]]' : '[["pricing","full",299.99]]'), ev);
 check('hero is headline, one sentence, one button that scrolls to Full Access', await c.ev(`(()=>{const h=document.querySelector('.hero-copy');const b=h.querySelectorAll('a,button');const t=h.innerText.replace(/\\s+/g,' ').trim();return b.length===1&&b[0].getAttribute('href')==='#pricing'&&b[0].textContent.trim()==="See what\u2019s included"&&t.toLowerCase()==="learn how to trade. learn to trade memecoins with the trader u community. see what\u2019s included"&&!/299|payment|free class|questions|3\\.0/i.test(t)&&!document.querySelector('.hero .lockup,.hero .kicker,.hero .ask,.hero .buy-price')})()`));
 check('headline: last word is orange', await c.ev(`(()=>{const e=document.querySelector('.hero h1 em');return !!e&&getComputedStyle(e).color!==getComputedStyle(document.querySelector('.hero h1 .line>span')).color})()`));
-const links = await c.ev(`JSON.stringify([...document.querySelectorAll('a[href^="/checkout"]')].map(a=>[a.dataset.cta,a.getAttribute('href'),a.target]))`);
-check('each checkout link matches its plan', JSON.parse(links).every(([k, h, t]) => !t && h === (['pricing_calls', 'popup'].includes(k) ? '/checkout/calls' : '/checkout')), links);
+const links = await c.ev(`JSON.stringify([...document.querySelectorAll('a[href^="/checkout"],a[data-checkout]')].map(a=>[a.dataset.cta,a.getAttribute('href'),a.target]))`);
+check('each checkout link matches its plan', JSON.parse(links).every(([k, h, t]) => !t && (['pricing_calls', 'popup'].includes(k) ? h === '/checkout/calls' : h === '/checkout' || h === 'https://whop.com/checkout/plan_ZGMrESSXs8qbw?a=dotcomjay')), links);
 check('no stale prices', await c.ev(`(()=>{const t=document.body.innerText+(document.getElementById('promo')?.textContent||'');return !/\\$99(?!\\.99)|\\$499|\\$697|15% off|100X code/i.test(t)})()`));
 
 // ── touch phone: menu, sticky bar, swipe ──

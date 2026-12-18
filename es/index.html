@@ -2,6 +2,21 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<!-- whop-pixel -->
+<script>
+!function(w,d,s,u,n,a,b){if(w[n])return;a=w[n]={q:[],t:+new Date,s:[],o:u,track:function(){a.q.push([+new Date].concat([].slice.call(arguments)))},setScope:function(){a.s=[].slice.call(arguments).filter(function(x){return typeof x==="string"});a.q.push([+new Date,"setScope"].concat(a.s))},scope:function(){var c=[].slice.call(arguments);return{track:function(){a.q.push([+new Date].concat([].slice.call(arguments)).concat([{__scope:c}]))}}}};b=d.createElement(s);b.async=1;b.src=u+"/s.js";d.getElementsByTagName(s)[0].parentNode.insertBefore(b,d.getElementsByTagName(s)[0])}(window,document,"script","https://t.whop.tw","whop");
+whop.setScope("biz_3eVJUF2cOGYU3z");
+whop.track("page");
+(function(){var K=/^(utm_[a-z_]+|fbclid|ttclid|gclid|wbraid|gbraid|msclkid|twclid)$/i;
+function go(){var s=new URLSearchParams(location.search),keep=[];
+s.forEach(function(v,k){if(K.test(k)&&v&&v.length<=512)keep.push([k,v])});
+if(!keep.length)return;
+document.querySelectorAll('a[data-checkout]').forEach(function(a){var u;try{u=new URL(a.href,location.href)}catch(e){return}
+if(!/^(www\.)?whop\.com$/i.test(u.hostname))return;
+keep.forEach(function(p){if(!u.searchParams.has(p[0]))u.searchParams.set(p[0],p[1])});a.href=u.href})}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();
+</script>
+<!-- /whop-pixel -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Trader U 3.0 | Curso y comunidad de memecoins</title>
 <meta name="description" content="Aprende a encontrar memecoins, investigarlas y manejar tu riesgo con la comunidad de Trader U. Full Access cuesta $299.99 en un solo pago.">
@@ -659,7 +674,7 @@ h1 .line>span{animation:mask .7s cubic-bezier(.16,.9,.2,1) backwards;animation-d
     <div class="nav-links"><a href="#what">Qué incluye</a><a href="#pricing">Precios</a><a href="#trenches">Calls</a><a href="#members">Miembros</a><a href="#faq">FAQ</a></div>
     <div class="nav-right">
       <div class="lang lang-nav" role="group" aria-label="Idioma"><a href="/" hreflang="en" lang="en" data-track="lang_en">EN</a><span aria-hidden="true">/</span><a href="/?lang=es" hreflang="es" lang="es" aria-current="true" data-track="lang_es">ES</a></div>
-      <a href="/checkout" class="btn btn-go btn-sm" data-cta="nav" data-plan="full" data-value="299.99"><span>Unirme <i aria-hidden="true">&mdash;</i> <b>$299.99</b></span></a>
+      <a href="/checkout" data-checkout class="btn btn-go btn-sm" data-cta="nav" data-plan="full" data-value="299.99"><span>Unirme <i aria-hidden="true">&mdash;</i> <b>$299.99</b></span></a>
       <button id="burger" class="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
     </div>
   </div>
@@ -668,7 +683,7 @@ h1 .line>span{animation:mask .7s cubic-bezier(.16,.9,.2,1) backwards;animation-d
   <div class="menu-head"><span class="brand">Trader <b>U</b> <em>3.0</em></span><button type="button" data-close aria-label="Cerrar menú">&#10005;</button></div>
   <div class="menu-links"><a href="#what">Qué incluye</a><a href="#pricing">Precios</a><a href="#trenches">Calls</a><a href="#members">Miembros</a><a href="#faq">FAQ</a></div>
   <div class="lang lang-menu" role="group" aria-label="Idioma"><a href="/" hreflang="en" lang="en" data-track="lang_en">EN</a><span aria-hidden="true">/</span><a href="/?lang=es" hreflang="es" lang="es" aria-current="true" data-track="lang_es">ES</a></div>
-  <a href="/checkout" class="btn btn-go" data-cta="menu" data-plan="full" data-value="299.99" data-magnet><span>Obtener Full Access <i aria-hidden="true">&mdash;</i> <b>$299.99</b></span></a>
+  <a href="/checkout" data-checkout class="btn btn-go" data-cta="menu" data-plan="full" data-value="299.99" data-magnet><span>Obtener Full Access <i aria-hidden="true">&mdash;</i> <b>$299.99</b></span></a>
   <a class="menu-support js-open-help" href="#support">Contactar a soporte</a>
   
 </dialog>
@@ -723,7 +738,7 @@ h1 .line>span{animation:mask .7s cubic-bezier(.16,.9,.2,1) backwards;animation-d
         <p class="price">$299.99</p>
         <p class="term">USD en un solo pago, más impuestos y cargos</p>
         <p class="bonus-box"><b>Bono por tiempo limitado</b> Recibe una clase gratis al unirte con Full Access.</p>
-        <div class="plan-cta"><a href="/checkout" class="btn btn-go" data-cta="pricing" data-plan="full" data-value="299.99" data-magnet><span>Obtener Full Access <i aria-hidden="true">&mdash;</i> <b>$299.99</b></span></a>
+        <div class="plan-cta"><a href="/checkout" data-checkout class="btn btn-go" data-cta="pricing" data-plan="full" data-value="299.99" data-magnet><span>Obtener Full Access <i aria-hidden="true">&mdash;</i> <b>$299.99</b></span></a>
         <p class="ask">¿Tienes preguntas antes de unirte? <a href="https://calendly.com/dotcomjayy/new-meeting" data-track="book_call" data-loc="pricing">Agenda una llamada para saber más</a></p>
         <p class="plan-fine">Un solo pago. Sin cuotas recurrentes de membresía.</p></div>
       </div>
@@ -827,7 +842,7 @@ h1 .line>span{animation:mask .7s cubic-bezier(.16,.9,.2,1) backwards;animation-d
     <div class="coin" data-coin aria-hidden="true"><img src="/assets/fx/coin.webp" width="640" height="640" loading="lazy" decoding="async" alt=""><canvas width="260" height="260" data-sheet="/assets/fx/coin-sheet.webp"></canvas></div>
     <h2 class="giant"><span class="line"><span style="--i:0">Únete a Trader U <em>3.0</em></span></span></h2>
     <p class="bonus-line"><b>Únete hoy.</b> Recibe tu primera clase gratis con Full Access.</p>
-    <a href="/checkout" class="btn btn-go" data-cta="final" data-plan="full" data-value="299.99" data-magnet><span>Obtener Full Access</span></a>
+    <a href="/checkout" data-checkout class="btn btn-go" data-cta="final" data-plan="full" data-value="299.99" data-magnet><span>Obtener Full Access</span></a>
     <p class="buy-price"><b>$299.99 USD</b> en un solo pago, más impuestos y cargos</p>
     <p class="ask">¿Tienes preguntas antes de unirte? <a href="https://calendly.com/dotcomjayy/new-meeting" data-track="book_call" data-loc="final">Agenda una llamada para saber más</a></p>
     <p class="final-fine">La clase gratis es un bono por tiempo limitado.</p>
@@ -843,7 +858,7 @@ h1 .line>span{animation:mask .7s cubic-bezier(.16,.9,.2,1) backwards;animation-d
   </div>
 </footer>
 
-<div class="sticky" id="sticky"><a href="/checkout" class="btn btn-go" data-cta="sticky" data-plan="full" data-value="299.99"><span>Obtener Full Access</span><span><b>$299.99</b> <i aria-hidden="true">&rarr;</i></span></a></div>
+<div class="sticky" id="sticky"><a href="/checkout" data-checkout class="btn btn-go" data-cta="sticky" data-plan="full" data-value="299.99"><span>Obtener Full Access</span><span><b>$299.99</b> <i aria-hidden="true">&rarr;</i></span></a></div>
 
 <button id="live-help-btn" type="button" aria-haspopup="dialog" aria-controls="help-modal" aria-label="Contactar a soporte" class="live-help">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Contactar a soporte</span>
@@ -940,7 +955,7 @@ h1 .line>span{animation:mask .7s cubic-bezier(.16,.9,.2,1) backwards;animation-d
     const modal = $('help-modal'), panel = $('help-modal-panel'), closeBtn = $('help-modal-close');
     const form = $('help-form'), success = $('help-success'), errorMsg = $('help-error');
     const button = $('help-submit-btn'), spinner = $('help-spinner'), label = $('help-submit-label');
-    let lastFocused = null, sending = false, sentKey = '';
+    let lastFocused = null, sending = false, sentKey = '', lead = { key: '', id: '' };
 
     // "@Name", "name" and a pasted profile link all become "@name"
     function handle(value) {
@@ -1030,6 +1045,8 @@ h1 .line>span{animation:mask .7s cubic-bezier(.16,.9,.2,1) backwards;animation-d
         window.setTimeout(() => $('help-done-btn').focus({ preventScroll: true }), 10);
       };
       if (key === sentKey) return done(); // the same message is never sent twice
+      // one ID per message, so a retry of the same message is the same lead
+      if (lead.key !== key) lead = { key: key, id: 'lead_' + (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)) };
 
       sending = true;
       button.disabled = true;
@@ -1044,6 +1061,8 @@ h1 .line>span{animation:mask .7s cubic-bezier(.16,.9,.2,1) backwards;animation-d
         const result = await response.json();
         if (!response.ok || !result.success) throw new Error('rejected');
         sentKey = key;
+        // a lead is counted only once the message has really been accepted, and not for existing members (cancel, free class)
+        if (window.whop && !data.get('help_topic')) whop.track('lead', { event_id: lead.id, email: data.get('email'), name: data.get('name') });
         done();
       } catch (err) {
         errorMsg.classList.remove('hidden');

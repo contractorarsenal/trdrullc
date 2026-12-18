@@ -10,7 +10,7 @@ const to = async (r) => (await r).headers.get('Location');
 
 test('Full Access always goes to the affiliate checkout; no rotation, parameter kept', async () => {
   const db = counter(), env = { FULL_CHECKOUT_OPEN: 'true', CHECKOUT_DB: db, CHECKOUT_URL_AFFILIATE: 'https://example.test/old' };
-  for (const path of ['/checkout', '/checkout/', '/checkout?ttclid=abc&a=someoneelse']) {
+  for (const path of ['/checkout', '/checkout/', '/checkout?a=someoneelse', '/checkout?foo=bar']) {
     for (const ua of ['Mozilla/5.0', 'Instagram', 'TikTok']) assert.equal(await to(hit(env, path, { headers: { 'User-Agent': ua } })), FULL);
   }
   assert.equal((await hit(env, '/checkout', { method: 'HEAD' })).status, 204);
@@ -59,4 +59,41 @@ test('videos answer byte ranges', async () => {
   assert.deepEqual(await get('bytes=-3'), [206, 'bytes 7-9/10', '789']);
   assert.deepEqual(await get('bytes=8-99'), [206, 'bytes 8-9/10', '89']);
   assert.deepEqual(await get('bytes=10-'), [416, 'bytes */10', '']);
+});
+
+test('the fallback /checkout keeps ad IDs and UTMs, and never lets the address change the affiliate code', async () => {
+  const env = { FULL_CHECKOUT_OPEN: 'true' };
+  const to2 = async (path) => new URL(await to(hit(env, path)));
+  const u = await to2('/checkout?ttclid=abc&utm_source=tiktok&utm_campaign=c1&fbclid=f&a=someoneelse&other=1');
+  assert.equal(u.origin + u.pathname, 'https://whop.com/checkout/plan_ZGMrESSXs8qbw');
+  assert.deepEqual([...u.searchParams], [['a', 'dotcomjay'], ['ttclid', 'abc'], ['utm_source', 'tiktok'], ['utm_campaign', 'c1'], ['fbclid', 'f']]);
+});
+
+const PAGE = '<a href="/checkout" data-checkout class="x">Buy</a><a href="/checkout/calls" data-plan="calls">Starter</a><a href="/#support">Help</a>';
+const assets = (body = PAGE, type = 'text/html; charset=utf-8', status = 200) => ({ fetch: async () => new Response(body, { status, headers: { 'Content-Type': type, ETag: '"x"' } }) });
+test('selling pages point their checkout buttons straight at Whop while Full Access is open', async () => {
+  for (const path of ['/', '/join/', '/call-booked/', '/es/', '/?lang=es']) {
+    const html = await (await hit({ FULL_CHECKOUT_OPEN: 'true', ASSETS: assets() }, path)).text();
+    assert.ok(html.includes(`href="${FULL}" data-checkout`), path);
+    assert.ok(html.includes('href="/checkout/calls"') && html.includes('href="/#support"'), 'other links are untouched');
+    assert.ok(!html.includes('href="/checkout" data-checkout'));
+  }
+});
+test('closed, wrong type, errors and HEAD leave the page exactly as it is', async () => {
+  for (const [env, path, init] of [
+    [{ FULL_CHECKOUT_OPEN: 'false', ASSETS: assets() }, '/join/'],
+    [{ ASSETS: assets() }, '/'],
+    [{ FULL_CHECKOUT_OPEN: 'true', ASSETS: assets(PAGE, 'application/json') }, '/join/'],
+    [{ FULL_CHECKOUT_OPEN: 'true', ASSETS: assets(PAGE, 'text/html', 404) }, '/join/'],
+    [{ FULL_CHECKOUT_OPEN: 'true', ASSETS: assets() }, '/join/', { method: 'HEAD' }],
+  ]) {
+    const res = await hit(env, path, init);
+    if (init?.method !== 'HEAD') assert.equal(await res.text(), PAGE, path);
+    assert.ok(!(res.headers.get('Content-Type') || '').includes('json') || path === '/join/');
+  }
+});
+test('the pixel is on the page that says checkout is closed, once, for the right account', async () => {
+  const html = await (await hit({ FULL_CHECKOUT_OPEN: 'false' }, '/checkout')).text();
+  assert.equal(html.split('whop.setScope("biz_3eVJUF2cOGYU3z")').length - 1, 1);
+  assert.equal(html.split('https://t.whop.tw').length - 1, 1);
 });

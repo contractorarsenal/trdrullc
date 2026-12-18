@@ -161,3 +161,11 @@ To see a renewal in one day instead of 14, create a second test plan on the Star
 - [ ] Remove the test plan id and delete the test plan.
 
 To see every Starter member: `npx wrangler d1 execute traderu-starter --remote --command "SELECT * FROM members"`
+
+### H. Whop Pixel and attribution
+The official Whop Pixel (account `biz_3eVJUF2cOGYU3z`) is on every page we host. Its one source is `src/pixel.js`: `npm run build` in `site-src` puts it into every generated page and re-applies it to the older hand-written pages (it is replaced in place, never doubled), and the Worker adds it to its own "checkout isn't open yet" page.
+
+- **Checkout buttons** are `<a href="/checkout" data-checkout>` in the source. While `FULL_CHECKOUT_OPEN` is `"true"`, the Worker serves `/`, `/?lang=es`, `/es/`, `/join/` and `/call-booked/` with those links pointing straight at the Full Access checkout (affiliate code included), because the pixel can only add a visitor to a normal link to whop.com. UTMs and ad click IDs in the page address are copied onto the link. While the switch is off the links stay on `/checkout`, which answers "not open yet". `/checkout` itself still redirects for old links and keeps the same ad IDs.
+- **Events:** `page` on every page. `lead` only after the homepage support form is accepted (not for the cancel or free class topics). `schedule` only on `/call-booked/` when the address carries a Calendly booking (`invitee_uuid` and `invitee_email`); the event ID is `cal_<invitee_uuid>`. Purchases are recorded by Whop's own checkout, never by the pixel.
+- **Calendly setting (needed for `schedule`):** event type > More options > Confirmation page > After booking: "Redirect to an external site" with `https://traderuinsider.com/call-booked/`, and turn on "Pass event details to your redirected page". Then make one test booking and look for the `schedule` event in Whop.
+- Test it all, without sending anything to Whop: `npx wrangler dev --port 8790` and, in `site-src`, `node tools/pixel.mjs`.
