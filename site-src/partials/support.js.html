@@ -16,7 +16,7 @@
     const modal = $('help-modal'), panel = $('help-modal-panel'), closeBtn = $('help-modal-close');
     const form = $('help-form'), success = $('help-success'), errorMsg = $('help-error');
     const button = $('help-submit-btn'), spinner = $('help-spinner'), label = $('help-submit-label');
-    let lastFocused = null, sending = false, sentKey = '';
+    let lastFocused = null, sending = false, sentKey = '', lead = { key: '', id: '' };
 
     // "@Name", "name" and a pasted profile link all become "@name"
     function handle(value) {
@@ -106,6 +106,8 @@
         window.setTimeout(() => $('help-done-btn').focus({ preventScroll: true }), 10);
       };
       if (key === sentKey) return done(); // the same message is never sent twice
+      // one ID per message, so a retry of the same message is the same lead
+      if (lead.key !== key) lead = { key: key, id: 'lead_' + (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)) };
 
       sending = true;
       button.disabled = true;
@@ -120,6 +122,8 @@
         const result = await response.json();
         if (!response.ok || !result.success) throw new Error('rejected');
         sentKey = key;
+        // a lead is counted only once the message has really been accepted, and not for existing members (cancel, free class)
+        if (window.whop && !data.get('help_topic')) whop.track('lead', { event_id: lead.id, email: data.get('email'), name: data.get('name') });
         done();
       } catch (err) {
         errorMsg.classList.remove('hidden');

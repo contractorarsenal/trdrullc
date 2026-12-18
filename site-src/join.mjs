@@ -1,5 +1,6 @@
 // Builds /join: a short landing page in English and Spanish. Telegram first, Full Access second.
 // Both languages are in the page and share one set of links. Written by build.mjs.
+import { pixelHead } from '../src/pixel.js';
 const TELEGRAM = 'https://t.me/+9yaCOQhFVAcxYTZh';
 
 // The amount the Full Access checkout charges before taxes and fees.
@@ -12,7 +13,7 @@ export function joinPage({ css, bonus }) {
   const telegram = (cta) =>
     `<a href="${TELEGRAM}" class="btn btn-go" data-cta="${cta}">${t('Join us on Telegram', 'Únete en Telegram')}</a>`;
   const full = (cta) =>
-    `<div class="j-full"><a class="j-alt" href="/checkout" data-cta="${cta}">${t('Join Full Access', 'Únete a Full Access')}</a>
+    `<div class="j-full"><a class="j-alt" href="/checkout" data-checkout data-cta="${cta}">${t('Join Full Access', 'Únete a Full Access')}</a>
       <p class="j-term"><b>$${PRICE} USD</b> ${t('one time, plus taxes and fees.', 'en un solo pago, más impuestos y cargos.')}</p></div>`;
   const img = (src, w, h, en, es, extra = 'loading="lazy"') =>
     `<img src="${src}" width="${w}" height="${h}" ${extra} decoding="async" alt="${en}" data-alt-en="${en}" data-alt-es="${es}">`;
@@ -40,6 +41,7 @@ export function joinPage({ css, bonus }) {
 <html lang="en">
 <head>
 <meta charset="utf-8">
+${pixelHead()}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${TITLE.en}</title>
 <meta name="description" content="${DESC}">
@@ -170,7 +172,7 @@ html[lang=en] [data-l=es],html[lang=es] [data-l=en]{display:none}
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[data-cta]');
     if (!a) return;
-    var data = { cta_location: a.dataset.cta, language: doc.lang }, buy = a.getAttribute('href') === '/checkout';
+    var data = { cta_location: a.dataset.cta, language: doc.lang }, buy = a.hasAttribute('data-checkout');
     var name = buy ? 'checkout_initiated' : 'telegram_click';
     if (buy) { data.plan = 'full'; data.value = ${PRICE}; data.currency = 'USD'; }
     window.dataLayer.push(Object.assign({ event: name }, data));

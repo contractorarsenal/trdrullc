@@ -10,8 +10,15 @@
 // empty 204 so Whop is not opened before someone actually taps.
 //
 // The whole route is held closed unless the FULL_CHECKOUT_OPEN var is "true".
+//
+// Whop attribution: the Whop Pixel (src/pixel.js) adds a visitor to a whop.com link only when that link is
+// followed as a normal <a href>, so a redirect through /checkout cannot carry it. The pages that sell
+// (home in both languages, /join/, /call-booked/) are therefore served through this Worker, which swaps every
+// <a data-checkout href="/checkout"> for the real checkout URL while FULL_CHECKOUT_OPEN is "true". While it is
+// not, the links stay on /checkout and keep answering "not open yet". /checkout itself still works for old links.
 
 import { handleSupport } from "./support.js";
+import { pixelHead } from "./pixel.js";
 
 const FULL_PLAN = "https://whop.com/checkout/plan_ZGMrESSXs8qbw";
 const CHECKOUT_URL = `${FULL_PLAN}?a=dotcomjay`;
@@ -22,6 +29,29 @@ const NO_STORE_HEADERS = {
 
 const ALLOW_HEADER = { Allow: "GET, HEAD, OPTIONS" };
 
+// Ad IDs and UTMs are carried through to the checkout; nothing else is, and the affiliate code (a) is
+// fixed in CHECKOUT_URL and can never be replaced from the address.
+const TRACKING_PARAM = /^(utm_[a-z_]+|fbclid|ttclid|gclid|wbraid|gbraid|msclkid|twclid)$/i;
+export function withTracking(base, params) {
+  const out = new URL(base);
+  for (const [key, value] of params) {
+    if (TRACKING_PARAM.test(key) && value && value.length <= 512 && !out.searchParams.has(key)) out.searchParams.set(key, value);
+  }
+  return out.toString();
+}
+
+// Serves a page from the static assets, pointing its checkout buttons straight at Whop while the Full Access
+// checkout is open (see the header comment).
+export async function servePage(request, env, assetRequest = request) {
+  const res = await env.ASSETS.fetch(assetRequest);
+  const html = (res.headers.get("Content-Type") || "").includes("text/html");
+  if (request.method !== "GET" || res.status !== 200 || !html || env.FULL_CHECKOUT_OPEN !== "true") return res;
+  const page = (await res.text()).split('href="/checkout" data-checkout').join(`href="${CHECKOUT_URL}" data-checkout`);
+  const headers = new Headers(res.headers);
+  headers.delete("ETag");
+  headers.delete("Content-Length");
+  return new Response(page, { status: 200, headers });
+}
 function isPrefetchRequest(request) {
   const headers = request.headers;
   const purpose = (
@@ -48,7 +78,7 @@ async function handleCheckoutGet(request, env) {
   return new Response(null, {
     status: 302,
     headers: {
-      Location: CHECKOUT_URL,
+      Location: withTracking(CHECKOUT_URL, new URL(request.url).searchParams),
       ...NO_STORE_HEADERS,
     },
   });
@@ -68,6 +98,7 @@ function callsDestination(env) {
 const unavailablePage = ({ name, card, detail }) => `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#070708"><title>${name} checkout isn't open yet | Trader U</title>
+${pixelHead()}
 <style>
 @font-face{font-family:Anton;src:url(/assets/fonts/anton-400.woff2) format('woff2');font-display:swap}
 body{margin:0;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;background:radial-gradient(60% 45% at 50% 30%,#23130f,#070708 70%);color:#F5F3EE;font:17px/1.6 system-ui,sans-serif;text-align:center}
@@ -149,13 +180,19 @@ async function handleVideo(request, env) {
   return new Response(body.slice(start, end + 1), { status: 206, headers });
 }
 
+const PAGES = new Set(["/", "/es/", "/join/", "/call-booked/"]);
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
     // The Spanish home page is es/index.html, shown at /?lang=es so the language switch keeps one address.
     if (url.pathname === "/" && url.searchParams.get("lang") === "es" && (request.method === "GET" || request.method === "HEAD")) {
-      return env.ASSETS.fetch(new Request(new URL("/es/", url), request));
+      return servePage(request, env, new Request(new URL("/es/", url), request));
+    }
+
+    if (PAGES.has(url.pathname)) {
+      return servePage(request, env);
     }
 
     if (url.pathname === "/checkout" || url.pathname === "/checkout/") {

@@ -1,5 +1,21 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<html lang="en"><head><meta charset="utf-8">
+<!-- whop-pixel -->
+<script>
+!function(w,d,s,u,n,a,b){if(w[n])return;a=w[n]={q:[],t:+new Date,s:[],o:u,track:function(){a.q.push([+new Date].concat([].slice.call(arguments)))},setScope:function(){a.s=[].slice.call(arguments).filter(function(x){return typeof x==="string"});a.q.push([+new Date,"setScope"].concat(a.s))},scope:function(){var c=[].slice.call(arguments);return{track:function(){a.q.push([+new Date].concat([].slice.call(arguments)).concat([{__scope:c}]))}}}};b=d.createElement(s);b.async=1;b.src=u+"/s.js";d.getElementsByTagName(s)[0].parentNode.insertBefore(b,d.getElementsByTagName(s)[0])}(window,document,"script","https://t.whop.tw","whop");
+whop.setScope("biz_3eVJUF2cOGYU3z");
+whop.track("page");
+(function(){var K=/^(utm_[a-z_]+|fbclid|ttclid|gclid|wbraid|gbraid|msclkid|twclid)$/i;
+function go(){var s=new URLSearchParams(location.search),keep=[];
+s.forEach(function(v,k){if(K.test(k)&&v&&v.length<=512)keep.push([k,v])});
+if(!keep.length)return;
+document.querySelectorAll('a[data-checkout]').forEach(function(a){var u;try{u=new URL(a.href,location.href)}catch(e){return}
+if(!/^(www\.)?whop\.com$/i.test(u.hostname))return;
+keep.forEach(function(p){if(!u.searchParams.has(p[0]))u.searchParams.set(p[0],p[1])});a.href=u.href})}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();
+</script>
+<!-- /whop-pixel -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#070708"><title>Claim your free class | Trader U</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>

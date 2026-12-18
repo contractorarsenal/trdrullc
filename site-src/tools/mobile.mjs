@@ -30,7 +30,7 @@ await c.size(390, 664); await fresh();
 check('bar hidden while the hero button is on screen', !(await bar()));
 await to('#what'); check('bar appears once the hero button has gone', await bar());
 const s = await c.ev(`(()=>{const a=document.querySelector('#sticky a'),r=a.getBoundingClientRect(),p=document.getElementById('sticky').getBoundingClientRect();return {text:a.textContent.replace(/\\s+/g,' ').trim(),h:Math.round(r.height),bar:Math.round(p.height),href:a.getAttribute('href')}})()`);
-check('bar is compact and points at the gated checkout', s.bar <= 76 && s.h >= 44 && s.href === '/checkout' && /Get Full Access.*\$299\.99/.test(s.text), s);
+check('bar is compact and points at the gated checkout', s.bar <= 76 && s.h >= 44 && (s.href === '/checkout' || s.href === 'https://whop.com/checkout/plan_ZGMrESSXs8qbw?a=dotcomjay') && /Get Full Access.*\$299\.99/.test(s.text), s);
 await to('#pricing'); check('hidden at pricing', !(await bar()));
 await to('#join', 100); check('hidden at the final button', !(await bar()));
 await to('#trenches'); await tap('#burger'); check('hidden while the menu is open', !(await bar()));

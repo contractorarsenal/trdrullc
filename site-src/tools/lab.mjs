@@ -54,6 +54,21 @@ export async function chrome(port = 9380, flags = []) {
     return r.result?.result?.value;
   };
   await send('Page.enable'); await send('Runtime.enable'); await send('Log.enable');
+  /* Nothing a test does reaches Whop: the pixel's requests and any whop.com page are caught here, recorded in
+     `net`, and answered locally. With realPixel on, the pixel's own script (s.js) is loaded for real so its
+     page-view request can be inspected, but even then the request itself is only recorded. */
+  const net = [];
+  let realPixel = false;
+  listeners['Fetch.requestPaused'] = (p) => {
+    const u = p.request.url;
+    net.push({ url: u, method: p.request.method, body: p.request.postData || '', type: p.resourceType });
+    if (realPixel && /^https:\/\/t\.whop\.tw\/s\.js/.test(u)) return send('Fetch.continueRequest', { requestId: p.requestId });
+    const pixel = /\/\/t\.whop\.tw\//.test(u);
+    return send('Fetch.fulfillRequest', { requestId: p.requestId, responseCode: pixel ? (/\/s\.js/.test(u) ? 200 : 204) : 200,
+      responseHeaders: [{ name: 'Content-Type', value: pixel ? 'text/javascript' : 'text/html' }, { name: 'Access-Control-Allow-Origin', value: '*' }],
+      body: pixel ? '' : Buffer.from('<!doctype html><title>stub</title>whop checkout stub').toString('base64') });
+  };
+  await send('Fetch.enable', { patterns: [{ urlPattern: '*://t.whop.tw/*' }, { urlPattern: '*://whop.com/*' }, { urlPattern: '*://*.whop.com/*' }] });
   const size = async (width, height, { dpr = 1, mobile = width < 800 } = {}) => {
     await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: dpr, mobile });
     await send('Emulation.setTouchEmulationEnabled', { enabled: mobile });
@@ -63,5 +78,5 @@ export async function chrome(port = 9380, flags = []) {
     const r = await send('Page.captureScreenshot', clip ? { format: 'jpeg', quality: 82, captureBeyondViewport: true, clip: { scale: 1, ...clip } } : { format: 'jpeg', quality: 82 });
     writeFileSync(file, Buffer.from(r.result.data, 'base64'));
   };
-  return { send, ev, size, go, shot, errors, on: (m, f) => (listeners[m] = f), close: () => { try { ws.close(); } catch {} proc.kill(); } };
+  return { send, ev, size, go, shot, errors, net, realPixel: (on) => { realPixel = on; }, on: (m, f) => (listeners[m] = f), close: () => { try { ws.close(); } catch {} proc.kill(); } };
 }
