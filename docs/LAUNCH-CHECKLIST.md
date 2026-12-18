@@ -169,3 +169,13 @@ The official Whop Pixel (account `biz_3eVJUF2cOGYU3z`) is on every page we host.
 - **Events:** `page` on every page. `lead` only after the homepage support form is accepted (not for the cancel or free class topics). `schedule` only on `/call-booked/` when the address carries a Calendly booking (`invitee_uuid` and `invitee_email`); the event ID is `cal_<invitee_uuid>`. Purchases are recorded by Whop's own checkout, never by the pixel.
 - **Calendly setting (needed for `schedule`):** event type > More options > Confirmation page > After booking: "Redirect to an external site" with `https://traderuinsider.com/call-booked/`, and turn on "Pass event details to your redirected page". Then make one test booking and look for the `schedule` event in Whop.
 - Test it all, without sending anything to Whop: `npx wrangler dev --port 8790` and, in `site-src`, `node tools/pixel.mjs`.
+
+### I. Full Access buy path, languages and bio links
+- Every Full Access button (header, hero, pricing, bottom bar, final) is a normal link straight to the Whop checkout; "See what's included" is a plain text link under the hero button. Clicks are counted as `checkout_initiated` with `cta_location`, `language`, `plan` and `value` (our own analytics; Whop records its own checkout and purchase events).
+- Language: `/` is English, `/?lang=es` is Spanish. A first visit to `/` is asked once (stored in `u-lang` / `u-lang-asked`); `/?lang=es` skips the question; a remembered Spanish choice sends `/` to `/?lang=es`. UTMs and ad IDs are kept when switching. The EN / ES switch is in the header on every screen size.
+- Bio links (distinct UTMs per network and language):
+  - Instagram EN `https://traderuinsider.com/?utm_source=instagram&utm_medium=bio&utm_campaign=full_access&utm_content=en`
+  - Instagram ES `https://traderuinsider.com/?lang=es&utm_source=instagram&utm_medium=bio&utm_campaign=full_access&utm_content=es`
+  - TikTok EN `https://traderuinsider.com/?utm_source=tiktok&utm_medium=bio&utm_campaign=full_access&utm_content=en`
+  - TikTok ES `https://traderuinsider.com/?lang=es&utm_source=tiktok&utm_medium=bio&utm_campaign=full_access&utm_content=es`
+- Tests (nothing reaches Whop): `node tools/pixel.mjs`, `node tools/lang.mjs`, `node tools/test.mjs <dir>`, `node tools/mobile.mjs` in `site-src` with `npx wrangler dev --port 8790` running.

@@ -12,7 +12,7 @@ await c.size(390, 844);
 const reset = () => { c.net.length = 0; };
 const events = () => c.net.filter((n) => n.method === 'POST' && /t\.whop\.tw\/conversions/.test(n.url)).map((n) => JSON.parse(n.body));
 const loads = () => c.ev(`document.querySelectorAll('script[src*="t.whop.tw/s.js"]').length + (window.whop ? 0 : 99)`);
-const visit = async (path, wait = 3500) => { reset(); await c.go(U + path, wait); };
+const visit = async (path, wait = 3500) => { if (await c.ev(`location.origin`) !== new URL(U).origin) await c.go(U + '/favicon.svg', 400); await c.ev(`try{localStorage.removeItem('u-lang');localStorage.removeItem('u-lang-asked')}catch(e){}`); reset(); await c.go(U + path, wait); };
 
 // ── a page view, once, for the right account, on every page ──
 for (const [name, path] of [['English home', '/?nopromo'], ['Spanish home', '/?lang=es&nopromo'], ['/join/', '/join/'], ['/join/ Spanish', '/join/?lang=es'], ['/call-booked/', '/call-booked/'], ['/free-class/', '/free-class/'], ['checkout-closed style pages', '/workshops/'], ['legal page', '/terms.html']]) {
@@ -30,7 +30,7 @@ check('Spanish home: page is Spanish with the pixel', await c.ev(`document.docum
 await visit('/?utm_source=tiktok&utm_campaign=t1&ttclid=abc123&nopromo');
 check('page view records the UTMs and ad click ID', events().some((e) => e.event_name === 'page' && /utm_source=tiktok/.test(e.url) && /ttclid=abc123/.test(e.url) && /utm_campaign=t1/.test(e.url)));
 reset();
-await c.ev(`document.querySelector('.lang-nav a[href="/?lang=es"]') ? document.querySelector('.lang-nav a[href="/?lang=es"]').click() : document.querySelector('.lang-menu a[href="/?lang=es"]').click()`);
+await c.ev(`document.querySelector('.lang-nav a[data-setlang="es"]').click()`);
 await sleep(3500);
 check('EN to ES switch: Spanish page, one pixel load, one page view', await c.ev(`document.documentElement.lang`) === 'es' && await loads() === 1 && events().filter((e) => e.event_name === 'page').length === 1, [await loads(), events().map((e) => e.event_name)]);
 
@@ -52,6 +52,41 @@ for (const [name, path, sel] of [['English home hero card', '/?utm_source=tiktok
   check(`${name}: the pixel added the visitor to the link when followed`, !!f && f.searchParams.has('_swuid'), nav && nav.url);
   check(`${name}: checkout click sent no pixel purchase or checkout event (Whop records those itself)`, !events().some((e) => /purchase|checkout/i.test(e.event_name)), events().map((e) => e.event_name));
 }
+
+// ── the hero button: one real touch tap goes straight to checkout with attribution, in both languages ──
+const tap = async (sel) => {
+  const r = JSON.parse(await c.ev(`JSON.stringify((()=>{const b=document.querySelector('${sel}').getBoundingClientRect();return {x:b.left+b.width/2,y:b.top+b.height/2}})())`));
+  const pt = [{ x: r.x, y: r.y, id: 1 }];
+  await c.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: pt });
+  await c.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+};
+const SOCIAL = [['Instagram English', '/?utm_source=instagram&utm_medium=bio&utm_campaign=full_access&utm_content=en&nopromo', 'en', 'Get Full Access'], ['TikTok English', '/?utm_source=tiktok&utm_medium=bio&utm_campaign=full_access&utm_content=en&ttclid=tt1&nopromo', 'en', 'Get Full Access'], ['Instagram Spanish', '/?lang=es&utm_source=instagram&utm_medium=bio&utm_campaign=full_access&utm_content=es&nopromo', 'es', 'Únete a Trader U'], ['TikTok Spanish', '/?lang=es&utm_source=tiktok&utm_medium=bio&utm_campaign=full_access&utm_content=es&ttclid=tt2&nopromo', 'es', 'Únete a Trader U']];
+for (const [name, path, lang, label] of SOCIAL) {
+  for (const [w, h] of [[320, 568], [390, 664], [390, 844]]) {
+    await c.size(w, h); await visit(path, 3000);
+    const m = JSON.parse(await c.ev(`JSON.stringify((()=>{const b=document.querySelector('.hero .btn-go'),r=b.getBoundingClientRect(),m=document.querySelector('.hero-more').getBoundingClientRect();return {text:b.textContent.replace(/\\s+/g,' ').trim(),bottom:Math.round(r.bottom),h:Math.round(r.height),moreH:Math.round(m.height),over:document.documentElement.scrollWidth-innerWidth,vh:innerHeight}})())`));
+    check(`${name} ${w}x${h}: hero button "${label}" fully on the first screen, 44px targets, no sideways scroll`, m.text === label && m.bottom <= m.vh && m.h >= 44 && m.moreH >= 40 && m.over <= 0, m);
+  }
+  await c.size(390, 664); await visit(path, 3000);
+  const q = new URLSearchParams(path.split('?')[1]);
+  await c.ev(`window.__ev=[];document.addEventListener('click',e=>{if(e.target.closest('.hero .btn-go'))window.__ev=JSON.parse(JSON.stringify(window.dataLayer.filter(x=>x.event==='checkout_initiated')))},true)`);
+  reset(); await tap('.hero .btn-go'); await sleep(1500);
+  const nav = c.net.find((n) => n.type === 'Document' && /^https:\/\/whop\.com\/checkout\//.test(n.url));
+  const f = nav && new URL(nav.url);
+  check(`${name}: one tap on the hero button reaches the Full Access checkout`, !!f && f.pathname === '/checkout/plan_ZGMrESSXs8qbw' && f.searchParams.get('a') === 'dotcomjay', nav && nav.url);
+  check(`${name}: UTMs, ad ID and the pixel's visitor tag arrive with it`, !!f && ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'ttclid'].filter((k) => q.has(k)).every((k) => f.searchParams.get(k) === q.get(k)) && f.searchParams.has('_swuid'), nav && nav.url);
+  check(`${name}: exactly one checkout navigation per tap`, c.net.filter((n) => n.type === 'Document' && /whop\.com\/checkout/.test(n.url)).length === 1);
+}
+// analytics, read before the page leaves
+for (const [name, path, lang] of [['English', '/?nopromo', 'en'], ['Spanish', '/?lang=es&nopromo', 'es']]) {
+  await c.size(390, 844); await visit(path, 3000);
+  await c.ev(`document.querySelector('.hero-more').click()`); await sleep(1500);
+  check(`${name}: "See what's included" scrolls to the details`, await c.ev(`Math.abs(document.getElementById('what').getBoundingClientRect().top)<160`));
+  await visit(path, 3000);
+  const ev = JSON.parse(await c.ev(`(async()=>{document.addEventListener('click',e=>{if(e.target.closest('a'))e.preventDefault()},true);const hit=s=>document.querySelector(s).click();const out=[];for(const [sel,wait] of [['.hero .btn-go'],['.nav a[data-checkout],nav a[data-checkout]'],['.plan.full .btn'],['#sticky a'],['#join a[data-checkout],.final a[data-checkout]']]){const el=document.querySelector(sel);if(el){el.click();await new Promise(r=>setTimeout(r,1700))}}return JSON.stringify(window.dataLayer.filter(e=>e.event==='checkout_initiated'))})()`));
+  check(`${name}: Full Access clicks carry location, plan, value and language`, ev.length >= 3 && ev.every((e) => e.language === lang && e.plan === 'full' && e.value === 299.99 && e.currency === 'USD') && ev.some((e) => e.cta_location === 'hero') && ev.some((e) => e.cta_location === 'nav') && ev.some((e) => e.cta_location === 'pricing'), ev.map((e) => [e.cta_location, e.language]));
+}
+await c.size(390, 844);
 
 // ── /checkout still works for old links and keeps the same plan and affiliate code ──
 {
