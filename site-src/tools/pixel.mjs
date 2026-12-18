@@ -2,7 +2,7 @@
 //   node tools/pixel.mjs        (needs: npx wrangler dev --port 8790)
 // Nothing here reaches Whop. lab.mjs records the pixel's requests and answers them locally; whop.com pages are stubs.
 import { chrome, sleep } from './lab.mjs';
-const U = 'http://127.0.0.1:8790';
+const U = process.env.BASE || 'http://127.0.0.1:8790';
 const BIZ = 'biz_3eVJUF2cOGYU3z', AFF = 'https://whop.com/checkout/plan_ZGMrESSXs8qbw?a=dotcomjay';
 let failed = 0;
 const check = (name, ok, info = '') => { if (!ok) failed++; console.log(`${ok ? 'ok  ' : 'FAIL'} ${name} ${ok ? '' : JSON.stringify(info)}`); };
