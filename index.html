@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/* someone who chose Spanish before lands on Spanish; their ad IDs and UTMs come along */(function(){try{var q=new URLSearchParams(location.search),l=q.get('lang');if(l==='en'){localStorage.setItem('u-lang','en')}else if(!l&&localStorage.getItem('u-lang')==='es'){q.set('lang','es');location.replace('/?'+q.toString()+location.hash)}}catch(e){}})();</script>
 <!-- whop-pixel -->
 <script>
 !function(w,d,s,u,n,a,b){if(w[n])return;a=w[n]={q:[],t:+new Date,s:[],o:u,track:function(){a.q.push([+new Date].concat([].slice.call(arguments)))},setScope:function(){a.s=[].slice.call(arguments).filter(function(x){return typeof x==="string"});a.q.push([+new Date,"setScope"].concat(a.s))},scope:function(){var c=[].slice.call(arguments);return{track:function(){a.q.push([+new Date].concat([].slice.call(arguments)).concat([{__scope:c}]))}}}};b=d.createElement(s);b.async=1;b.src=u+"/s.js";d.getElementsByTagName(s)[0].parentNode.insertBefore(b,d.getElementsByTagName(s)[0])}(window,document,"script","https://t.whop.tw","whop");
@@ -210,7 +211,9 @@ h1{font-size:clamp(34px,10.6vw,60px)}
 .hero.solo .hero-sub{order:0;text-wrap:balance;font-size:17px;line-height:1.45;margin-top:14px;max-width:30ch;color:#D9D5CD}
 .hero.solo .hero-act{display:block;order:0;width:100%;max-width:380px;margin-top:20px}
 .hero.solo .hero-act .btn{width:100%;min-height:56px}
-.hero.solo .hero-art{order:0;width:100%;height:clamp(150px,calc(100svh - 430px),330px);margin:14px 0 0}
+.hero.solo .hero-art{order:0;width:100%;height:clamp(150px,calc(100svh - 470px),330px);margin:6px 0 0}
+.hero-more{display:block;width:max-content;max-width:100%;margin:2px auto 0;padding:13px 6px;font-size:14px;line-height:1.4;font-weight:600;color:#D9D5CD;text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:4px}
+.hero-more:hover{color:var(--white)}
 .hero.solo .hero-art img{height:min(94cqh,66cqw)}
 .hero.solo .art-full{transform:translate(-50%,-50%)}
 @media(max-width:340px){.hero.solo h1{font-size:33px}.hero.solo .hero-sub{font-size:16px}}
@@ -229,6 +232,7 @@ h1{font-size:clamp(34px,10.6vw,60px)}
   .hero.solo h1 .line>span{white-space:nowrap}
   .hero.solo .hero-sub{font-size:clamp(16px,1.5vw,21px);max-width:none;margin-top:clamp(12px,2.4svh,22px)}
   .hero.solo .hero-act{max-width:none;width:auto;margin-top:clamp(18px,3.6svh,32px)}
+  .hero.solo .hero-more{margin-left:0;padding-left:0}
   .hero.solo .hero-act .btn{width:auto;padding-inline:36px;min-height:clamp(50px,7svh,60px)}
   .hero.solo .hero-art{height:clamp(190px,min(56svh,36vw),470px);margin:0}
   .hero.solo .hero-art img{height:min(90cqh,100cqw)}
@@ -237,16 +241,22 @@ h1{font-size:clamp(34px,10.6vw,60px)}
 @media(min-width:600px) and (max-height:520px){.hero.solo .hero-sub{display:block}.hero.solo .hero-art{height:calc(100svh - var(--nav) - 32px);min-height:170px}}
 /* EN / ES: plain links, one language per address */
 .lang{display:flex;align-items:center;font:600 13px/1 var(--label);letter-spacing:.16em;color:var(--grey)}
-.lang a{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:44px;text-decoration:none;color:var(--grey)}
+.lang a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;text-decoration:none;color:var(--grey)}
 .lang a[aria-current]{color:var(--white);box-shadow:inset 0 -2px 0 var(--orange)}
 .lang a:hover{color:var(--white)}
-.lang-menu{display:flex;justify-content:center;margin-top:8px;font-size:15px}
-.lang-menu a{min-width:56px}
-@media(max-width:599px){.lang-nav{display:none}}
-@media(min-width:600px){.lang-menu{display:none}.lang-nav{margin-right:8px}}
-@media(min-width:1040px){.lang-menu{display:none}}
+.lang-nav{margin-right:2px}
+@media(min-width:600px){.lang-nav{margin-right:8px}}
+@media(max-width:359px){.lang{letter-spacing:.06em}.lang a{min-width:44px}.lang span{margin:0 -2px}}
+/* the one-time language question: small, at the bottom, gone on the first scroll */
+.langask{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;display:flex;align-items:center;gap:6px;padding:6px;max-width:calc(100vw - 20px);background:#17171a;border:1px solid var(--line-2);box-shadow:0 14px 40px rgba(0,0,0,.6)}
+.langask[hidden]{display:none}
+.langask a,.langask button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;font:600 15px/1 var(--label);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:var(--white);text-decoration:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.langask a{background:var(--orange);color:var(--black);box-shadow:none}
+.langask .langask-x{min-width:44px;padding:0;color:var(--grey);box-shadow:none}
+@media(max-width:359px){.langask a,.langask button{padding:0 10px;font-size:14px;letter-spacing:.04em}}
 /* the Spanish headline is longer: let it wrap on two lines beside the card */
 html[lang=es] .hero.solo h1 .line>span{white-space:normal}
+.final-sub{max-width:34ch;margin:0 auto 18px;color:#D9D5CD;font-size:17px;line-height:1.45;text-wrap:balance}
 /* the single offer */
 .pricing.solo .giant{text-align:center}
 .plan.offer{display:grid;gap:var(--s2);max-width:920px;margin:var(--s3) auto 0}
@@ -673,7 +683,7 @@ h1 .line>span{animation:mask .7s cubic-bezier(.16,.9,.2,1) backwards;animation-d
     <a href="#hero" class="brand">Trader <b>U</b> <em>3.0</em></a>
     <div class="nav-links"><a href="#what">What you get</a><a href="#pricing">Pricing</a><a href="#trenches">Calls</a><a href="#members">Members</a><a href="#faq">FAQ</a></div>
     <div class="nav-right">
-      <div class="lang lang-nav" role="group" aria-label="Language"><a href="/" hreflang="en" lang="en" aria-current="true" data-track="lang_en">EN</a><span aria-hidden="true">/</span><a href="/?lang=es" hreflang="es" lang="es" data-track="lang_es">ES</a></div>
+      <div class="lang lang-nav" role="group" aria-label="Language"><a href="/?lang=en" hreflang="en" lang="en" aria-current="true" data-track="lang_en" data-setlang="en">EN</a><span aria-hidden="true">/</span><a href="/?lang=es" hreflang="es" lang="es" data-track="lang_es" data-setlang="es">ES</a></div>
       <a href="/checkout" data-checkout class="btn btn-go btn-sm" data-cta="nav" data-plan="full" data-value="299.99"><span>Join <i aria-hidden="true">&mdash;</i> <b>$299.99</b></span></a>
       <button id="burger" class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
     </div>
@@ -682,7 +692,6 @@ h1 .line>span{animation:mask .7s cubic-bezier(.16,.9,.2,1) backwards;animation-d
 <dialog id="menu" aria-label="Menu">
   <div class="menu-head"><span class="brand">Trader <b>U</b> <em>3.0</em></span><button type="button" data-close aria-label="Close menu">&#10005;</button></div>
   <div class="menu-links"><a href="#what">What you get</a><a href="#pricing">Pricing</a><a href="#trenches">Calls</a><a href="#members">Members</a><a href="#faq">FAQ</a></div>
-  <div class="lang lang-menu" role="group" aria-label="Language"><a href="/" hreflang="en" lang="en" aria-current="true" data-track="lang_en">EN</a><span aria-hidden="true">/</span><a href="/?lang=es" hreflang="es" lang="es" data-track="lang_es">ES</a></div>
   <a href="/checkout" data-checkout class="btn btn-go" data-cta="menu" data-plan="full" data-value="299.99" data-magnet><span>Get Full Access <i aria-hidden="true">&mdash;</i> <b>$299.99</b></span></a>
   <a class="menu-support js-open-help" href="#support">Contact Support</a>
   
@@ -694,7 +703,7 @@ h1 .line>span{animation:mask .7s cubic-bezier(.16,.9,.2,1) backwards;animation-d
     <div class="hero-copy">
       <h1><span class="line"><span style="--i:0">Learn how to <em>trade.</em></span></span></h1>
       <p class="hero-sub">Learn to trade memecoins with the Trader U community.</p>
-      <div class="hero-act"><a href="#pricing" class="btn btn-go" data-track="see_included" data-magnet><span>See what&rsquo;s included</span></a></div>
+      <div class="hero-act"><a href="/checkout" data-checkout class="btn btn-go" data-cta="hero" data-plan="full" data-value="299.99" data-magnet><span>Get Full Access</span></a><a href="#what" class="hero-more" data-track="see_included">See what&rsquo;s included &darr;</a></div>
     </div>
     <div class="hero-art" id="art" aria-hidden="true">
       <div class="stage"><canvas id="gl" data-solo></canvas></div>
@@ -842,6 +851,7 @@ h1 .line>span{animation:mask .7s cubic-bezier(.16,.9,.2,1) backwards;animation-d
   <div class="wrap">
     <div class="coin" data-coin aria-hidden="true"><img src="/assets/fx/coin.webp" width="640" height="640" loading="lazy" decoding="async" alt=""><canvas width="260" height="260" data-sheet="/assets/fx/coin-sheet.webp"></canvas></div>
     <h2 class="giant"><span class="line"><span style="--i:0">Join Trader U <em>3.0</em></span></span></h2>
+    
     <p class="bonus-line"><b>Join today.</b> Get your first class free with Full Access.</p>
     <a href="/checkout" data-checkout class="btn btn-go" data-cta="final" data-plan="full" data-value="299.99" data-magnet><span>Get Full Access</span></a>
     <p class="buy-price"><b>$299.99 USD</b> one-time payment, plus taxes and fees</p>
@@ -859,6 +869,7 @@ h1 .line>span{animation:mask .7s cubic-bezier(.16,.9,.2,1) backwards;animation-d
   </div>
 </footer>
 
+<div class="langask" id="langask" role="group" aria-label="Idioma / Language" hidden><a href="/?lang=es" hreflang="es" lang="es" data-setlang="es" data-track="lang_prompt_es">Español (México)</a><button type="button" lang="en" data-lang-en data-track="lang_prompt_en">English</button><button type="button" class="langask-x" data-lang-x aria-label="Close / Cerrar">&#10005;</button></div>
 <div class="sticky" id="sticky"><a href="/checkout" data-checkout class="btn btn-go" data-cta="sticky" data-plan="full" data-value="299.99"><span>Get Full Access</span><span><b>$299.99</b> <i aria-hidden="true">&rarr;</i></span></a></div>
 
 <button id="live-help-btn" type="button" aria-haspopup="dialog" aria-controls="help-modal" aria-label="Contact Support" class="live-help">
@@ -1082,6 +1093,33 @@ h1 .line>span{animation:mask .7s cubic-bezier(.16,.9,.2,1) backwards;animation-d
 </script>
 
 <script>
+/* language: each language is its own address. The choice is remembered, ad IDs and UTMs ride along, and a first visit to / is asked once */
+(function () {
+  var K = /^(utm_[a-z_]+|fbclid|ttclid|gclid|wbraid|gbraid|msclkid|twclid)$/i, keep = [], store = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
+  new URLSearchParams(location.search).forEach(function (v, k) { if (K.test(k) && v && v.length <= 512) keep.push([k, v]); });
+  document.querySelectorAll('a[data-setlang]').forEach(function (a) {
+    var u = new URL(a.getAttribute('href'), location.href);
+    keep.forEach(function (p) { u.searchParams.set(p[0], p[1]); });
+    a.setAttribute('href', u.pathname + u.search);
+    a.addEventListener('click', function () { store('u-lang', a.getAttribute('data-setlang')); });
+  });
+  if (document.documentElement.lang === 'es') store('u-lang', 'es');
+  var box = document.getElementById('langask');
+  if (!box) return;
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.has('nopromo') || q.get('lang') || localStorage.getItem('u-lang') || localStorage.getItem('u-lang-asked')) return;
+    localStorage.setItem('u-lang-asked', '1');
+  } catch (e) { return; }
+  var hide = function () { box.hidden = true; window.removeEventListener('scroll', onScroll); };
+  var onScroll = function () { if (window.scrollY > 80) hide(); };
+  box.hidden = false;
+  box.querySelector('[data-lang-en]').addEventListener('click', function () { store('u-lang', 'en'); hide(); });
+  box.querySelector('[data-lang-x]').addEventListener('click', hide);
+  window.addEventListener('scroll', onScroll, { passive: true });
+})();
+</script>
+<script>
 (function () {
   var doc = document.documentElement;
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -1106,7 +1144,7 @@ h1 .line>span{animation:mask .7s cubic-bezier(.16,.9,.2,1) backwards;animation-d
     var cta = e.target.closest('[data-cta]');
     if (cta) {
       var now = Date.now(), plan = cta.dataset.plan || 'full';
-      if (now - (lastCheckout[plan] || 0) > 1500) track('checkout_initiated', { cta_location: cta.dataset.cta, plan: plan, value: Number(cta.dataset.value || 299.99), currency: 'USD' });
+      if (now - (lastCheckout[plan] || 0) > 1500) track('checkout_initiated', { cta_location: cta.dataset.cta, language: document.documentElement.lang || 'en', plan: plan, value: Number(cta.dataset.value || 299.99), currency: 'USD' });
       lastCheckout[plan] = now;
       store.set('sessionStorage', 'u3-checkout', '1');
       return;
