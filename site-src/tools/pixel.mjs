@@ -37,21 +37,32 @@ check('EN to ES switch: Spanish page, one pixel load, one page view', await c.ev
 // ── checkout: a normal link straight to Whop, affiliate code intact, tracking carried, pixel link added ──
 for (const [name, path, sel] of [['English home hero card', '/?utm_source=tiktok&utm_medium=paid&utm_campaign=t1&ttclid=abc123&fbclid=fb9&nopromo', '.plan.full .btn'], ['Spanish home', '/?lang=es&utm_source=ig&nopromo', '.plan.full .btn'], ['/join/', '/join/?utm_source=tiktok&ttclid=abc123', 'a[data-checkout]'], ['/call-booked/', '/call-booked/?utm_source=ig', 'a[data-checkout]']]) {
   await visit(path);
-  const href = await c.ev(`document.querySelector('${sel}').href`);
-  const h = new URL(href);
-  check(`${name}: button is a direct whop.com link, plan and affiliate code unchanged`, h.origin + h.pathname === 'https://whop.com/checkout/plan_ZGMrESSXs8qbw' && h.searchParams.get('a') === 'dotcomjay', href);
+  const href = await c.ev(`document.querySelector('${sel}').getAttribute('href')`);
+  check(`${name}: button is the /checkout link until clicked (a page load never counts)`, href === '/checkout', href);
   const q = new URLSearchParams(path.split('?')[1] || '');
-  check(`${name}: UTMs and ad IDs carried onto the link`, ['utm_source', 'utm_medium', 'utm_campaign', 'ttclid', 'fbclid'].filter((k) => q.has(k)).every((k) => h.searchParams.get(k) === q.get(k)), href);
-  check(`${name}: nothing else added to the link`, [...h.searchParams.keys()].every((k) => k === 'a' || /^(utm_|fbclid|ttclid)/.test(k)), href);
   reset();
   await c.ev(`document.querySelector('${sel}').click()`);
-  await sleep(1500);
+  await sleep(2400);
   const nav = c.net.find((n) => n.type === 'Document' && /^https:\/\/whop\.com\/checkout\//.test(n.url));
   const f = nav && new URL(nav.url);
-  check(`${name}: click goes to the Full Access checkout with the affiliate code`, !!f && f.pathname === '/checkout/plan_ZGMrESSXs8qbw' && f.searchParams.get('a') === 'dotcomjay', nav && nav.url);
+  check(`${name}: click goes to the Full Access plan (the test browser counts as a bot, so the affiliate link)`, !!f && f.pathname === '/checkout/plan_ZGMrESSXs8qbw' && f.searchParams.get('a') === 'dotcomjay', nav && nav.url);
+  check(`${name}: UTMs and ad IDs carried onto the link, nothing else added`, !!f && ['utm_source', 'utm_medium', 'utm_campaign', 'ttclid', 'fbclid'].filter((k) => q.has(k)).every((k) => f.searchParams.get(k) === q.get(k)) && [...f.searchParams.keys()].every((k) => k === 'a' || k === '_swuid' || /^(utm_|fbclid|ttclid)/.test(k)), nav && nav.url);
   check(`${name}: the pixel added the visitor to the link when followed`, !!f && f.searchParams.has('_swuid'), nav && nav.url);
   check(`${name}: checkout click sent no pixel purchase or checkout event (Whop records those itself)`, !events().some((e) => /purchase|checkout/i.test(e.event_name)), events().map((e) => e.event_name));
 }
+
+// ── /dcj: the same pages, every button already a direct affiliate link, language switch stays on /dcj ──
+for (const [name, path] of [['/dcj English', '/dcj?utm_source=ig&ttclid=t3&nopromo'], ['/dcj Spanish', '/dcj?lang=es&utm_source=ig&ttclid=t3&nopromo']]) {
+  await visit(path);
+  const all = JSON.parse(await c.ev(`JSON.stringify([...document.querySelectorAll('a[data-checkout]')].map(a=>a.href))`));
+  check(`${name}: all ${all.length} buy buttons are direct affiliate links with UTMs and ad ID`, all.length >= 5 && all.every((h) => { const u = new URL(h); return u.origin + u.pathname === 'https://whop.com/checkout/plan_ZGMrESSXs8qbw' && u.searchParams.get('a') === 'dotcomjay' && u.searchParams.get('utm_source') === 'ig' && u.searchParams.get('ttclid') === 't3'; }), all);
+  reset(); await c.ev(`document.querySelector('.hero .btn-go').click()`); await sleep(1800);
+  const nav = c.net.find((n) => n.type === 'Document' && /^https:\/\/whop\.com\/checkout\//.test(n.url)), f = nav && new URL(nav.url);
+  check(`${name}: the hero button goes to checkout at once with a=dotcomjay and the pixel tag`, !!f && f.searchParams.get('a') === 'dotcomjay' && f.searchParams.has('_swuid') && c.net.filter((n) => /\/checkout\/next/.test(n.url)).length === 0, nav && nav.url);
+}
+await visit('/dcj?utm_source=ig&nopromo');
+check('/dcj language switch stays on /dcj and keeps UTMs', JSON.parse(await c.ev(`JSON.stringify([...document.querySelectorAll('.lang-nav a')].map(a=>a.getAttribute('href')))`)).every((h) => h.startsWith('/dcj?lang=') && /utm_source=ig/.test(h)));
+check('/dcj is not indexed', await c.ev(`!!document.querySelector('meta[name=robots][content*=noindex]')`));
 
 // ── the hero button: one real touch tap goes straight to checkout with attribution, in both languages ──
 const tap = async (sel) => {
@@ -70,7 +81,7 @@ for (const [name, path, lang, label] of SOCIAL) {
   await c.size(390, 664); await visit(path, 3000);
   const q = new URLSearchParams(path.split('?')[1]);
   await c.ev(`window.__ev=[];document.addEventListener('click',e=>{if(e.target.closest('.hero .btn-go'))window.__ev=JSON.parse(JSON.stringify(window.dataLayer.filter(x=>x.event==='checkout_initiated')))},true)`);
-  reset(); await tap('.hero .btn-go'); await sleep(1500);
+  reset(); await tap('.hero .btn-go'); await sleep(2400);
   const nav = c.net.find((n) => n.type === 'Document' && /^https:\/\/whop\.com\/checkout\//.test(n.url));
   const f = nav && new URL(nav.url);
   check(`${name}: one tap on the hero button reaches the Full Access checkout`, !!f && f.pathname === '/checkout/plan_ZGMrESSXs8qbw' && f.searchParams.get('a') === 'dotcomjay', nav && nav.url);

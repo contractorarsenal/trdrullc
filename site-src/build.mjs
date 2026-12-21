@@ -152,7 +152,7 @@ function pageFor(loc) {
 <html lang="${loc}">
 <head>
 <meta charset="utf-8">
-${ES ? '' : `<script>/* someone who chose Spanish before lands on Spanish; their ad IDs and UTMs come along */(function(){try{var q=new URLSearchParams(location.search),l=q.get('lang');if(l==='en'){localStorage.setItem('u-lang','en')}else if(!l&&localStorage.getItem('u-lang')==='es'){q.set('lang','es');location.replace('/?'+q.toString()+location.hash)}}catch(e){}})();</script>\n`}${pixelHead()}
+${ES ? '' : `<script>/* someone who chose Spanish before lands on Spanish; their ad IDs and UTMs come along */(function(){try{var q=new URLSearchParams(location.search),l=q.get('lang');if(l==='en'){localStorage.setItem('u-lang','en')}else if(!l&&localStorage.getItem('u-lang')==='es'){q.set('lang','es');location.replace(location.pathname+'?'+q.toString()+location.hash)}}catch(e){}})();</script>\n`}${pixelHead()}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${t('Trader U 3.0 | Memecoin Course and Community', 'Trader U 3.0 | Curso y comunidad de memecoins')}</title>
 <meta name="description" content="${DESC}">

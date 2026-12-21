@@ -10,12 +10,17 @@
 //
 // The whole route is held closed unless the FULL_CHECKOUT_OPEN var is "true".
 //
-// Whop attribution: the Whop Pixel (src/pixel.js) adds a visitor to a whop.com link only when that link is
-// followed as a normal <a href>, so a redirect through /checkout cannot carry it. The pages that sell
-// (home in both languages, /join/, /call-booked/) are therefore served through this Worker, which swaps every
-// <a data-checkout href="/checkout"> for the checkout URL picked by the rotation below while FULL_CHECKOUT_OPEN is
-// "true". While it is not, the links stay on /checkout and keep answering "not open yet". /checkout itself
-// still works for old links and uses the same rotation.
+// Rotation: the main site alternates 1 regular checkout, 1 affiliate checkout, counted per actual checkout
+// click (not per page load). Pages keep <a data-checkout href="/checkout">; a click asks POST /checkout/next
+// which link is next (one atomic count), and the page then follows that link as a normal anchor click so the
+// Whop Pixel can add the visitor to it (a redirect through /checkout cannot carry that tag). If the script or
+// that request fails, /checkout itself rotates the same way, so a button always works.
+//
+// /dcj is the same homepage (built once, in index.html and es/index.html) served by this Worker with every
+// buy button pointing straight at the affiliate checkout, outside the rotation. Visiting it sets a 30 day
+// cookie (tu_aff) that keeps that visitor on the affiliate checkout on every page, including /call-booked/.
+//
+// While FULL_CHECKOUT_OPEN is not "true", links stay on /checkout, which answers "not open yet".
 
 import { handleSupport } from "./support.js";
 import { pixelHead } from "./pixel.js";
@@ -24,12 +29,17 @@ const FULL_PLAN = "https://whop.com/checkout/plan_ZGMrESSXs8qbw";
 const AFFILIATE_URL = `${FULL_PLAN}?a=dotcomjay`; // the Full Access plan with the affiliate code
 const REGULAR_URL = FULL_PLAN; // the same plan and price, no affiliate code
 
-// Checkout rotation: in every cycle of 3 page visits (or /checkout opens), visits 1 and 2 get the regular
-// link and visit 3 gets the affiliate link. The position comes from the shared D1 counter (checkout_counter),
-// advanced atomically. Prefetches, bots and link previews do not use a slot, and any counter problem falls
-// back to the affiliate link, so a visitor always gets a working checkout.
-const CHECKOUT_CYCLE = 3;
-const AFFILIATE_SLOT = 3;
+// Checkout rotation: odd clicks get the regular link, even clicks get the affiliate link. The position comes
+// from the shared D1 counter (checkout_counter), advanced atomically once per click. Prefetches, bots and link
+// previews do not use a slot, and any counter problem falls back to the affiliate link, so a visitor always gets
+// a working checkout.
+const CHECKOUT_CYCLE = 2;
+const AFFILIATE_SLOT = 2;
+const AFFILIATE_COOKIE = "tu_aff";
+const AFFILIATE_DAYS = 30;
+
+// Visitors who came through /dcj stay on the affiliate checkout.
+export const isAffiliateVisitor = (request) => /(?:^|;\s*)tu_aff=dcj(?:;|$)/.test(request.headers.get("Cookie") || "");
 const NOT_A_PERSON = /bot|crawl|spider|preview|facebookexternalhit|slurp|headless|lighthouse|pingdom|monitor|curl|wget/i;
 
 export async function nextCheckout(request, env) {
@@ -61,22 +71,42 @@ export function withTracking(base, params) {
   return out.toString();
 }
 
-// Serves a page from the static assets, pointing its checkout buttons straight at Whop while the Full Access
-// checkout is open (see the header comment).
-export async function servePage(request, env, assetRequest = request) {
+const MARK = 'href="/checkout" data-checkout';
+
+// Serves a page from the static assets. Affiliate visitors (the /dcj route, or the tu_aff cookie) get every buy
+// button pointing straight at the affiliate checkout while it is open; everyone else keeps the /checkout buttons,
+// which rotate per click. The /dcj route also keeps its language links on /dcj, is not indexed, and sets the cookie.
+export async function servePage(request, env, assetRequest = request, { dcj = false } = {}) {
   const res = await env.ASSETS.fetch(assetRequest);
   const html = (res.headers.get("Content-Type") || "").includes("text/html");
-  if (request.method !== "GET" || res.status !== 200 || !html || env.FULL_CHECKOUT_OPEN !== "true") return res;
-  const MARK = 'href="/checkout" data-checkout';
+  if (request.method !== "GET" || res.status !== 200 || !html) return res;
+  const affiliate = dcj || isAffiliateVisitor(request);
   let page = await res.text();
-  // one link for the whole page, so every button on it goes to the same checkout; the pages that sell have
-  // different content per visitor, so they are never cached
-  if (page.includes(MARK)) page = page.split(MARK).join(`href="${await nextCheckout(request, env)}" data-checkout`);
+  if (affiliate && env.FULL_CHECKOUT_OPEN === "true") page = page.split(MARK).join(`href="${AFFILIATE_URL}" data-checkout`);
+  if (dcj) {
+    page = page
+      .split('href="/?lang=en"').join('href="/dcj?lang=en"')
+      .split('href="/?lang=es"').join('href="/dcj?lang=es"')
+      .replace('<meta name="viewport"', '<meta name="robots" content="noindex,nofollow">\n<meta name="viewport"');
+  }
   const headers = new Headers(res.headers);
   headers.delete("ETag");
   headers.delete("Content-Length");
   headers.set("Cache-Control", "private, no-cache");
+  headers.set("Vary", "Cookie");
+  if (dcj) headers.append("Set-Cookie", `${AFFILIATE_COOKIE}=dcj; Path=/; Max-Age=${AFFILIATE_DAYS * 86400}; SameSite=Lax; Secure`);
   return new Response(page, { status: 200, headers });
+}
+
+// POST /checkout/next: one click, one count. Answers which checkout link this click goes to.
+async function handleCheckoutNext(request, env) {
+  const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", ...NO_STORE_HEADERS } });
+  if (request.method !== "POST") return new Response(null, { status: 405, headers: { ...NO_STORE_HEADERS, Allow: "POST" } });
+  const origin = request.headers.get("Origin");
+  if (origin && origin !== new URL(request.url).origin) return json(403, { ok: false });
+  if (env.FULL_CHECKOUT_OPEN !== "true") return json(503, { ok: false });
+  const url = isAffiliateVisitor(request) ? AFFILIATE_URL : await nextCheckout(request, env);
+  return json(200, { ok: true, url });
 }
 function isPrefetchRequest(request) {
   const headers = request.headers;
@@ -104,7 +134,7 @@ async function handleCheckoutGet(request, env) {
   return new Response(null, {
     status: 302,
     headers: {
-      Location: withTracking(await nextCheckout(request, env), new URL(request.url).searchParams),
+      Location: withTracking(isAffiliateVisitor(request) ? AFFILIATE_URL : await nextCheckout(request, env), new URL(request.url).searchParams),
       ...NO_STORE_HEADERS,
     },
   });
@@ -217,8 +247,22 @@ export default {
       return servePage(request, env, new Request(new URL("/es/", url), request));
     }
 
+    // /dcj: the same homepage, English or Spanish, every buy button on the affiliate checkout.
+    if (url.pathname === "/dcj/") {
+      return Response.redirect(new URL(`/dcj${url.search}`, url).toString(), 308);
+    }
+    if (url.pathname === "/dcj") {
+      if (request.method !== "GET" && request.method !== "HEAD") return new Response(null, { status: 405, headers: { Allow: "GET, HEAD" } });
+      const home = new Request(new URL(url.searchParams.get("lang") === "es" ? "/es/" : "/", url), request);
+      return servePage(request, env, home, { dcj: true });
+    }
+
     if (PAGES.has(url.pathname)) {
       return servePage(request, env);
+    }
+
+    if (url.pathname === "/checkout/next") {
+      return handleCheckoutNext(request, env);
     }
 
     if (url.pathname === "/checkout" || url.pathname === "/checkout/") {
