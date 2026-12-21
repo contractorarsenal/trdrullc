@@ -75,7 +75,7 @@ check('...and the next visit to / stays English', (await here()).lang === 'en');
 for (const [name, path, label, more, finalTitle] of [['English', '/?lang=en&nopromo', 'Get Full Access', 'See what’s included ↓', 'Join Trader U 3.0'], ['Spanish', '/?lang=es&nopromo', 'Únete a Trader U', 'Ver qué incluye ↓', 'Únete a Trader U']]) {
   await fresh(path, 390, 664);
   const b = await ev(`const q=s=>document.querySelector(s);const norm=x=>x.replace(/\\s+/g,' ').trim();const hero=q('.hero .btn-go'),fin=q('#join a.btn-go');return {hero:[norm(hero.textContent),hero.href,hero.getBoundingClientRect().bottom<=innerHeight],fin:[norm(fin.textContent),fin.href],more:norm(q('.hero-more').textContent),h2:norm(q('#join h2').textContent),sub:q('#join .final-sub')?.textContent||''}`);
-  check(`${name}: hero and bottom buy buttons are direct Whop links (plan and affiliate kept)`, b.hero[1] === AFF && b.fin[1] === AFF && b.hero[0] === label && b.fin[0] === label && b.hero[2], b);
+  check(`${name}: hero and bottom buy buttons are /checkout buttons (the rotation picks the Whop link on click)`, b.hero[1].endsWith('/checkout') && b.fin[1].endsWith('/checkout') && b.hero[0] === label && b.fin[0] === label && b.hero[2], b);
   check(`${name}: scroll link and closing title`, b.more === more && b.h2.replace(/\s+/g, ' ') === finalTitle.replace(/ 3\.0$/, name === 'English' ? ' 3.0' : ''), b);
   if (name === 'Spanish') check('Spanish: closing line', b.sub === 'Aprende a comprar y vender memecoins y únete a nuestra comunidad.', b.sub);
   const to = await ev(`document.querySelector('.hero-more').click();return 1`); await sleep(1500);

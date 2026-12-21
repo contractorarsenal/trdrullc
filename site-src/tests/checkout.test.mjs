@@ -10,18 +10,36 @@ const to = async (r) => (await r).headers.get('Location');
 
 const REGULAR = 'https://whop.com/checkout/plan_ZGMrESSXs8qbw';
 const person = { headers: { 'User-Agent': 'Mozilla/5.0 (iPhone) Safari' } };
-test('Full Access rotates 2 regular : 1 affiliate; same plan, affiliate code never taken from the address', async () => {
+const post = (env, path, init = {}) => worker.fetch(new Request('https://x.test' + path, { method: 'POST', ...init }), env);
+test('Full Access alternates 1 regular : 1 affiliate per click; same plan, affiliate code never taken from the address', async () => {
   const db = counter(), env = { FULL_CHECKOUT_OPEN: 'true', CHECKOUT_DB: db };
   const seen = [];
   for (let i = 0; i < 6; i++) seen.push(await to(hit(env, i % 2 ? '/checkout/?a=someoneelse' : '/checkout', person)));
-  assert.deepEqual(seen, [REGULAR, REGULAR, FULL, REGULAR, REGULAR, FULL]);
+  assert.deepEqual(seen, [REGULAR, FULL, REGULAR, FULL, REGULAR, FULL]);
   assert.equal(db.count(), 6);
+});
+test('POST /checkout/next counts one click and says which link; /checkout shares the same count', async () => {
+  const db = counter(), env = { FULL_CHECKOUT_OPEN: 'true', CHECKOUT_DB: db };
+  const next = async () => { const r = await post(env, '/checkout/next', person); assert.equal(r.status, 200); assert.equal(r.headers.get('Cache-Control'), 'no-store, no-cache'); return (await r.json()).url; };
+  assert.deepEqual([await next(), await next(), await to(hit(env, '/checkout', person)), await next()], [REGULAR, FULL, REGULAR, FULL]);
+  assert.equal(db.count(), 4);
+});
+test('/checkout/next: POST only, same site only, closed means nothing, no counter means the affiliate link', async () => {
+  const db = counter(), env = { FULL_CHECKOUT_OPEN: 'true', CHECKOUT_DB: db };
+  assert.equal((await hit(env, '/checkout/next', person)).status, 405);
+  assert.equal((await post(env, '/checkout/next', { headers: { ...person.headers, Origin: 'https://evil.test' } })).status, 403);
+  assert.equal((await post({ ...env, FULL_CHECKOUT_OPEN: 'false' }, '/checkout/next', person)).status, 503);
+  assert.equal(db.count(), 0);
+  assert.equal((await (await post({ FULL_CHECKOUT_OPEN: 'true' }, '/checkout/next', person)).json()).url, FULL);
 });
 test('prefetches, HEAD, bots and link previews take no slot; no counter means the affiliate link', async () => {
   const db = counter(), env = { FULL_CHECKOUT_OPEN: 'true', CHECKOUT_DB: db };
   assert.equal((await hit(env, '/checkout', { method: 'HEAD' })).status, 204);
   assert.equal((await hit(env, '/checkout', { headers: { 'Sec-Purpose': 'prefetch' } })).status, 204);
-  for (const ua of ['Googlebot/2.1', 'facebookexternalhit/1.1', 'Slackbot-LinkExpanding', 'TikTok-preview-bot', '']) assert.equal(await to(hit(env, '/checkout', { headers: { 'User-Agent': ua } })), FULL);
+  for (const ua of ['Googlebot/2.1', 'facebookexternalhit/1.1', 'Slackbot-LinkExpanding', 'TikTok-preview-bot', '']) {
+    assert.equal(await to(hit(env, '/checkout', { headers: { 'User-Agent': ua } })), FULL);
+    assert.equal((await (await post(env, '/checkout/next', { headers: { 'User-Agent': ua } })).json()).url, FULL);
+  }
   assert.equal(db.count(), 0);
   assert.equal(await to(hit({ FULL_CHECKOUT_OPEN: 'true' }, '/checkout', person)), FULL);
   const broken = { prepare: () => ({ first: async () => { throw new Error('d1 down'); } }) };
@@ -29,11 +47,21 @@ test('prefetches, HEAD, bots and link previews take no slot; no counter means th
   const odd = { prepare: () => ({ first: async () => ({ value: 'x' }) }) };
   assert.equal(await to(hit({ FULL_CHECKOUT_OPEN: 'true', CHECKOUT_DB: odd }, '/checkout', person)), FULL);
 });
-test('Instagram and TikTok in-app visitors rotate like anyone else', async () => {
+test('Instagram and TikTok in-app visitors alternate like anyone else', async () => {
   const env = { FULL_CHECKOUT_OPEN: 'true', CHECKOUT_DB: counter() };
   const seen = [];
   for (const ua of ['Mozilla/5.0 (iPhone) Instagram 330.0', 'Mozilla/5.0 (iPhone) musical_ly_35.1.0 JsSdk/2.0', 'Mozilla/5.0 (iPhone) Instagram 330.0']) seen.push(await to(hit(env, '/checkout', { headers: { 'User-Agent': ua } })));
-  assert.deepEqual(seen, [REGULAR, REGULAR, FULL]);
+  assert.deepEqual(seen, [REGULAR, FULL, REGULAR]);
+});
+test('visitors who came through /dcj skip the rotation everywhere and count nothing', async () => {
+  const db = counter(), env = { FULL_CHECKOUT_OPEN: 'true', CHECKOUT_DB: db };
+  const aff = { headers: { ...person.headers, Cookie: 'x=1; tu_aff=dcj; y=2' } };
+  for (let i = 0; i < 4; i++) {
+    assert.equal(await to(hit(env, '/checkout?utm_source=ig', aff)), FULL + '&utm_source=ig');
+    assert.equal((await (await post(env, '/checkout/next', aff)).json()).url, FULL);
+  }
+  assert.equal(db.count(), 0);
+  for (const bad of ['tu_aff=other', 'xtu_aff=dcj', 'tu_aff=dcjx']) assert.equal(await to(hit({ ...env, CHECKOUT_DB: counter() }, '/checkout', { headers: { ...person.headers, Cookie: bad } })), REGULAR);
 });
 test('the two switches are independent', async () => {
   const base = { CHECKOUT_URL_CALLS: STARTER }; // no counter: the affiliate link
@@ -89,14 +117,6 @@ test('the fallback /checkout keeps ad IDs and UTMs, and never lets the address c
 
 const PAGE = '<a href="/checkout" data-checkout class="x">Buy</a><a href="/checkout/calls" data-plan="calls">Starter</a><a href="/#support">Help</a>';
 const assets = (body = PAGE, type = 'text/html; charset=utf-8', status = 200) => ({ fetch: async () => new Response(body, { status, headers: { 'Content-Type': type, ETag: '"x"' } }) });
-test('selling pages point their checkout buttons straight at Whop while Full Access is open', async () => {
-  for (const path of ['/', '/join/', '/call-booked/', '/es/', '/?lang=es']) {
-    const html = await (await hit({ FULL_CHECKOUT_OPEN: 'true', ASSETS: assets() }, path)).text();
-    assert.ok(html.includes(`href="${FULL}" data-checkout`), path);
-    assert.ok(html.includes('href="/checkout/calls"') && html.includes('href="/#support"'), 'other links are untouched');
-    assert.ok(!html.includes('href="/checkout" data-checkout'));
-  }
-});
 test('closed, wrong type, errors and HEAD leave the page exactly as it is', async () => {
   for (const [env, path, init] of [
     [{ FULL_CHECKOUT_OPEN: 'false', ASSETS: assets() }, '/join/'],
@@ -116,29 +136,43 @@ test('the pixel is on the page that says checkout is closed, once, for the right
   assert.equal(html.split('https://t.whop.tw').length - 1, 1);
 });
 
-test('selling pages rotate per visit: every button on one page gets the same link, one slot per page', async () => {
+const GET = (env, path, init = person) => hit(env, path, init);
+const links = (html) => [...html.matchAll(/href="([^"]+)" data-checkout/g)].map((m) => m[1]);
+test('main pages keep their /checkout buttons and never use a slot on load', async () => {
   const db = counter(), env = { FULL_CHECKOUT_OPEN: 'true', CHECKOUT_DB: db, ASSETS: assets() };
-  const links = [];
-  for (const path of ['/', '/?lang=es', '/join/', '/call-booked/', '/es/', '/']) {
-    const html = await (await hit(env, path, person)).text();
-    const found = [...html.matchAll(/href="([^"]+)" data-checkout/g)].map((m) => m[1]);
-    assert.equal(found.length, 1);
-    links.push(found[0]);
-  }
-  assert.deepEqual(links, [REGULAR, REGULAR, FULL, REGULAR, REGULAR, FULL]);
-  assert.equal(db.count(), 6);
-  const many = { FULL_CHECKOUT_OPEN: 'true', CHECKOUT_DB: counter(), ASSETS: assets(PAGE + PAGE + PAGE) };
-  const html = await (await hit(many, '/', person)).text();
-  assert.equal(new Set([...html.matchAll(/href="([^"]+)" data-checkout/g)].map((m) => m[1])).size, 1);
-  assert.equal(many.CHECKOUT_DB.count(), 1);
-  const none = { FULL_CHECKOUT_OPEN: 'true', CHECKOUT_DB: counter(), ASSETS: assets('<p>no buttons</p>') };
-  await hit(none, '/', person);
-  assert.equal(none.CHECKOUT_DB.count(), 0);
-});
-test('rotated pages are never cached, and a closed switch leaves them alone', async () => {
-  const res = await hit({ FULL_CHECKOUT_OPEN: 'true', CHECKOUT_DB: counter(), ASSETS: assets() }, '/join/', person);
-  assert.equal(res.headers.get('Cache-Control'), 'private, no-cache');
-  const db = counter(), closed = await hit({ FULL_CHECKOUT_OPEN: 'false', CHECKOUT_DB: db, ASSETS: assets() }, '/join/', person);
-  assert.equal(await closed.text(), PAGE);
+  for (const path of ['/', '/?lang=es', '/join/', '/call-booked/', '/es/']) assert.deepEqual(links(await (await GET(env, path)).text()), ['/checkout']);
   assert.equal(db.count(), 0);
+});
+test('/dcj is the homepage with every buy button on the affiliate checkout, outside the rotation', async () => {
+  const db = counter(), page = PAGE + '<a href="/?lang=en" data-setlang="en">EN</a><a href="/?lang=es" data-setlang="es">ES</a><meta name="viewport" content="x">';
+  const env = { FULL_CHECKOUT_OPEN: 'true', CHECKOUT_DB: db, ASSETS: { fetch: async (r) => new Response((new URL(r.url).pathname === '/es/' ? 'ES' : 'EN') + page, { headers: { 'Content-Type': 'text/html' } }) } };
+  for (const [path, which] of [['/dcj', 'EN'], ['/dcj?lang=en&utm_source=ig', 'EN'], ['/dcj?lang=es', 'ES']]) {
+    const res = await GET(env, path), html = await res.text();
+    assert.ok(html.startsWith(which), path);
+    assert.deepEqual(links(html), [FULL]);
+    assert.ok(html.includes('href="/dcj?lang=en"') && html.includes('href="/dcj?lang=es"') && !html.includes('href="/?lang='));
+    assert.ok(html.includes('<meta name="robots" content="noindex,nofollow">'));
+    assert.match(res.headers.get('Set-Cookie'), /^tu_aff=dcj; Path=\/; Max-Age=2592000; SameSite=Lax; Secure$/);
+    assert.equal(res.headers.get('Cache-Control'), 'private, no-cache');
+  }
+  assert.equal(db.count(), 0);
+  const slash = await GET(env, '/dcj/?lang=es&utm_source=ig');
+  assert.equal(slash.status, 308);
+  assert.equal(slash.headers.get('Location'), 'https://x.test/dcj?lang=es&utm_source=ig');
+  assert.equal((await hit(env, '/dcj', { method: 'POST' })).status, 405);
+});
+test('/dcj when checkout is closed keeps the /checkout buttons (not open yet) and still sets nothing sold', async () => {
+  const env = { FULL_CHECKOUT_OPEN: 'false', ASSETS: assets() };
+  assert.deepEqual(links(await (await GET(env, '/dcj')).text()), ['/checkout']);
+});
+test('after /dcj, every selling page gives that visitor the affiliate checkout; others are unchanged', async () => {
+  const env = { FULL_CHECKOUT_OPEN: 'true', CHECKOUT_DB: counter(), ASSETS: assets() };
+  const aff = { headers: { ...person.headers, Cookie: 'tu_aff=dcj' } };
+  for (const path of ['/', '/?lang=es', '/join/', '/call-booked/', '/es/']) {
+    assert.deepEqual(links(await (await GET(env, path, aff)).text()), [FULL], path);
+    assert.deepEqual(links(await (await GET(env, path)).text()), ['/checkout'], path);
+  }
+  assert.equal(env.CHECKOUT_DB.count(), 0);
+  const res = await GET(env, '/join/', aff);
+  assert.equal(res.headers.get('Set-Cookie'), null);
 });

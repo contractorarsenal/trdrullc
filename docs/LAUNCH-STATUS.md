@@ -1,7 +1,7 @@
 # Trader U 3.0: what is left
 
 ## Ready
-- Website, mobile design and Full Access checkout (rotation: 2 regular : 1 affiliate per cycle of 3 visits, same plan and price)
+- Website, mobile design and Full Access checkout (rotation: 1 regular : 1 affiliate per checkout click, same plan and price; /dcj always uses the affiliate checkout)
 - Starter Access checkout link connected; page shows "Opening soon"
 - Contact form (sends through the existing Web3Forms inbox)
 
