@@ -92,7 +92,7 @@ await c.size(390, 844);
 {
   const r = await fetch(`${U}/checkout?utm_source=x&ttclid=t1&a=evil`, { redirect: 'manual' });
   const to = new URL(r.headers.get('location'));
-  check('/checkout fallback: 302 to the same plan, affiliate code fixed, ad IDs kept', r.status === 302 && to.pathname === '/checkout/plan_ZGMrESSXs8qbw' && to.searchParams.get('a') === 'dotcomjay' && to.searchParams.get('ttclid') === 't1' && to.searchParams.getAll('a').length === 1, to.href);
+  check('/checkout fallback: 302 to the same plan (regular or affiliate, never a spoofed code), ad IDs kept', r.status === 302 && to.pathname === '/checkout/plan_ZGMrESSXs8qbw' && [null, 'dotcomjay'].includes(to.searchParams.get('a')) && to.searchParams.get('ttclid') === 't1' && to.searchParams.getAll('a').length <= 1, to.href);
 }
 
 // ── /call-booked/: only a Calendly booking counts ──

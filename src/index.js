@@ -5,23 +5,44 @@
 // through this fetch handler (home page language, checkout, support, video); everything else is
 // served directly from static assets.
 //
-// /checkout is an uncached 302 redirect to the one Full Access checkout
-// (CHECKOUT_URL below), for every visitor. Prefetch and HEAD/OPTIONS get an
-// empty 204 so Whop is not opened before someone actually taps.
+// /checkout is an uncached 302 redirect to a Full Access checkout picked by the rotation below. Prefetch and
+// HEAD/OPTIONS get an empty 204 so Whop is not opened before someone actually taps.
 //
 // The whole route is held closed unless the FULL_CHECKOUT_OPEN var is "true".
 //
 // Whop attribution: the Whop Pixel (src/pixel.js) adds a visitor to a whop.com link only when that link is
 // followed as a normal <a href>, so a redirect through /checkout cannot carry it. The pages that sell
 // (home in both languages, /join/, /call-booked/) are therefore served through this Worker, which swaps every
-// <a data-checkout href="/checkout"> for the real checkout URL while FULL_CHECKOUT_OPEN is "true". While it is
-// not, the links stay on /checkout and keep answering "not open yet". /checkout itself still works for old links.
+// <a data-checkout href="/checkout"> for the checkout URL picked by the rotation below while FULL_CHECKOUT_OPEN is
+// "true". While it is not, the links stay on /checkout and keep answering "not open yet". /checkout itself
+// still works for old links and uses the same rotation.
 
 import { handleSupport } from "./support.js";
 import { pixelHead } from "./pixel.js";
 
 const FULL_PLAN = "https://whop.com/checkout/plan_ZGMrESSXs8qbw";
-const CHECKOUT_URL = `${FULL_PLAN}?a=dotcomjay`;
+const AFFILIATE_URL = `${FULL_PLAN}?a=dotcomjay`; // the Full Access plan with the affiliate code
+const REGULAR_URL = FULL_PLAN; // the same plan and price, no affiliate code
+
+// Checkout rotation: in every cycle of 3 page visits (or /checkout opens), visits 1 and 2 get the regular
+// link and visit 3 gets the affiliate link. The position comes from the shared D1 counter (checkout_counter),
+// advanced atomically. Prefetches, bots and link previews do not use a slot, and any counter problem falls
+// back to the affiliate link, so a visitor always gets a working checkout.
+const CHECKOUT_CYCLE = 3;
+const AFFILIATE_SLOT = 3;
+const NOT_A_PERSON = /bot|crawl|spider|preview|facebookexternalhit|slurp|headless|lighthouse|pingdom|monitor|curl|wget/i;
+
+export async function nextCheckout(request, env) {
+  const agent = request.headers.get("User-Agent") || "";
+  if (!env.CHECKOUT_DB || isPrefetchRequest(request) || !agent || NOT_A_PERSON.test(agent)) return AFFILIATE_URL;
+  try {
+    const row = await env.CHECKOUT_DB.prepare("UPDATE checkout_counter SET value = value + 1 WHERE id = 1 RETURNING value").first();
+    if (!row || !Number.isInteger(row.value)) return AFFILIATE_URL;
+    return ((row.value - 1) % CHECKOUT_CYCLE) + 1 === AFFILIATE_SLOT ? AFFILIATE_URL : REGULAR_URL;
+  } catch (err) {
+    return AFFILIATE_URL;
+  }
+}
 
 const NO_STORE_HEADERS = {
   "Cache-Control": "no-store, no-cache",
@@ -30,7 +51,7 @@ const NO_STORE_HEADERS = {
 const ALLOW_HEADER = { Allow: "GET, HEAD, OPTIONS" };
 
 // Ad IDs and UTMs are carried through to the checkout; nothing else is, and the affiliate code (a) is
-// fixed in CHECKOUT_URL and can never be replaced from the address.
+// fixed in AFFILIATE_URL and can never be replaced from the address.
 const TRACKING_PARAM = /^(utm_[a-z_]+|fbclid|ttclid|gclid|wbraid|gbraid|msclkid|twclid)$/i;
 export function withTracking(base, params) {
   const out = new URL(base);
@@ -46,10 +67,15 @@ export async function servePage(request, env, assetRequest = request) {
   const res = await env.ASSETS.fetch(assetRequest);
   const html = (res.headers.get("Content-Type") || "").includes("text/html");
   if (request.method !== "GET" || res.status !== 200 || !html || env.FULL_CHECKOUT_OPEN !== "true") return res;
-  const page = (await res.text()).split('href="/checkout" data-checkout').join(`href="${CHECKOUT_URL}" data-checkout`);
+  const MARK = 'href="/checkout" data-checkout';
+  let page = await res.text();
+  // one link for the whole page, so every button on it goes to the same checkout; the pages that sell have
+  // different content per visitor, so they are never cached
+  if (page.includes(MARK)) page = page.split(MARK).join(`href="${await nextCheckout(request, env)}" data-checkout`);
   const headers = new Headers(res.headers);
   headers.delete("ETag");
   headers.delete("Content-Length");
+  headers.set("Cache-Control", "private, no-cache");
   return new Response(page, { status: 200, headers });
 }
 function isPrefetchRequest(request) {
@@ -78,7 +104,7 @@ async function handleCheckoutGet(request, env) {
   return new Response(null, {
     status: 302,
     headers: {
-      Location: withTracking(CHECKOUT_URL, new URL(request.url).searchParams),
+      Location: withTracking(await nextCheckout(request, env), new URL(request.url).searchParams),
       ...NO_STORE_HEADERS,
     },
   });

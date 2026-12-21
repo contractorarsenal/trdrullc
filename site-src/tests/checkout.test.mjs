@@ -8,17 +8,35 @@ const counter = () => { let v = 0; return { count: () => v, prepare: () => ({ fi
 const hit = (env, path, init) => worker.fetch(new Request('https://x.test' + path, init), env);
 const to = async (r) => (await r).headers.get('Location');
 
-test('Full Access always goes to the affiliate checkout; no rotation, parameter kept', async () => {
-  const db = counter(), env = { FULL_CHECKOUT_OPEN: 'true', CHECKOUT_DB: db, CHECKOUT_URL_AFFILIATE: 'https://example.test/old' };
-  for (const path of ['/checkout', '/checkout/', '/checkout?a=someoneelse', '/checkout?foo=bar']) {
-    for (const ua of ['Mozilla/5.0', 'Instagram', 'TikTok']) assert.equal(await to(hit(env, path, { headers: { 'User-Agent': ua } })), FULL);
-  }
+const REGULAR = 'https://whop.com/checkout/plan_ZGMrESSXs8qbw';
+const person = { headers: { 'User-Agent': 'Mozilla/5.0 (iPhone) Safari' } };
+test('Full Access rotates 2 regular : 1 affiliate; same plan, affiliate code never taken from the address', async () => {
+  const db = counter(), env = { FULL_CHECKOUT_OPEN: 'true', CHECKOUT_DB: db };
+  const seen = [];
+  for (let i = 0; i < 6; i++) seen.push(await to(hit(env, i % 2 ? '/checkout/?a=someoneelse' : '/checkout', person)));
+  assert.deepEqual(seen, [REGULAR, REGULAR, FULL, REGULAR, REGULAR, FULL]);
+  assert.equal(db.count(), 6);
+});
+test('prefetches, HEAD, bots and link previews take no slot; no counter means the affiliate link', async () => {
+  const db = counter(), env = { FULL_CHECKOUT_OPEN: 'true', CHECKOUT_DB: db };
   assert.equal((await hit(env, '/checkout', { method: 'HEAD' })).status, 204);
   assert.equal((await hit(env, '/checkout', { headers: { 'Sec-Purpose': 'prefetch' } })).status, 204);
+  for (const ua of ['Googlebot/2.1', 'facebookexternalhit/1.1', 'Slackbot-LinkExpanding', 'TikTok-preview-bot', '']) assert.equal(await to(hit(env, '/checkout', { headers: { 'User-Agent': ua } })), FULL);
   assert.equal(db.count(), 0);
+  assert.equal(await to(hit({ FULL_CHECKOUT_OPEN: 'true' }, '/checkout', person)), FULL);
+  const broken = { prepare: () => ({ first: async () => { throw new Error('d1 down'); } }) };
+  assert.equal(await to(hit({ FULL_CHECKOUT_OPEN: 'true', CHECKOUT_DB: broken }, '/checkout', person)), FULL);
+  const odd = { prepare: () => ({ first: async () => ({ value: 'x' }) }) };
+  assert.equal(await to(hit({ FULL_CHECKOUT_OPEN: 'true', CHECKOUT_DB: odd }, '/checkout', person)), FULL);
+});
+test('Instagram and TikTok in-app visitors rotate like anyone else', async () => {
+  const env = { FULL_CHECKOUT_OPEN: 'true', CHECKOUT_DB: counter() };
+  const seen = [];
+  for (const ua of ['Mozilla/5.0 (iPhone) Instagram 330.0', 'Mozilla/5.0 (iPhone) musical_ly_35.1.0 JsSdk/2.0', 'Mozilla/5.0 (iPhone) Instagram 330.0']) seen.push(await to(hit(env, '/checkout', { headers: { 'User-Agent': ua } })));
+  assert.deepEqual(seen, [REGULAR, REGULAR, FULL]);
 });
 test('the two switches are independent', async () => {
-  const base = { CHECKOUT_DB: counter(), CHECKOUT_URL_CALLS: STARTER };
+  const base = { CHECKOUT_URL_CALLS: STARTER }; // no counter: the affiliate link
   const fullOnly = { ...base, FULL_CHECKOUT_OPEN: 'true', STARTER_CHECKOUT_OPEN: 'false' };
   assert.equal(await to(hit(fullOnly, '/checkout')), FULL);
   assert.equal((await hit(fullOnly, '/checkout/calls')).status, 503);
@@ -96,4 +114,31 @@ test('the pixel is on the page that says checkout is closed, once, for the right
   const html = await (await hit({ FULL_CHECKOUT_OPEN: 'false' }, '/checkout')).text();
   assert.equal(html.split('whop.setScope("biz_3eVJUF2cOGYU3z")').length - 1, 1);
   assert.equal(html.split('https://t.whop.tw').length - 1, 1);
+});
+
+test('selling pages rotate per visit: every button on one page gets the same link, one slot per page', async () => {
+  const db = counter(), env = { FULL_CHECKOUT_OPEN: 'true', CHECKOUT_DB: db, ASSETS: assets() };
+  const links = [];
+  for (const path of ['/', '/?lang=es', '/join/', '/call-booked/', '/es/', '/']) {
+    const html = await (await hit(env, path, person)).text();
+    const found = [...html.matchAll(/href="([^"]+)" data-checkout/g)].map((m) => m[1]);
+    assert.equal(found.length, 1);
+    links.push(found[0]);
+  }
+  assert.deepEqual(links, [REGULAR, REGULAR, FULL, REGULAR, REGULAR, FULL]);
+  assert.equal(db.count(), 6);
+  const many = { FULL_CHECKOUT_OPEN: 'true', CHECKOUT_DB: counter(), ASSETS: assets(PAGE + PAGE + PAGE) };
+  const html = await (await hit(many, '/', person)).text();
+  assert.equal(new Set([...html.matchAll(/href="([^"]+)" data-checkout/g)].map((m) => m[1])).size, 1);
+  assert.equal(many.CHECKOUT_DB.count(), 1);
+  const none = { FULL_CHECKOUT_OPEN: 'true', CHECKOUT_DB: counter(), ASSETS: assets('<p>no buttons</p>') };
+  await hit(none, '/', person);
+  assert.equal(none.CHECKOUT_DB.count(), 0);
+});
+test('rotated pages are never cached, and a closed switch leaves them alone', async () => {
+  const res = await hit({ FULL_CHECKOUT_OPEN: 'true', CHECKOUT_DB: counter(), ASSETS: assets() }, '/join/', person);
+  assert.equal(res.headers.get('Cache-Control'), 'private, no-cache');
+  const db = counter(), closed = await hit({ FULL_CHECKOUT_OPEN: 'false', CHECKOUT_DB: db, ASSETS: assets() }, '/join/', person);
+  assert.equal(await closed.text(), PAGE);
+  assert.equal(db.count(), 0);
 });

@@ -179,3 +179,10 @@ The official Whop Pixel (account `biz_3eVJUF2cOGYU3z`) is on every page we host.
   - TikTok EN `https://traderuinsider.com/?utm_source=tiktok&utm_medium=bio&utm_campaign=full_access&utm_content=en`
   - TikTok ES `https://traderuinsider.com/?lang=es&utm_source=tiktok&utm_medium=bio&utm_campaign=full_access&utm_content=es`
 - Tests (nothing reaches Whop): `node tools/pixel.mjs`, `node tools/lang.mjs`, `node tools/test.mjs <dir>`, `node tools/mobile.mjs` in `site-src` with `npx wrangler dev --port 8790` running.
+
+### J. Checkout rotation (2 regular : 1 affiliate)
+- Every cycle of 3 visits: visits 1 and 2 get the regular Full Access link (`plan_ZGMrESSXs8qbw`, no affiliate code), visit 3 gets the same plan with `a=dotcomjay`. Same plan and price either way. The position comes from the D1 counter `checkout_counter` (database `traderu-checkout`, binding `CHECKOUT_DB`).
+- A "visit" is a page load of `/`, `/?lang=es`, `/es/`, `/join/` or `/call-booked/` (every button on that page gets the same link, so Whop's pixel tag and attribution still work), or an open of the old `/checkout` address. Prefetches, bots and link previews take no slot and get the affiliate link. If the counter is unavailable the visitor gets the affiliate link.
+- To change the mix, edit `CHECKOUT_CYCLE` and `AFFILIATE_SLOT` in `src/index.js` (for example 2 regular : 1 affiliate is cycle 3, slot 3). To stop rotating, set the cycle to 1 with the affiliate slot 1. The old counter value keeps counting; resetting it is not needed.
+- See the real split: `npx wrangler d1 execute traderu-checkout --remote --command "SELECT value FROM checkout_counter"` (counts page loads, not clicks or sales). Sales by link type are in Whop: sales with the affiliate code show under the affiliate; the regular link has no code.
+- Test: `node tools/rotation.mjs` (exact cycle locally), `BASE=https://traderuinsider.com node tools/rotation.mjs` (live sanity check).
