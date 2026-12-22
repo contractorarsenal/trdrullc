@@ -32,10 +32,6 @@
     }
   },
   "hero": {
-    "title": {
-      "en": "Learn how to <em>trade.</em>",
-      "es": "Aprende a hacer <em>trading.</em>"
-    },
     "text": {
       "en": "Learn to trade memecoins with the Trader U community.",
       "es": "Te enseñamos cómo comprar y vender memecoins, paso a paso."
@@ -67,7 +63,7 @@
       "es": "Ideas de trading"
     },
     "callsText": {
-      "en": "See what our callers are watching and why they&rsquo;re interested.",
+      "en": "See what our callers are watching and why they’re interested.",
       "es": "Mira qué ideas compartimos en Discord y por qué nos interesaron."
     },
     "callsImageAlt": {
@@ -142,7 +138,7 @@
         "es": "Elige tu salida antes de comprar."
       },
       {
-        "en": "Don&rsquo;t chase a pump.",
+        "en": "Don’t chase a pump.",
         "es": "No persigas un pump."
       },
       {
@@ -156,10 +152,6 @@
     }
   },
   "trenches": {
-    "title": {
-      "en": "Inside the <em>trenches</em>",
-      "es": "Ideas de <em>trading</em>"
-    },
     "lead": {
       "en": "Past calls from the server. Tap a card to look closer.",
       "es": "Estas son ideas que compartimos antes en Discord. Toca una tarjeta para ver los detalles."
@@ -203,15 +195,11 @@
       "es": "La tarjeta marca"
     },
     "exampleNote": {
-      "en": "A past example picked because it moved. Most don&rsquo;t do this.",
+      "en": "A past example picked because it moved. Most don’t do this.",
       "es": "Un ejemplo anterior que elegimos porque se movió. La mayoría no hace esto."
     }
   },
   "members": {
-    "title": {
-      "en": "The <em>community</em>",
-      "es": "La <em>comunidad</em>"
-    },
     "founderImageAlt": {
       "en": "Chepeex, founder of Trader U, at a gas station at night",
       "es": "Chepeex, fundador de Trader U, en una gasolinera de noche"
@@ -224,10 +212,6 @@
       "en": "Lessons, student chat, student help and people talking about the market. Nobody trades for you.",
       "es": "Lecciones, chat de estudiantes, ayuda y gente hablando del mercado. Nadie opera por ti."
     },
-    "videosTitle": {
-      "en": "Hear from <em>our members.</em>",
-      "es": "Lo que dicen <em>nuestros miembros.</em>"
-    },
     "risk": {
       "en": "Individual experiences, not typical results. Trading memecoins is high risk and you can lose what you put in.",
       "es": "Son experiencias personales, no resultados típicos. Operar con memecoins es de alto riesgo y puedes perder lo que pongas."
@@ -239,7 +223,7 @@
       "es": "Preguntas"
     },
     "lead": {
-      "en": "Still stuck? Send us a message and we&rsquo;ll email you back.",
+      "en": "Still stuck? Send us a message and we’ll email you back.",
       "es": "¿Sigues con dudas? Envíanos un mensaje y te respondemos por correo."
     },
     "whatIsQuestion": {
@@ -251,19 +235,15 @@
       "es": "Trader U es una comunidad privada de trading. Aprendes a investigar memecoins, leer gráficas, manejar el riesgo y saber cuándo entrar y salir de un trade."
     },
     "beginnerQuestion": {
-      "en": "I&rsquo;ve never traded before. Can I still join?",
+      "en": "I’ve never traded before. Can I still join?",
       "es": "Nunca he hecho trading. ¿Puedo unirme?"
     },
     "beginnerAnswer": {
-      "en": "Absolutely. Trader U is beginner-friendly. We walk you through the fundamentals so you can start learning even if you&rsquo;ve never traded before.",
+      "en": "Absolutely. Trader U is beginner-friendly. We walk you through the fundamentals so you can start learning even if you’ve never traded before.",
       "es": "Claro. Trader U es para principiantes. Te explicamos lo básico, paso a paso, aunque nunca hayas hecho trading."
     }
   },
   "joinPage": {
-    "heroTitle": {
-      "en": "Know what you’re buying. <em>Know when to get out.</em>",
-      "es": "Entiende lo que compras. <em>Aprende cuándo salir.</em>"
-    },
     "heroText": {
       "en": "Learn how to research memecoins, plan your trades, and manage your risk with Trader U.",
       "es": "Aprende a investigar memecoins, planear tus trades y manejar tu riesgo con Trader U."

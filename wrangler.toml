@@ -2,6 +2,10 @@ name = "traderullc"
 main = "src/index.js"
 compatibility_date = "2026-07-29"
 
+# Rebuild the pages from site-src (wording in site-src/copy.json) before every deploy or version upload.
+[build]
+command = "cd site-src && npm ci --no-audit --no-fund && npm run build"
+
 [assets]
 directory = "."
 binding = "ASSETS"

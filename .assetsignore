@@ -22,3 +22,6 @@ site-src
 # Membership automation is its own Worker; docs are internal
 automation
 docs
+
+# Dependencies installed by the build (site-src/node_modules is already covered by site-src above)
+node_modules

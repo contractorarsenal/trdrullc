@@ -7,15 +7,18 @@ const TELEGRAM = 'https://t.me/+9yaCOQhFVAcxYTZh';
 // The amount the Full Access checkout charges before taxes and fees.
 const PRICE = 299.99;
 
-// Editable wording for this page: the "joinPage" group in copy.json. Links, prices and buttons stay here.
+// Editable wording for this page: the "joinPage" group in copy.json, plain text that is HTML-escaped here.
+// Wording that needs markup, links, prices and buttons stay in this file.
 const COPY = JSON.parse(readFileSync(new URL('./copy.json', import.meta.url), 'utf8')).joinPage;
+
+const escapeHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 export function joinPage({ css, bonus }) {
   // one string in each language; the CSS shows the one matching <html lang>
   const t = (en, es) => `<span data-l="en">${en}</span><span data-l="es" lang="es">${es}</span>`;
   const pair = (p, key) => {
     if (!p || typeof p.en !== 'string' || typeof p.es !== 'string' || !p.en.trim() || !p.es.trim()) throw new Error(`copy.json: "joinPage.${key}" needs non-empty "en" and "es" text`);
-    return t(p.en, p.es);
+    return t(escapeHtml(p.en), escapeHtml(p.es));
   };
   const c = (key) => pair(COPY?.[key], key);
   const cl = (key) => {
@@ -121,7 +124,7 @@ html[lang=en] [data-l=es],html[lang=es] [data-l=en]{display:none}
 <section class="j-hero">
   <div class="wrap">
     ${img('/assets/fx/pass-full.webp', 720, 960, 'Trader U Full Access card', 'Tarjeta Full Access de Trader U', 'class="card-art" fetchpriority="high"')}
-    <h1>${c('heroTitle')}</h1>
+    <h1>${t("Know what you’re buying. <em>Know when to get out.</em>", 'Entiende lo que compras. <em>Aprende cuándo salir.</em>')}</h1>
     <p class="j-sub">${c('heroText')}</p>
     ${telegram('telegram_hero')}
     ${full('join_hero')}

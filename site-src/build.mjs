@@ -24,12 +24,14 @@ const duoRow = (row) => (SHOW_STARTER ? [row] : []);
 let ES = false;
 const t = (en, es) => (ES ? es : en);
 /* Editable page wording lives in copy.json as { group: { key: { en, es } } } (or a list of { en, es }).
-   c('hero.title') picks the language the same way t() does; cl('what.mindsetHabits') returns a list.
-   Prices, plan names, links, checkout buttons and tracking stay in this file, not in copy.json. */
+   It is plain text: c('hero.text') picks the language the same way t() does and HTML-escapes it, so it is
+   safe in text and in attributes; cl('what.mindsetHabits') returns a list. Wording that needs markup,
+   prices, plan names, links, checkout buttons and tracking stay in this file, not in copy.json. */
+const escapeHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const COPY = JSON.parse(read('copy.json'));
 const pair = (p, key) => {
   if (!p || typeof p.en !== 'string' || typeof p.es !== 'string' || !p.en.trim() || !p.es.trim()) throw new Error(`copy.json: "${key}" needs non-empty "en" and "es" text`);
-  return t(p.en, p.es);
+  return escapeHtml(t(p.en, p.es));
 };
 const copyAt = (key) => key.split('.').reduce((o, k) => (o && Object.hasOwn(o, k) ? o[k] : undefined), COPY);
 const c = (key) => pair(copyAt(key), key);
@@ -217,7 +219,7 @@ ${read('styles.css')}</style>
 <section class="hero${SHOW_STARTER ? '' : ' solo'}" id="hero">
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <h1><span class="line"><span style="--i:0">${c('hero.title')}</span></span></h1>
+      <h1><span class="line"><span style="--i:0">${t('Learn how to <em>trade.</em>', 'Aprende a hacer <em>trading.</em>')}</span></span></h1>
       <p class="hero-sub">${c('hero.text')}</p>
       <div class="hero-act">${join('hero', undefined, false)}<a href="#what" class="hero-more" data-track="see_included">${t('See what&rsquo;s included', 'Ver qué incluye')} &darr;</a></div>
     </div>
@@ -313,7 +315,7 @@ ${SHOW_STARTER ? `<section id="pricing" class="sec pricing">
 <section id="trenches" class="sec trenches">
   <div class="wrap">
     <div class="head-row">
-      <h2 class="giant">${lines(c('trenches.title'))}</h2>
+      <h2 class="giant">${lines(t('Inside the <em>trenches</em>', 'Ideas de <em>trading</em>'))}</h2>
       <div class="rail-controls">
         <button type="button" data-step="-1" aria-label="${t('Previous card', 'Tarjeta anterior')}">&larr;</button>
         <button type="button" id="rail-pause" aria-pressed="false">${t('Pause', 'Pausar')}</button>
@@ -344,7 +346,7 @@ ${SHOW_STARTER ? `<section id="pricing" class="sec pricing">
 
 <section id="members" class="sec members">
   <div class="wrap">
-    <h2 class="giant">${lines(c('members.title'))}</h2>
+    <h2 class="giant">${lines(t('The <em>community</em>', 'La <em>comunidad</em>'))}</h2>
     <div class="community">
       <figure class="photo"><img src="/assets/img/founder.jpg" width="900" height="1200" loading="lazy" decoding="async" alt="${c('members.founderImageAlt')}"><figcaption>${c('members.founderCaption')}</figcaption></figure>
       <div class="film">
@@ -352,7 +354,7 @@ ${SHOW_STARTER ? `<section id="pricing" class="sec pricing">
         <p class="lead">${c('members.lead')}</p>
       </div>
     </div>
-    <h2 class="giant hear">${lines(c('members.videosTitle'))}</h2>
+    <h2 class="giant hear">${lines(t('Hear from <em>our members.</em>', 'Lo que dicen <em>nuestros miembros.</em>'))}</h2>
     <div class="videos">${member(1)}${member(2)}</div>
     <p class="risk">${c('members.risk')}</p>
   </div>
