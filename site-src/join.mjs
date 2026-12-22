@@ -1,14 +1,27 @@
 // Builds /join: a short landing page in English and Spanish. Telegram first, Full Access second.
 // Both languages are in the page and share one set of links. Written by build.mjs.
+import { readFileSync } from 'node:fs';
 import { pixelHead } from '../src/pixel.js';
 const TELEGRAM = 'https://t.me/+9yaCOQhFVAcxYTZh';
 
 // The amount the Full Access checkout charges before taxes and fees.
 const PRICE = 299.99;
 
+// Editable wording for this page: the "joinPage" group in copy.json. Links, prices and buttons stay here.
+const COPY = JSON.parse(readFileSync(new URL('./copy.json', import.meta.url), 'utf8')).joinPage;
+
 export function joinPage({ css, bonus }) {
   // one string in each language; the CSS shows the one matching <html lang>
   const t = (en, es) => `<span data-l="en">${en}</span><span data-l="es" lang="es">${es}</span>`;
+  const pair = (p, key) => {
+    if (!p || typeof p.en !== 'string' || typeof p.es !== 'string' || !p.en.trim() || !p.es.trim()) throw new Error(`copy.json: "joinPage.${key}" needs non-empty "en" and "es" text`);
+    return t(p.en, p.es);
+  };
+  const c = (key) => pair(COPY?.[key], key);
+  const cl = (key) => {
+    if (!Array.isArray(COPY?.[key]) || !COPY[key].length) throw new Error(`copy.json: "joinPage.${key}" must be a list of { "en", "es" }`);
+    return COPY[key].map((p, i) => pair(p, `${key}[${i}]`));
+  };
   // Telegram is the main button. Full Access is the second option, always with its price directly under it.
   const telegram = (cta) =>
     `<a href="${TELEGRAM}" class="btn btn-go" data-cta="${cta}">${t('Join us on Telegram', 'Únete en Telegram')}</a>`;
@@ -18,21 +31,17 @@ export function joinPage({ css, bonus }) {
   const img = (src, w, h, en, es, extra = 'loading="lazy"') =>
     `<img src="${src}" width="${w}" height="${h}" ${extra} decoding="async" alt="${en}" data-alt-en="${en}" data-alt-es="${es}">`;
 
-  const LEARN = [
-    [t('Research a coin before you buy it.', 'Investiga una moneda antes de comprarla.')],
-    [t('Read charts and track wallets.', 'Lee gráficas y rastrea billeteras.')],
-    [t('Plan your entry, your exit and your risk.', 'Planea tu entrada, tu salida y tu riesgo.')],
-  ];
+  const LEARN = cl('learnItems').map((x) => [x]);
   const INSIDE = [
     [img('/assets/img/chart.jpg', 1280, 720, 'A memecoin price chart', 'Gráfica de precio de una memecoin'),
-      t('The complete course', 'El curso completo'),
-      t('Every lesson is open to you as soon as you join.', 'Tienes todas las lecciones disponibles desde que entras.')],
+      c('courseTitle'),
+      c('courseText')],
     [img('/assets/img/founder.jpg', 900, 1200, 'Chepeex, founder of Trader U', 'Chepeex, fundador de Trader U'),
-      t('The private Discord', 'El Discord privado'),
-      t('Ask questions and learn alongside other traders.', 'Haz preguntas y aprende junto a otros traders.')],
+      c('discordTitle'),
+      c('discordText')],
     [img('/assets/img/call-cate-880.jpg', 880, 495, 'A past call card for $CATE', 'Tarjeta de una alerta pasada de $CATE'),
-      t('The member calls channels', 'Los canales de calls para miembros'),
-      t('See what our callers are watching and why.', 'Mira qué monedas siguen nuestros callers y por qué.')],
+      c('callsTitle'),
+      c('callsText')],
   ];
   const TITLE = { en: 'Join Trader U | Memecoin Course and Community', es: 'Únete a Trader U | Curso y comunidad de memecoins' };
   const DESC = 'Learn how to research memecoins, plan your trades and manage your risk with Trader U.';
@@ -112,8 +121,8 @@ html[lang=en] [data-l=es],html[lang=es] [data-l=en]{display:none}
 <section class="j-hero">
   <div class="wrap">
     ${img('/assets/fx/pass-full.webp', 720, 960, 'Trader U Full Access card', 'Tarjeta Full Access de Trader U', 'class="card-art" fetchpriority="high"')}
-    <h1>${t("Know what you’re buying. <em>Know when to get out.</em>", 'Entiende lo que compras. <em>Aprende cuándo salir.</em>')}</h1>
-    <p class="j-sub">${t('Learn how to research memecoins, plan your trades, and manage your risk with Trader U.', 'Aprende a investigar memecoins, planear tus trades y manejar tu riesgo con Trader U.')}</p>
+    <h1>${c('heroTitle')}</h1>
+    <p class="j-sub">${c('heroText')}</p>
     ${telegram('telegram_hero')}
     ${full('join_hero')}
   </div>
@@ -121,7 +130,7 @@ html[lang=en] [data-l=es],html[lang=es] [data-l=en]{display:none}
 
 <section class="sec j-sec">
   <div class="wrap j-wide">
-    <h2 class="giant">${t('What you’ll learn', 'Lo que vas a aprender')}</h2>
+    <h2 class="giant">${c('learnTitle')}</h2>
     <ol class="j-learn">${LEARN.map(([x]) => `<li><span>${x}</span></li>`).join('')}</ol>
   </div>
 </section>
