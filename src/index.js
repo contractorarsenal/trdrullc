@@ -29,12 +29,13 @@ const FULL_PLAN = "https://whop.com/checkout/plan_ZGMrESSXs8qbw";
 const AFFILIATE_URL = `${FULL_PLAN}?a=dotcomjay`; // the Full Access plan with the affiliate code
 const REGULAR_URL = FULL_PLAN; // the same plan and price, no affiliate code
 
-// Checkout rotation: odd clicks get the regular link, even clicks get the affiliate link. The position comes
-// from the shared D1 counter (checkout_counter), advanced atomically once per click. Prefetches, bots and link
+// Checkout rotation: every 7 clicks, 5 get the regular link and 2 get the affiliate link, spread out:
+// regular, regular, AFFILIATE, regular, regular, AFFILIATE, regular. The position comes from the shared D1
+// counter (checkout_counter), advanced atomically once per click. Prefetches, bots and link
 // previews do not use a slot, and any counter problem falls back to the affiliate link, so a visitor always gets
 // a working checkout.
-const CHECKOUT_CYCLE = 2;
-const AFFILIATE_SLOT = 2;
+const CHECKOUT_CYCLE = 7;
+const AFFILIATE_SLOTS = [3, 6]; // positions in the cycle that get the affiliate link
 const AFFILIATE_COOKIE = "tu_aff";
 const AFFILIATE_DAYS = 30;
 
@@ -48,7 +49,7 @@ export async function nextCheckout(request, env) {
   try {
     const row = await env.CHECKOUT_DB.prepare("UPDATE checkout_counter SET value = value + 1 WHERE id = 1 RETURNING value").first();
     if (!row || !Number.isInteger(row.value)) return AFFILIATE_URL;
-    return ((row.value - 1) % CHECKOUT_CYCLE) + 1 === AFFILIATE_SLOT ? AFFILIATE_URL : REGULAR_URL;
+    return AFFILIATE_SLOTS.includes(((row.value - 1) % CHECKOUT_CYCLE) + 1) ? AFFILIATE_URL : REGULAR_URL;
   } catch (err) {
     return AFFILIATE_URL;
   }

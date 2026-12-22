@@ -11,17 +11,21 @@ const to = async (r) => (await r).headers.get('Location');
 const REGULAR = 'https://whop.com/checkout/plan_ZGMrESSXs8qbw';
 const person = { headers: { 'User-Agent': 'Mozilla/5.0 (iPhone) Safari' } };
 const post = (env, path, init = {}) => worker.fetch(new Request('https://x.test' + path, { method: 'POST', ...init }), env);
-test('Full Access alternates 1 regular : 1 affiliate per click; same plan, affiliate code never taken from the address', async () => {
+test('Full Access: 5 regular and 2 affiliate per 7 clicks (R R A R R A R), two full cycles across /checkout and /checkout/next; same plan, affiliate code never taken from the address', async () => {
   const db = counter(), env = { FULL_CHECKOUT_OPEN: 'true', CHECKOUT_DB: db };
+  const R = REGULAR, A = FULL;
   const seen = [];
-  for (let i = 0; i < 6; i++) seen.push(await to(hit(env, i % 2 ? '/checkout/?a=someoneelse' : '/checkout', person)));
-  assert.deepEqual(seen, [REGULAR, FULL, REGULAR, FULL, REGULAR, FULL]);
-  assert.equal(db.count(), 6);
+  for (let i = 0; i < 14; i++) {
+    if (i % 3 === 1) seen.push((await (await post(env, '/checkout/next', person)).json()).url);
+    else seen.push(await to(hit(env, i % 2 ? '/checkout/?a=someoneelse' : '/checkout', person)));
+  }
+  assert.deepEqual(seen, [R, R, A, R, R, A, R, R, R, A, R, R, A, R]);
+  assert.equal(db.count(), 14);
 });
 test('POST /checkout/next counts one click and says which link; /checkout shares the same count', async () => {
   const db = counter(), env = { FULL_CHECKOUT_OPEN: 'true', CHECKOUT_DB: db };
   const next = async () => { const r = await post(env, '/checkout/next', person); assert.equal(r.status, 200); assert.equal(r.headers.get('Cache-Control'), 'no-store, no-cache'); return (await r.json()).url; };
-  assert.deepEqual([await next(), await next(), await to(hit(env, '/checkout', person)), await next()], [REGULAR, FULL, REGULAR, FULL]);
+  assert.deepEqual([await next(), await next(), await to(hit(env, '/checkout', person)), await next()], [REGULAR, REGULAR, FULL, REGULAR]);
   assert.equal(db.count(), 4);
 });
 test('/checkout/next: POST only, same site only, closed means nothing, no counter means the affiliate link', async () => {
@@ -47,11 +51,11 @@ test('prefetches, HEAD, bots and link previews take no slot; no counter means th
   const odd = { prepare: () => ({ first: async () => ({ value: 'x' }) }) };
   assert.equal(await to(hit({ FULL_CHECKOUT_OPEN: 'true', CHECKOUT_DB: odd }, '/checkout', person)), FULL);
 });
-test('Instagram and TikTok in-app visitors alternate like anyone else', async () => {
+test('Instagram and TikTok in-app visitors rotate like anyone else', async () => {
   const env = { FULL_CHECKOUT_OPEN: 'true', CHECKOUT_DB: counter() };
   const seen = [];
   for (const ua of ['Mozilla/5.0 (iPhone) Instagram 330.0', 'Mozilla/5.0 (iPhone) musical_ly_35.1.0 JsSdk/2.0', 'Mozilla/5.0 (iPhone) Instagram 330.0']) seen.push(await to(hit(env, '/checkout', { headers: { 'User-Agent': ua } })));
-  assert.deepEqual(seen, [REGULAR, FULL, REGULAR]);
+  assert.deepEqual(seen, [REGULAR, REGULAR, FULL]);
 });
 test('visitors who came through /dcj skip the rotation everywhere and count nothing', async () => {
   const db = counter(), env = { FULL_CHECKOUT_OPEN: 'true', CHECKOUT_DB: db };

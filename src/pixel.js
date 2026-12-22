@@ -23,8 +23,8 @@ if(!/^(www\\.)?whop\\.com$/i.test(u.hostname))return;a.href=carry(u).href})}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
 function follow(url){var t=document.createElement("a");t.href=carry(new URL(url,location.href)).href;t.style.display="none";document.body.appendChild(t);t.click();setTimeout(function(){t.remove()},3000)}
 document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a[data-checkout]");
-if(!a||a.getAttribute("href")!=="/checkout"||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.hasAttribute("aria-busy")||!window.fetch)return;
-e.preventDefault();a.setAttribute("aria-busy","true");var done=false;
+if(!a||a.getAttribute("href")!=="/checkout"||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!window.fetch)return;
+e.preventDefault();if(a.hasAttribute("aria-busy"))return;a.setAttribute("aria-busy","true");var done=false;
 function end(url){if(done)return;done=true;clearTimeout(timer);a.removeAttribute("aria-busy");follow(url||"/checkout")}
 var timer=setTimeout(function(){end(null)},2000);
 fetch("/checkout/next",{method:"POST",cache:"no-store",credentials:"same-origin"}).then(function(r){return r.ok?r.json():null}).then(function(j){end(j&&j.url&&/^https:\\/\\/whop\\.com\\//.test(j.url)?j.url:null)},function(){end(null)})})})();`;
