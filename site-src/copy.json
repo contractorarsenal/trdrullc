@@ -1,0 +1,294 @@
+{
+  "meta": {
+    "title": {
+      "en": "Trader U 3.0 | Memecoin Course and Community",
+      "es": "Trader U 3.0 | Curso y comunidad de memecoins"
+    },
+    "shareTitle": {
+      "en": "Trader U 3.0 | Learn how to trade.",
+      "es": "Trader U 3.0 | Aprende a hacer trading."
+    }
+  },
+  "nav": {
+    "what": {
+      "en": "What you get",
+      "es": "Qué incluye"
+    },
+    "pricing": {
+      "en": "Pricing",
+      "es": "Precios"
+    },
+    "calls": {
+      "en": "Calls",
+      "es": "Ideas de trading"
+    },
+    "members": {
+      "en": "Members",
+      "es": "Comunidad"
+    },
+    "faq": {
+      "en": "FAQ",
+      "es": "Preguntas"
+    }
+  },
+  "hero": {
+    "text": {
+      "en": "Learn to trade memecoins with the Trader U community.",
+      "es": "Te enseñamos cómo comprar y vender memecoins, paso a paso."
+    }
+  },
+  "what": {
+    "title": {
+      "en": "What you get",
+      "es": "Qué incluye"
+    },
+    "courseTitle": {
+      "en": "The course",
+      "es": "El curso"
+    },
+    "courseText": {
+      "en": "Learn how to research coins, track wallets, read charts and manage your trades.",
+      "es": "Aprende a investigar monedas, seguir billeteras, leer gráficas y manejar tus trades."
+    },
+    "courseImageAlt": {
+      "en": "A memecoin price chart on a trading screen",
+      "es": "Gráfica de precio de una memecoin en una pantalla de trading"
+    },
+    "courseTab": {
+      "en": "Course",
+      "es": "Curso"
+    },
+    "callsTitle": {
+      "en": "The calls",
+      "es": "Ideas de trading"
+    },
+    "callsText": {
+      "en": "See what our callers are watching and why they’re interested.",
+      "es": "Mira qué ideas compartimos en Discord y por qué nos interesaron."
+    },
+    "callsImageAlt": {
+      "en": "A past Trader U call card for $CATE",
+      "es": "Tarjeta de una idea anterior de Trader U para $CATE"
+    },
+    "callsTab": {
+      "en": "Calls",
+      "es": "Ideas"
+    },
+    "communityTitle": {
+      "en": "The community",
+      "es": "La comunidad"
+    },
+    "communityText": {
+      "en": "Ask questions, share ideas and learn alongside other traders in our private Discord.",
+      "es": "Haz preguntas, comparte ideas y aprende con otros traders en nuestro Discord privado."
+    },
+    "communityTab": {
+      "en": "Community",
+      "es": "Comunidad"
+    },
+    "workshopsTitle": {
+      "en": "The workshops",
+      "es": "Los talleres"
+    },
+    "workshopsText": {
+      "en": "Join live sessions covering research, entries, exits and risk management. About 30 minutes, two to three a month.",
+      "es": "Únete a sesiones en vivo sobre investigación, entradas, salidas y manejo de riesgo. Unos 30 minutos, de dos a tres al mes."
+    },
+    "workshopsTopics": [
+      {
+        "en": "Better entries",
+        "es": "Mejores entradas"
+      },
+      {
+        "en": "Risk and position sizing",
+        "es": "Riesgo y tamaño de posición"
+      },
+      {
+        "en": "Taking profit",
+        "es": "Tomar ganancias"
+      },
+      {
+        "en": "Finding coins early",
+        "es": "Encontrar monedas temprano"
+      },
+      {
+        "en": "Reading memecoin charts",
+        "es": "Leer gráficas de memecoins"
+      },
+      {
+        "en": "Your daily routine",
+        "es": "Tu rutina diaria"
+      }
+    ],
+    "workshopsTab": {
+      "en": "Workshops",
+      "es": "Talleres"
+    },
+    "mindsetTitle": {
+      "en": "The mindset",
+      "es": "Mentalidad"
+    },
+    "mindsetText": {
+      "en": "Learn how to control your emotions, avoid chasing pumps and stick to a plan.",
+      "es": "Aprende a controlar tus emociones, no perseguir los pumps y seguir un plan."
+    },
+    "mindsetHabits": [
+      {
+        "en": "Pick your exit before you buy.",
+        "es": "Elige tu salida antes de comprar."
+      },
+      {
+        "en": "Don’t chase a pump.",
+        "es": "No persigas un pump."
+      },
+      {
+        "en": "Write down every trade.",
+        "es": "Anota cada trade."
+      }
+    ],
+    "mindsetTab": {
+      "en": "Mindset",
+      "es": "Mentalidad"
+    }
+  },
+  "trenches": {
+    "lead": {
+      "en": "Past calls from the server. Tap a card to look closer.",
+      "es": "Estas son ideas que compartimos antes en Discord. Toca una tarjeta para ver los detalles."
+    },
+    "risk": {
+      "en": "Each number is how far the token moved after the call, tracked by Phanes. It is not member profit and says nothing about the next one. Most memecoins lose value.",
+      "es": "Cada número es cuánto se movió el token después de que compartimos la idea, según Phanes. No es ganancia de los miembros y no dice nada de la próxima. La mayoría de las memecoins pierden valor."
+    },
+    "howTitle": {
+      "en": "How a call works",
+      "es": "Cómo compartimos una idea de trading"
+    },
+    "howSteps": [
+      {
+        "en": "We find it.",
+        "es": "Encontramos una moneda."
+      },
+      {
+        "en": "We research it.",
+        "es": "La investigamos."
+      },
+      {
+        "en": "We share it with the community.",
+        "es": "La compartimos en la comunidad y explicamos qué vimos."
+      },
+      {
+        "en": "We follow what happens next.",
+        "es": "Seguimos lo que pasa después."
+      }
+    ],
+    "examplePostedBy": {
+      "en": "Posted by",
+      "es": "Compartida por"
+    },
+    "exampleMarketCap": {
+      "en": "Market cap at call",
+      "es": "Capitalización al compartirla"
+    },
+    "exampleCardReads": {
+      "en": "Card reads",
+      "es": "La tarjeta marca"
+    },
+    "exampleNote": {
+      "en": "A past example picked because it moved. Most don’t do this.",
+      "es": "Un ejemplo anterior que elegimos porque se movió. La mayoría no hace esto."
+    }
+  },
+  "members": {
+    "founderImageAlt": {
+      "en": "Chepeex, founder of Trader U, at a gas station at night",
+      "es": "Chepeex, fundador de Trader U, en una gasolinera de noche"
+    },
+    "founderCaption": {
+      "en": "Chepeex, founder",
+      "es": "Chepeex, fundador"
+    },
+    "lead": {
+      "en": "Lessons, student chat, student help and people talking about the market. Nobody trades for you.",
+      "es": "Lecciones, chat de estudiantes, ayuda y gente hablando del mercado. Nadie opera por ti."
+    },
+    "risk": {
+      "en": "Individual experiences, not typical results. Trading memecoins is high risk and you can lose what you put in.",
+      "es": "Son experiencias personales, no resultados típicos. Operar con memecoins es de alto riesgo y puedes perder lo que pongas."
+    }
+  },
+  "faq": {
+    "title": {
+      "en": "FAQ",
+      "es": "Preguntas"
+    },
+    "lead": {
+      "en": "Still stuck? Send us a message and we’ll email you back.",
+      "es": "¿Sigues con dudas? Envíanos un mensaje y te respondemos por correo."
+    },
+    "whatIsQuestion": {
+      "en": "What is Trader U 3.0?",
+      "es": "¿Qué es Trader U 3.0?"
+    },
+    "whatIsAnswer": {
+      "en": "Trader U is a private trading community where you can learn how to research memecoins, read charts, manage risk and understand when to enter and exit trades.",
+      "es": "Trader U es una comunidad privada de trading. Aprendes a investigar memecoins, leer gráficas, manejar el riesgo y saber cuándo entrar y salir de un trade."
+    },
+    "beginnerQuestion": {
+      "en": "I’ve never traded before. Can I still join?",
+      "es": "Nunca he hecho trading. ¿Puedo unirme?"
+    },
+    "beginnerAnswer": {
+      "en": "Absolutely. Trader U is beginner-friendly. We walk you through the fundamentals so you can start learning even if you’ve never traded before.",
+      "es": "Claro. Trader U es para principiantes. Te explicamos lo básico, paso a paso, aunque nunca hayas hecho trading."
+    }
+  },
+  "joinPage": {
+    "heroText": {
+      "en": "Learn how to research memecoins, plan your trades, and manage your risk with Trader U.",
+      "es": "Aprende a investigar memecoins, planear tus trades y manejar tu riesgo con Trader U."
+    },
+    "learnTitle": {
+      "en": "What you’ll learn",
+      "es": "Lo que vas a aprender"
+    },
+    "learnItems": [
+      {
+        "en": "Research a coin before you buy it.",
+        "es": "Investiga una moneda antes de comprarla."
+      },
+      {
+        "en": "Read charts and track wallets.",
+        "es": "Lee gráficas y rastrea billeteras."
+      },
+      {
+        "en": "Plan your entry, your exit and your risk.",
+        "es": "Planea tu entrada, tu salida y tu riesgo."
+      }
+    ],
+    "courseTitle": {
+      "en": "The complete course",
+      "es": "El curso completo"
+    },
+    "courseText": {
+      "en": "Every lesson is open to you as soon as you join.",
+      "es": "Tienes todas las lecciones disponibles desde que entras."
+    },
+    "discordTitle": {
+      "en": "The private Discord",
+      "es": "El Discord privado"
+    },
+    "discordText": {
+      "en": "Ask questions and learn alongside other traders.",
+      "es": "Haz preguntas y aprende junto a otros traders."
+    },
+    "callsTitle": {
+      "en": "The member calls channels",
+      "es": "Los canales de calls para miembros"
+    },
+    "callsText": {
+      "en": "See what our callers are watching and why.",
+      "es": "Mira qué monedas siguen nuestros callers y por qué."
+    }
+  }
+}
