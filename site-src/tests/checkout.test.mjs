@@ -5,12 +5,12 @@ import worker from '../../src/index.js';
 
 const FULL = 'https://whop.com/checkout/plan_ZGMrESSXs8qbw?a=dotcomjay', STARTER = 'https://whop.com/checkout/starter-placeholder';
 const counter = () => { let v = 0; return { count: () => v, prepare: () => ({ first: async () => ({ value: ++v }) }) }; };
-const hit = (env, path, init) => worker.fetch(new Request('https://x.test' + path, init), env);
+const hit = (env, path, init) => worker.fetch(new Request('https://traderuinsider.com' + path, init), env);
 const to = async (r) => (await r).headers.get('Location');
 
 const REGULAR = 'https://whop.com/checkout/plan_ZGMrESSXs8qbw';
 const person = { headers: { 'User-Agent': 'Mozilla/5.0 (iPhone) Safari' } };
-const post = (env, path, init = {}) => worker.fetch(new Request('https://x.test' + path, { method: 'POST', ...init }), env);
+const post = (env, path, init = {}) => worker.fetch(new Request('https://traderuinsider.com' + path, { method: 'POST', ...init }), env);
 test('Full Access: 5 regular and 2 affiliate per 7 clicks (R R A R R A R), two full cycles across /checkout and /checkout/next; same plan, affiliate code never taken from the address', async () => {
   const db = counter(), env = { FULL_CHECKOUT_OPEN: 'true', CHECKOUT_DB: db };
   const R = REGULAR, A = FULL;
@@ -162,7 +162,7 @@ test('/dcj is the homepage with every buy button on the affiliate checkout, outs
   assert.equal(db.count(), 0);
   const slash = await GET(env, '/dcj/?lang=es&utm_source=ig');
   assert.equal(slash.status, 308);
-  assert.equal(slash.headers.get('Location'), 'https://x.test/dcj?lang=es&utm_source=ig');
+  assert.equal(slash.headers.get('Location'), 'https://traderuinsider.com/dcj?lang=es&utm_source=ig');
   assert.equal((await hit(env, '/dcj', { method: 'POST' })).status, 405);
 });
 test('/dcj when checkout is closed keeps the /checkout buttons (not open yet) and still sets nothing sold', async () => {
@@ -179,4 +179,17 @@ test('after /dcj, every selling page gives that visitor the affiliate checkout; 
   assert.equal(env.CHECKOUT_DB.count(), 0);
   const res = await GET(env, '/join/', aff);
   assert.equal(res.headers.get('Set-Cookie'), null);
+});
+
+test('Preview and other addresses never touch the shared checkout counter (affiliate fallback)', async () => {
+  for (const host of ['https://content-copy-json-traderullc.web-7f6.workers.dev', 'https://traderullc.web-7f6.workers.dev', 'https://x.test']) {
+    const db = counter(), env = { FULL_CHECKOUT_OPEN: 'true', CHECKOUT_DB: db };
+    assert.equal((await worker.fetch(new Request(host + '/checkout', person), env)).headers.get('Location'), FULL);
+    const r = await worker.fetch(new Request(host + '/checkout/next', { method: 'POST', ...person }), env);
+    assert.equal((await r.json()).url, FULL);
+    assert.equal(db.count(), 0);
+  }
+  const db = counter(), env = { FULL_CHECKOUT_OPEN: 'true', CHECKOUT_DB: db };
+  await worker.fetch(new Request('https://www.traderuinsider.com/checkout', person), env);
+  assert.equal(db.count(), 1);
 });

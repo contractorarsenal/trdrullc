@@ -43,9 +43,14 @@ const AFFILIATE_DAYS = 30;
 export const isAffiliateVisitor = (request) => /(?:^|;\s*)tu_aff=dcj(?:;|$)/.test(request.headers.get("Cookie") || "");
 const NOT_A_PERSON = /bot|crawl|spider|preview|facebookexternalhit|slurp|headless|lighthouse|pingdom|monitor|curl|wget/i;
 
+// Only the live site advances the shared counter. Preview versions (*.workers.dev) are bound to the same
+// CHECKOUT_DB, so on any other address a click gets the affiliate fallback and the counter is never touched.
+const COUNTED_HOSTS = new Set(["traderuinsider.com", "www.traderuinsider.com"]);
+export const countsCheckout = (request) => COUNTED_HOSTS.has(new URL(request.url).hostname);
+
 export async function nextCheckout(request, env) {
   const agent = request.headers.get("User-Agent") || "";
-  if (!env.CHECKOUT_DB || isPrefetchRequest(request) || !agent || NOT_A_PERSON.test(agent)) return AFFILIATE_URL;
+  if (!env.CHECKOUT_DB || !countsCheckout(request) || isPrefetchRequest(request) || !agent || NOT_A_PERSON.test(agent)) return AFFILIATE_URL;
   try {
     const row = await env.CHECKOUT_DB.prepare("UPDATE checkout_counter SET value = value + 1 WHERE id = 1 RETURNING value").first();
     if (!row || !Number.isInteger(row.value)) return AFFILIATE_URL;
